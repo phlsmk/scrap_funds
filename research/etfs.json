@@ -1,0 +1,2029 @@
+{
+ "as_of": "2026-12-05",
+ "spot_by_underlying": [
+  {
+   "underlying": "BTC",
+   "name": "Bitcoin",
+   "region": "US",
+   "tickers": [
+    "IBIT",
+    "FBTC",
+    "GBTC",
+    "BTC",
+    "BITB",
+    "ARKB",
+    "HODL",
+    "BTCO",
+    "EZBC",
+    "BRRR",
+    "BTCW"
+   ],
+   "issuers": [
+    "BlackRock iShares",
+    "Fidelity",
+    "Grayscale",
+    "Bitwise",
+    "ARK/21Shares",
+    "VanEck",
+    "Invesco Galaxy",
+    "Franklin Templeton",
+    "CoinShares Valkyrie",
+    "WisdomTree"
+   ],
+   "first_launch": "2024-01-11",
+   "combined_aum_usd": 56040000000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": 1700000000.0,
+   "notes": "Combined AUM = SoSoValue 'net assets' for 12 US spot BTC ETFs as of 2026-12-04 (6.21% of BTC market cap; cumulative net inflow $49.42B). End-Nov 2026 figure was ~$68.95-69B after a record $6.2B monthly outflow; The Block/SoSoValue had $76.6B on 2026-11-19. IBIT AUM is NOT published in the sources found: derived ~ $45B (1,314,840,000 shares as of 2026-11-27 x NAV $34.61 as of 2026-11-23), lower by 2026-12-04 given the further BTC drop. top_fund_adv_usd is a DERIVED ESTIMATE for IBIT: iShares 30-day avg volume ~44.8M shares (2026-11-17) x ~$38 share price = ~$1.7B/day; not a published dollar figure. Ticker list beyond IBIT/FBTC is from prior knowledge, not re-verified in this session; SoSoValue counts 12 funds (12th is Hashdex DEFI, which a Cointelegraph headline says Hashdex is shutting - date not verified).",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://cointelegraph.com/markets/btc-etf-november-worst-month-6-2-billion-outflow",
+    "https://theblock.co/news/markets/2026-11-20-us-spot-bitcoin-etfs-see-582-million-in-daily-net-outflows-as-november-total-nears-3-5-billion-444217",
+    "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf-ibit",
+    "https://www.blackrock.com/us/individual/products/overview-v3-ishares-fund-data?portfolioId=333011",
+    "https://marketchameleon.com/Overview/IBIT/?lu=true"
+   ]
+  },
+  {
+   "underlying": "ETH",
+   "name": "Ethereum",
+   "region": "US",
+   "tickers": [
+    "ETHA",
+    "FETH",
+    "ETHE",
+    "ETH",
+    "ETHW",
+    "ETHV",
+    "QETH",
+    "EZET",
+    "TETH",
+    "ETHB"
+   ],
+   "issuers": [
+    "BlackRock iShares",
+    "Fidelity",
+    "Grayscale",
+    "Bitwise",
+    "VanEck",
+    "Invesco Galaxy",
+    "Franklin Templeton",
+    "21Shares"
+   ],
+   "first_launch": "2024-07-23",
+   "combined_aum_usd": 7650000000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM = SoSoValue net assets for 11 US spot ETH ETFs as of 2026-12-04 (4.46% of ETH market cap; cumulative net inflow $10.57B). Other reports: ~$9.60B on 2026-11-19, $11.65B on 2026-11-11. ETHA alone was $5.87B on 2026-11-11. ETHB = iShares Staked Ethereum Trust, launched 2026-03-12 (0.25% fee, $254M AUM after one week). Grayscale ETHE/ETH enabled staking in Oct 2025. Launch date 2024-07-23 and tickers ETHV/QETH/EZET/TETH are from prior knowledge, not re-verified in this session. ETHA average daily dollar volume not found -> null.",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://sosovalue.com/assets/etf/us-eth-spot",
+    "https://en.coinotag.com/ethereum-eth-etf-outflows-144-8m-november-11-etha",
+    "https://www.theblock.co/news/markets/2026-03-13-blackrock-staked-ethereum-etf-first-day-393497",
+    "https://decrypt.co/361719/blackrock-staked-ethereum-fund-tops-250-million-in-its-first-week"
+   ]
+  },
+  {
+   "underlying": "SOL",
+   "name": "Solana",
+   "region": "US",
+   "tickers": [
+    "BSOL",
+    "FSOL",
+    "GSOL",
+    "VSOL",
+    "TSOL",
+    "SOEZ",
+    "SSK"
+   ],
+   "issuers": [
+    "Bitwise",
+    "Fidelity",
+    "Grayscale",
+    "VanEck",
+    "21Shares",
+    "Franklin Templeton",
+    "REX-Osprey"
+   ],
+   "first_launch": "2025-10-28",
+   "combined_aum_usd": 752200000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM = SoSoValue net assets for 9 US spot SOL ETFs as of 2026-12-04 (2.21% of SOL market cap; cumulative net inflow $1.29B). Other dated figures: ~$965M on 2026-11-20, ~$1.02B on 2026-11-27, ~$1.49B late Aug 2026. BSOL (Bitwise Solana Staking ETF) is the largest (~73-80% share; first SOL ETF to reach $1B AUM on 2026-08-28; undated tracker snapshots show $611M-$815M). first_launch = first '33 Act spot funds (BSOL 2025-10-28, GSOL next day); the '40 Act REX-Osprey SOL + Staking ETF (SSK) launched earlier (2025-07-02, from prior knowledge, not re-verified in this session). Also believed live but not confirmed by this session's results: SOLC (Canary Marinade) and QSOL (Invesco Galaxy). Most SOL funds stake. BSOL ADV not found -> null.",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://theblock.co/news/markets/2026-08-28-bitwise-fund-is-first-solana-etf-to-hit-1-billion-aum-413035",
+    "https://cryptobriefing.com/solana-etfs-inflow-bitcoin-ether-xrp-outflows/",
+    "https://www.coinperps.com/etf/solana",
+    "https://www.theblock.co/etfs/solana",
+    "https://etfdb.com/news/2025/11/19/new-etfs-launch-spot-solana-scramble-intensifies/",
+    "https://www.kucoin.com/news/insight/SOL/6b0c8bc0fe5fdf0007d5f23a"
+   ]
+  },
+  {
+   "underlying": "XRP",
+   "name": "XRP",
+   "region": "US",
+   "tickers": [
+    "XRPC",
+    "XRP",
+    "XRPZ",
+    "GXRP",
+    "TOXR",
+    "XRPR"
+   ],
+   "issuers": [
+    "Canary",
+    "Bitwise",
+    "Franklin Templeton",
+    "Grayscale",
+    "21Shares",
+    "REX-Osprey"
+   ],
+   "first_launch": "2025-11-13",
+   "combined_aum_usd": 862820000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM = SoSoValue net assets for 5 spot XRP ETFs as of 2026-12-04 (1.81% of XRP market cap; cumulative net inflow $1.79B); SoSoValue's count of 5 excludes the '40 Act REX-Osprey XRPR. Earlier: $1.20B on 2026-11-13 (first anniversary, ~1.19B XRP held), ~$1.06B on 2026-11-27. Per-fund AUM only found for ~May 2026 (Bitwise XRP $338M, Canary XRPC $290M) - stale. first_launch = Canary XRPC (first '33 Act spot fund); XRPR ('40 Act) listed 2025-09-18 (from prior knowledge, not re-verified in this session). Top-fund ADV not found -> null.",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://www.altcoinbuzz.io/us-xrp-etfs-hold-1-19-billion-tokens-after-a-year-here-s-what-changed",
+    "https://cryptoslate.com/xrp-etfs-lose-their-600-million-inflow-streak-as-xrp-suffers-its-worst-november-in-history/",
+    "https://www.kucoin.com/news/insight/SOL/6b0c8bc0fe5fdf0007d5f23a"
+   ]
+  },
+  {
+   "underlying": "DOGE",
+   "name": "Dogecoin",
+   "region": "US",
+   "tickers": [
+    "GDOG",
+    "TDOG",
+    "DOJE"
+   ],
+   "issuers": [
+    "Grayscale",
+    "21Shares",
+    "REX-Osprey"
+   ],
+   "first_launch": "2025-11-24",
+   "combined_aum_usd": 13380000.0,
+   "aum_as_of": "2026-10-21",
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM = SoSoValue-based report of $13.38M for US spot DOGE ETFs as of 2026-10-21 (cumulative net inflows $16.43M); nothing newer found, and DOGE has fallen since, so treat as an upper-ish approximation. Bitwise BWOW was liquidated (closure announced 2026-09-10, wind-down by 2026-10-22). Trackers now count 2 live spot funds (GDOG, TDOG); DOJE is the '40 Act REX-Osprey fund (listed 2025-09-18, from prior knowledge, not re-verified in this session) and may not be included in the $13.38M. May 2026 per-fund: GDOG $9.88M, TDOG $3.96M. Vanguard excludes memecoin ETFs. ADV not found -> null.",
+   "sources": [
+    "https://alpha-maven.com/news/crypto/us-dogecoin-spot-etfs-hold-1338m-assets-despi-pluang",
+    "https://theblock.co/news/markets/2026-09-10-bitwise-shuts-down-dogecoin-etf-less-than-a-year-after-launch-414184",
+    "https://www.theblock.co/news/regulation/2026-01-23-dogecoin-another-etf-wall-street-memecoin-appetite-remains-muted-386770",
+    "https://www.fxstreet.com/amp/cryptocurrencies/news/grayscale-launches-us-spot-xrp-dogecoin-etfs-as-markets-welcome-more-altcoin-products-202511250215",
+    "https://www.kucoin.com/news/insight/SOL/6b0c8bc0fe5fdf0007d5f23a"
+   ]
+  },
+  {
+   "underlying": "LTC",
+   "name": "Litecoin",
+   "region": "US",
+   "tickers": [
+    "LTCC"
+   ],
+   "issuers": [
+    "Canary"
+   ],
+   "first_launch": "2025-10-28",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "AUM set to null because sources conflict: $5.27M (P&I, 2026-07-17), $14.02M (Benzinga, 2026-09-10), ~$7.99M (TradingView, undated); The Defiant says LTCC has drawn under $10M. Order of magnitude: $5-15M. Whether a second US spot LTC ETF (e.g. Grayscale) is live could not be verified.",
+   "sources": [
+    "https://www.theblock.co/news/business/2025-10-27-canary-launch-first-etfs-litecoin-hbar-nasdaq-tuesday-376418",
+    "https://www.benzinga.com/quote/LTCC/holdings",
+    "https://etf.pionline.com/fund/LTCC",
+    "https://thedefiant.io/news/markets/litecoin-spot-etf-9m-altcoin-etf-era-demand-thesis-ece431"
+   ]
+  },
+  {
+   "underlying": "HBAR",
+   "name": "Hedera",
+   "region": "US",
+   "tickers": [
+    "HBR"
+   ],
+   "issuers": [
+    "Canary"
+   ],
+   "first_launch": "2025-10-28",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "No 2026 AUM figure found -> null. Last dated figure is stale: $61.73M on 2025-11-25 (SoSoValue via PANews). HBR is described as Hedera's only US spot fund; it took in ~$0.82M net in November 2026.",
+   "sources": [
+    "https://www.theblock.co/news/markets/2025-10-28-crypto-etfs-litecoin-hedera-solana-day-one-trading-volume-376641",
+    "https://www.mitrade.com/insights/news/live-news/article-3-2287584-20261201"
+   ]
+  },
+  {
+   "underlying": "LINK",
+   "name": "Chainlink",
+   "region": "US",
+   "tickers": [
+    "GLNK",
+    "CLNK"
+   ],
+   "issuers": [
+    "Grayscale",
+    "Bitwise"
+   ],
+   "first_launch": "2025-12-02",
+   "combined_aum_usd": 154000000.0,
+   "aum_as_of": "2026-12",
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM ~ $154M per a Crypto.com December 2026 market update (exact as-of day not stated; approximate). GLNK launched 'early December 2025' per session sources (2025-12-02 is from prior knowledge, not re-verified in this session); CLNK listed 2026-01-14. Fidelity filed an S-1 for FLNK on 2026-11-25 (not live). ADV not found -> null.",
+   "sources": [
+    "https://crypto.com/en-ae/market-updates/best-altcoins-december-2026",
+    "https://hoge.gg/crypto-etf-approvals-altcoin-wave-one-year-2026/",
+    "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list",
+    "https://www.kucoin.com/news/insight/LINK/6b0c3940fe5fdf0007d5e9e7"
+   ]
+  },
+  {
+   "underlying": "AVAX",
+   "name": "Avalanche",
+   "region": "US",
+   "tickers": [
+    "VAVX",
+    "GAVA",
+    "BAVA"
+   ],
+   "issuers": [
+    "VanEck",
+    "Grayscale",
+    "Bitwise"
+   ],
+   "first_launch": "2026-01-26",
+   "combined_aum_usd": 46280000.0,
+   "aum_as_of": "2026-11-13",
+   "top_fund_adv_usd": null,
+   "notes": "Combined total assets $46.28M as of 2026-11-13 (cumulative net inflows $30.59M); the three funds then logged zero net flows 13-30 Nov, so the current figure is lower with price. VAVX 2026-01-26, GAVA 2026-03-12, BAVA 2026-04-15 (BAVA stakes ~70% of holdings). ADV not found -> null.",
+   "sources": [
+    "https://ambcrypto.com/why-avalanche-stood-out-as-demand-for-other-altcoin-etfs-weakened/",
+    "https://cryptodaily.co.uk/2026/12/avax-etfs-log-11-straight-days-of-zero-flows-after-a-1m-november-outflow",
+    "https://cointelegraph.com/news/vaneck-us-avalanche-etf-avax-spot",
+    "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list"
+   ]
+  },
+  {
+   "underlying": "SUI",
+   "name": "Sui",
+   "region": "US",
+   "tickers": [
+    "SUIS",
+    "GSUI",
+    "TSUI"
+   ],
+   "issuers": [
+    "Canary",
+    "Grayscale",
+    "21Shares"
+   ],
+   "first_launch": "2026-02-17",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "No dollar AUM found -> null. The three funds held a combined ~9.3M SUI as of late Aug 2026 (i.e. small, roughly single-digit to low-double-digit $M). SUIS 2026-02-17, GSUI 2026-02-18, TSUI 2026-02-24; a Bitwise SUI application is pending. The first US Sui product was actually the leveraged TXXS (Dec 2025).",
+   "sources": [
+    "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list",
+    "https://cryptobriefing.com/sui-etf-12-weeks-positive-inflows/",
+    "https://www.kucoin.com/news/insight/SOL/6b0c8bc0fe5fdf0007d5f23a"
+   ]
+  },
+  {
+   "underlying": "DOT",
+   "name": "Polkadot",
+   "region": "US",
+   "tickers": [
+    "TDOT"
+   ],
+   "issuers": [
+    "21Shares"
+   ],
+   "first_launch": "2026-03-06",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "Current AUM not found -> null. TDOT (Nasdaq) had 'over $11M' AUM in its first week (March 2026).",
+   "sources": [
+    "https://phemex.com/blogs/crypto-etfs-explained-2026",
+    "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list"
+   ]
+  },
+  {
+   "underlying": "HYPE",
+   "name": "Hyperliquid",
+   "region": "US",
+   "tickers": [
+    "THYP",
+    "BHYP",
+    "HYPG"
+   ],
+   "issuers": [
+    "21Shares",
+    "Bitwise",
+    "Grayscale"
+   ],
+   "first_launch": "2026-05-12",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "Current AUM not found -> null. Latest dated totals are from mid-Sept 2026 (pre-selloff): $444M-$495M total net assets (~2.4% of HYPE market cap), cumulative net inflows ~$333M. THYP 2026-05-12 (Nasdaq, 0.30%), BHYP 2026-05-15 (NYSE, 0.34%), HYPG 2026-06-03 (Nasdaq, staking, 0.29%). Spot HYPE ETFs traded ~$900M cumulative volume in their first weeks; ADV not found -> null.",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-06-03-grayscale-behind-hype-launching-hypg-hyperliquid-etf-nasdaq-403428",
+    "https://www.etf.com/sections/news/hype-token-etfs-what-hyperliquid-and-whether-thyp-bhyp-or-hypg-worth-buying",
+    "https://www.theblock.co/news/markets/2026-05-14-bitwise-hyperliquid-etf-to-start-trading-on-nyse-this-friday-401384",
+    "https://www.kucoin.com/news/flash/hype-spot-etf-sees-72-38m-net-inflow-in-latest-week",
+    "https://www.theblock.co/post/404802/spot-hype-etfs-near-900-million-volume-early-demand-signals-institutional-interest"
+   ]
+  },
+  {
+   "underlying": "BNB",
+   "name": "BNB",
+   "region": "US",
+   "tickers": [
+    "VBNB"
+   ],
+   "issuers": [
+    "VanEck"
+   ],
+   "first_launch": "2026-05-28",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "AUM not verified -> null (one undated tracker listing showed $128.5M for VanEck BNB ETF). VBNB listed on Nasdaq 2026-05-28 at 0.39% fee per cryptoetf.today (single source). A Grayscale BNB application is pending.",
+   "sources": [
+    "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list",
+    "https://www.kucoin.com/news/insight/SOL/6b0c8bc0fe5fdf0007d5f23a"
+   ]
+  },
+  {
+   "underlying": "ZEC",
+   "name": "Zcash",
+   "region": "US",
+   "tickers": [
+    "ZCSH"
+   ],
+   "issuers": [
+    "Grayscale"
+   ],
+   "first_launch": "2026-08-25",
+   "combined_aum_usd": 560230000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": null,
+   "notes": "SoSoValue net assets as of 2026-12-04 (3.91% of ZEC market cap; cumulative net inflow $205.5M). ZCSH is the converted Grayscale Zcash Trust (NYSE Arca), ~$304M at conversion, >$500M by 2026-09-08. Bitwise and Winklevoss ZEC applications pending. ADV not found -> null.",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://theblock.co/news/regulation/2026-08-25-grayscale-debuts-zcash-etf-412654",
+    "https://phemex.com/news/article/zec-and-near-spot-etfs-attract-combined-185m-in-daily-net-inflows-105715"
+   ]
+  },
+  {
+   "underlying": "NEAR",
+   "name": "NEAR Protocol",
+   "region": "US",
+   "tickers": [
+    "NRR"
+   ],
+   "issuers": [
+    "Bitwise"
+   ],
+   "first_launch": "2026-09-29",
+   "combined_aum_usd": 86960000.0,
+   "aum_as_of": "2026-12-04",
+   "top_fund_adv_usd": null,
+   "notes": "SoSoValue net assets as of 2026-12-04 (2.33% of NEAR market cap; cumulative net inflow $116.92M). NRR (NYSE Arca) stakes its NEAR; 0.75% fee. Grayscale NEAR trust conversion filed. ADV not found -> null.",
+   "sources": [
+    "https://sosovalue.com/assets/etf/us-crypto-spot",
+    "https://theblock.co/news/markets/2026-09-29-bitwise-near-etf-nrr-launch-staking-417150"
+   ]
+  },
+  {
+   "underlying": "INJ",
+   "name": "Injective",
+   "region": "US",
+   "tickers": [
+    "INJC"
+   ],
+   "issuers": [
+    "Canary"
+   ],
+   "first_launch": "2026-11-05",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "Canary staked INJ ETF; Nasdaq listing 2026-11-05 reported by exchange-blog roundups only (Bitrue/KuCoin) - treat ticker and date as lightly sourced. AUM not found -> null.",
+   "sources": [
+    "https://www.bitrue.com/blog/altcoin-etf-watch-november-2026-launches-filings-flows",
+    "https://www.kucoin.com/news/insight/HYPE/6afab8b48cd2fd0007a2966e"
+   ]
+  },
+  {
+   "underlying": "ADA",
+   "name": "Cardano",
+   "region": "US",
+   "tickers": [],
+   "issuers": [],
+   "first_launch": null,
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "NO US single-asset spot Cardano ETF could be confirmed as trading as of 2026-12-05. Grayscale Cardano Trust ETF (proposed ticker GADA, NYSE Arca) has an S-1 on file; ADA became eligible under generic listing standards on 2026-08-09 (six months after CME ADA futures) and coverage targeted Oct-Dec 2026, but no listing notice was found. ADA exposure exists only inside index funds (BITW, GDLC ~1%).",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/2083106/000119312525243710/ada_s-1_amendment_1.htm",
+    "https://www.kucoin.com/news/flash/grayscale-plans-to-launch-cardano-etf-by-end-of-2026",
+    "https://cryptoslate.com/the-sec-just-gave-cardano-a-75-day-shortcut-to-a-spot-etf-that-took-bitcoin-240-days/"
+   ]
+  },
+  {
+   "underlying": "MULTI",
+   "name": "Multi-asset / index baskets",
+   "region": "US",
+   "tickers": [
+    "BITW",
+    "GDLC",
+    "NCIQ",
+    "EZPZ",
+    "TTOP"
+   ],
+   "issuers": [
+    "Bitwise",
+    "Grayscale",
+    "Hashdex",
+    "Franklin Templeton",
+    "21Shares"
+   ],
+   "first_launch": "2025-02-14",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "Combined AUM set to null: only undated/older per-fund figures found - ETF.com (2026, undated): BITW $758M, GDLC $414M, NCIQ $107M, EZPZ $11M (sum ~ $1.29B, pre-Nov-2026 selloff); YCharts: BITW $739M on 2026-04-28. All are ~75% BTC / low-teens % ETH. TTOP (21Shares FTSE Crypto 10) is a '40 Act fund of ETFs/ETPs; AUM not found. first_launch (Hashdex NCIQ, 2025-02-14) is from prior knowledge, not re-verified in this session; BITW uplisted Dec 2025, GDLC Sept 2025. ARK withdrew its CoinDesk 20 index ETF filings in Nov 2026.",
+   "sources": [
+    "https://www.etf.com/sections/features/crypto-index-etfs-are-getting-cheaper-they-all-look-alike",
+    "https://ycharts.com/companies/BITW/total_assets_under_management",
+    "https://www.etf.com/sections/crypto/2026-etfcom-award-nominees-cryptodigital-assets"
+   ]
+  },
+  {
+   "underlying": "STAKING",
+   "name": "Staking variants (cross-asset)",
+   "region": "US",
+   "tickers": [
+    "ETHB",
+    "ESK",
+    "SSK",
+    "BSOL",
+    "HYPG",
+    "NRR",
+    "BAVA",
+    "GAVA",
+    "INJC"
+   ],
+   "issuers": [
+    "BlackRock iShares",
+    "REX-Osprey",
+    "Bitwise",
+    "Grayscale",
+    "Canary"
+   ],
+   "first_launch": "2025-07-02",
+   "combined_aum_usd": null,
+   "aum_as_of": null,
+   "top_fund_adv_usd": null,
+   "notes": "Not an underlying - a cross-cut of staking-enabled US products already counted above. ETH: ETHB (iShares Staked Ethereum Trust, 2026-03-12, stakes 70-95%), REX-Osprey ESK ('40 Act, Sept 2025), Grayscale ETHE/ETH (staking since Oct 2025). SOL: SSK (first US staking ETF, 2025-07-02, from prior knowledge, not re-verified in this session), BSOL and most other SOL funds. Also HYPG (HYPE), NRR (NEAR), BAVA/GAVA (AVAX), INJC (INJ). REX-Osprey SEI + Staking ETF had a scheduled effectiveness date of 2026-11-20 (launch not confirmed). No combined AUM computed.",
+   "sources": [
+    "https://www.etf.com/sections/features/blackrock-enters-ethereum-staking-etf-race-ethb",
+    "https://hoge.gg/crypto-etf-approvals-altcoin-wave-one-year-2026/",
+    "https://www.bitrue.com/blog/altcoin-etf-watch-november-2026-launches-filings-flows"
+   ]
+  }
+ ],
+ "leveraged_inverse": [
+  {
+   "ticker": "BITX",
+   "issuer": "Volatility Shares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2023-06-27",
+   "aum_usd": 585000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: TradingView snapshots (undated, retrieved 2026-12-05) show $578-593M; ETFdb showed ~$1.3B on 2026-09-25 before the Nov-Dec selloff; one outlier source says $2.85B. Futures-based, 2.75% expense ratio (per leveragedposition/etfdb pages). Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://in.tradingview.com/symbols/BTCUSD/etfs/",
+    "https://leveragedposition.com/blog/bitcoin-leveraged-etfs/",
+    "https://etfdb.com/etf/BITU/"
+   ]
+  },
+  {
+   "ticker": "BITU",
+   "issuer": "ProShares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-04-02",
+   "aum_usd": 295000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: TradingView snapshots $280-312M (undated, retrieved 2026-12-05); ETFdb showed $640.2M earlier in autumn 2026. 0.95% fee. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://etfdb.com/etf/BITU/",
+    "https://leveragedposition.com/blog/bitcoin-leveraged-etfs/"
+   ]
+  },
+  {
+   "ticker": "SBIT",
+   "issuer": "ProShares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": -2,
+   "strategy": "inverse",
+   "launch": "2024-04-02",
+   "aum_usd": 140000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: $135-145M (TradingView), $136.7M (leveragedposition), $164.6M (another list); all undated. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://leveragedposition.com/inverse-crypto-etfs/",
+    "https://leveragedposition.com/blog/bitcoin-leveraged-etfs/"
+   ]
+  },
+  {
+   "ticker": "BITI",
+   "issuer": "ProShares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": -1,
+   "strategy": "inverse",
+   "launch": "2022-06-21",
+   "aum_usd": 90000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: $81-105M across TradingView and list sites, undated. Futures-based -1x. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://leveragedposition.com/blog/bitcoin-leveraged-etfs/"
+   ]
+  },
+  {
+   "ticker": "BTCL",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-07-10",
+   "aum_usd": 18000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: $16.6-19M across sources, undated. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://leveragedposition.com/blog/bitcoin-leveraged-etfs/"
+   ]
+  },
+  {
+   "ticker": "BTCZ",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": -2,
+   "strategy": "inverse",
+   "launch": "2024-07-10",
+   "aum_usd": 14000000.0,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "APPROXIMATE: $13.2-14.3M across sources, undated. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tradingview.com/markets/etfs/funds-bitcoin/",
+    "https://leveragedposition.com/leveraged-crypto-etfs/",
+    "https://leveragedposition.com/inverse-crypto-etfs/"
+   ]
+  },
+  {
+   "ticker": "ETHU",
+   "issuer": "Volatility Shares",
+   "underlying": "ETH",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-06-04",
+   "aum_usd": 480360000.0,
+   "aum_as_of": "2026-11-27",
+   "region": "US",
+   "notes": "$480.36M as of 2026-11-27 (TipRanks flow note); $445.88M on 2026-11-23. Was ~$1.57B in Nov 2025 (ETFGI). Largest leveraged ether ETF. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tipranks.com/news/cryptocurrencies/ethers-leveraged-bet-loses-4-million-as-ethu-investors-pull-back",
+    "https://etfdb.com/etf/ETHU/",
+    "https://etfgi.com/node/28331"
+   ]
+  },
+  {
+   "ticker": "ETHT",
+   "issuer": "ProShares",
+   "underlying": "ETH",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-06-07",
+   "aum_usd": 150000000.0,
+   "aum_as_of": "2026-11-16",
+   "region": "US",
+   "notes": "~$150M as of 2026-11-16 (etfiq); ETFdb showed $237.0M on 2026-10-30. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfiq.com/leverage/ether-leveraged-etfs",
+    "https://etfdb.com/etf/ETHT/"
+   ]
+  },
+  {
+   "ticker": "ETHD",
+   "issuer": "ProShares",
+   "underlying": "ETH",
+   "underlying_type": "crypto",
+   "leverage": -2,
+   "strategy": "inverse",
+   "launch": "2024-06-07",
+   "aum_usd": 69000000.0,
+   "aum_as_of": "2026-11-16",
+   "region": "US",
+   "notes": "~$69M as of 2026-11-16 (etfiq); leveragedposition (older) showed $42.5M. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfiq.com/leverage/ether-leveraged-etfs",
+    "https://leveragedposition.com/inverse-crypto-etfs/"
+   ]
+  },
+  {
+   "ticker": "SOLT",
+   "issuer": "Volatility Shares",
+   "underlying": "SOL",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-03-20",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "AUM null - undated sources disagree: $88.8M (dividenddata) vs $110.1M (ETFdb); The Block tracker once showed $155.3M. Fund fell ~59% in the 30 days to late Nov 2026. Futures-based. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfdb.com/etf/SOLT/",
+    "https://www.dividenddata.com/funds/solt"
+   ]
+  },
+  {
+   "ticker": "SLON",
+   "issuer": "ProShares",
+   "underlying": "SOL",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-07-15",
+   "aum_usd": 23000000.0,
+   "aum_as_of": "2026-11",
+   "region": "US",
+   "notes": "APPROXIMATE: ~$23M (Tickeron, late Nov 2026); TradingView $17.1M. Down ~60% in 30 days. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://tickeron.com/ticker/SLON/",
+    "https://www.tradingview.com/symbols/AMEX-SLON",
+    "https://etfdb.com/etf/SLON/"
+   ]
+  },
+  {
+   "ticker": "XXRP",
+   "issuer": "Teucrium",
+   "underlying": "XRP",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-04-08",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "AUM null - sources disagree: $136.6M (ETFdb, undated) vs $88.82M (The Block tracker, undated). Largest leveraged XRP ETF; down ~67% over 30 days to late Nov 2026. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfdb.com/etf/XXRP/",
+    "https://www.theblock.co/xrp-etf-live-chart"
+   ]
+  },
+  {
+   "ticker": "XRPT",
+   "issuer": "Volatility Shares",
+   "underlying": "XRP",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-05-22",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "AUM null - sources disagree: $51.0M (ETFdb, undated) vs $75.71M (The Block tracker, undated). Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfdb.com/etf/XRPT/",
+    "https://www.theblock.co/xrp-etf-live-chart"
+   ]
+  },
+  {
+   "ticker": "UXRP",
+   "issuer": "ProShares",
+   "underlying": "XRP",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-07-15",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "AUM null - only an undated The Block tracker figure ($39.37M, 'tens of millions'). Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://etfdb.com/etf/UXRP/",
+    "https://www.theblock.co/xrp-etf-live-chart"
+   ]
+  },
+  {
+   "ticker": "TXXD",
+   "issuer": "21Shares (adviser Teucrium)",
+   "underlying": "DOGE",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-11-20",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "21Shares 2x Long Dogecoin ETF (Nasdaq, '40 Act). 1-for-10 reverse split effective 2026-09-03. AUM not found.",
+   "sources": [
+    "https://www.21shares.com/en-us/products-us/txxd",
+    "https://etfgi.com/news/stories/2025/11/21shares-launches-21shares-2x-long-dogecoin-etf-txxd-new-leveraged-etf-offers"
+   ]
+  },
+  {
+   "ticker": "TXXS",
+   "issuer": "21Shares",
+   "underlying": "SUI",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-12-04",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "21Shares 2x Long Sui ETF - first US-listed Sui product. Commencement 2025-12-04 per 21Shares financial statements. AUM not found.",
+   "sources": [
+    "https://www.benzinga.com/etfs/new-etfs/25/12/49240577/sui-token-gets-wall-street-debut-with-21shares-leveraged-etf",
+    "https://cointelegraph.com/news/sec-approves-sui-on-steroids-etf",
+    "https://leveragedposition.com/leveraged-crypto-etfs/"
+   ]
+  },
+  {
+   "ticker": "TXXH",
+   "issuer": "21Shares",
+   "underlying": "HYPE",
+   "underlying_type": "crypto",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2026-04-30",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "21Shares 2x Long HYPE ETF; commencement date from 21Shares semi-annual statement (30 Jun 2026). Launched before the spot HYPE ETFs. AUM not found.",
+   "sources": [
+    "https://cdn.21shares.com/uploads/product_documents/Semi-Annual%20Financial%20Statement/6:30:2026.pdf",
+    "https://leveragedposition.com/leveraged-crypto-etfs/"
+   ]
+  },
+  {
+   "ticker": "MSTU",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "MSTR",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-09-18",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "AUM null - latest dated figures are stale: $319.6M (Yahoo, 2026-08-24), $342.3M (P&I, 2026-07-17); MSTR and BTC fell sharply afterwards. Peak-era net assets were ~$3.55B (2024-11-20). Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://finance.yahoo.com/quote/MSTU/key-statistics",
+    "https://etf.pionline.com/fund/BATS:MSTU",
+    "https://www.rexshares.com/mstr-etfs/"
+   ]
+  },
+  {
+   "ticker": "MSTX",
+   "issuer": "Defiance",
+   "underlying": "MSTR",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2024-08-15",
+   "aum_usd": 310310000.0,
+   "aum_as_of": "2026-10-16",
+   "region": "US",
+   "notes": "APPROXIMATE: $310.31M as of 2026-10-16 (Benzinga) - pre-November selloff, likely lower now; P&I showed $149.5M on 2026-07-17. Launched as 1.75x (Aug 2024; one source says Aug 14), now 2x. YTD -79.6% as of 2026-07-24.",
+   "sources": [
+    "https://www.benzinga.com/quote/MSTX/holdings",
+    "https://etf.pionline.com/fund/MSTX",
+    "https://cointelegraph.com/news/leveraged-microstrategy-etfs-break-400m-hot-sauce-wars-heat-up"
+   ]
+  },
+  {
+   "ticker": "MSTZ",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "MSTR",
+   "underlying_type": "crypto_equity",
+   "leverage": -2,
+   "strategy": "inverse",
+   "launch": "2024-09-18",
+   "aum_usd": 85150000.0,
+   "aum_as_of": "2026-11-06",
+   "region": "US",
+   "notes": "$85.15M as of 2026-11-06 (ETF Central); $81.9M on 2026-08-31 (MarketXLS). Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.etfcentral.com/fund/MSTZ",
+    "https://marketxls.com/etfs/mstz"
+   ]
+  },
+  {
+   "ticker": "SMST",
+   "issuer": "Defiance",
+   "underlying": "MSTR",
+   "underlying_type": "crypto_equity",
+   "leverage": -2,
+   "strategy": "inverse",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Defiance short MSTR ETF (launched Aug 2024 as 1.5x short; leverage factor now believed -2x but not re-verified). Launch date and AUM not verified -> null.",
+   "sources": [
+    "https://cointelegraph.com/news/leveraged-microstrategy-etfs-break-400m-hot-sauce-wars-heat-up",
+    "https://leveragedposition.com/blog/leveraged-mstr-etfs/"
+   ]
+  },
+  {
+   "ticker": "CONL",
+   "issuer": "GraniteShares",
+   "underlying": "COIN",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2022-08-09",
+   "aum_usd": 380710000.0,
+   "aum_as_of": "2026-11-20",
+   "region": "US",
+   "notes": "$380.71M net assets, NAV $1.55 (Yahoo, as of 2026-11-20); $623M on 2026-09-18. 52-week range $3.56-$52.40 illustrates the drawdown. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://sg.finance.yahoo.com/quote/CONL/",
+    "https://finance.yahoo.com/quote/CONL/analysis/"
+   ]
+  },
+  {
+   "ticker": "COIA",
+   "issuer": "ProShares",
+   "underlying": "COIN",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "ProShares Ultra COIN (+2x) appears in ProShares' leveraged ETF finder; the page showed net assets of only ~$0.2M (stale/seed). Launch date and current AUM not verified.",
+   "sources": [
+    "https://www.proshares.com/our-etfs/find-leveraged-and-inverse-etfs"
+   ]
+  },
+  {
+   "ticker": "COIO",
+   "issuer": "Leverage Shares",
+   "underlying": "COIN",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-08-12",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Leverage Shares 2x Capped Accelerated COIN Monthly ETF (monthly-reset, capped upside - not a daily 2x fund). AUM was only ~$0.13M as of Feb 2026; current figure not found.",
+   "sources": [
+    "https://robinhood.com/us/en/stocks/COIO/"
+   ]
+  },
+  {
+   "ticker": "ROBN",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "HOOD",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-01-31",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "T-REX 2X Long HOOD Daily Target ETF (Cboe); launch date = press-release date. AUM not found.",
+   "sources": [
+    "https://www.businesswire.com/news/home/20250131941602/en"
+   ]
+  },
+  {
+   "ticker": "HOOX",
+   "issuer": "Defiance",
+   "underlying": "HOOD",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-03-19",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Defiance Daily Target 2X Long HOOD ETF. AUM not found.",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2025/03/19/3045108/0/en/defiance-launches-hoox-2x-leveraged-etf-for-robinhood-markets-inc.html"
+   ]
+  },
+  {
+   "ticker": "HOOG",
+   "issuer": "Leverage Shares",
+   "underlying": "HOOD",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Leverage Shares 2X Long HOOD Daily ETF (swap-based). Down ~42% in the 30 days to late Nov 2026. Launch date and AUM not found.",
+   "sources": [
+    "https://tickeron.com/blogs/hoog-drops-42-in-30-days-inside-the-2x-robinhood-etf-s-steep-slide-54454/"
+   ]
+  },
+  {
+   "ticker": "HOOC",
+   "issuer": "Corgi",
+   "underlying": "HOOD",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2026-07-10",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Corgi Robinhood Markets 2x ETF; inception date from issuer fund-page metadata (verify against prospectus). AUM not found.",
+   "sources": [
+    "https://corgiinvest.com/hooc"
+   ]
+  },
+  {
+   "ticker": "CRCG",
+   "issuer": "Leverage Shares",
+   "underlying": "CRCL",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Leverage Shares 2x Long CRCL Daily ETF. Launch date and AUM not found.",
+   "sources": [
+    "https://leverageshares.com/us/etfs/leverage-shares-2x-long-crcl-daily-etf/"
+   ]
+  },
+  {
+   "ticker": "CRCA",
+   "issuer": "ProShares",
+   "underlying": "CRCL",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "ProShares Ultra CRCL (+2x) per ProShares' leveraged ETF finder. Launch date and AUM not found. REX also launched a T-REX 2x CRCL fund in Sept 2025 (ticker not verified, so not listed).",
+   "sources": [
+    "https://www.proshares.com/our-etfs/find-leveraged-and-inverse-etfs",
+    "https://www.rexshares.com/rex-shares-launches-three-new-t-rex-single-stock-etfs-on-bmnr-crwv-and-crcl/"
+   ]
+  },
+  {
+   "ticker": "CIR",
+   "issuer": "Corgi",
+   "underlying": "CRCL",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2026-07-07",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Corgi Circle Internet Group 2x ETF; inception date from issuer fund-page metadata. AUM not found.",
+   "sources": [
+    "https://corgifunds.com/cir"
+   ]
+  },
+  {
+   "ticker": "BMNU",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "BMNR",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-09-26",
+   "aum_usd": 115890000.0,
+   "aum_as_of": "2026-11-25",
+   "region": "US",
+   "notes": "$115.89M as of the 2026-11-25 close (StockAnalysis); Yahoo showed $163M in late July 2026. Launch 2025-09-26 per most sources (AAII says 2025-09-25).",
+   "sources": [
+    "https://stockanalysis.com/etf/bmnu/",
+    "https://www.rexshares.com/rex-shares-launches-three-new-t-rex-single-stock-etfs-on-bmnr-crwv-and-crcl/",
+    "https://www.aaii.com/etf/ticker/BMNU"
+   ]
+  },
+  {
+   "ticker": "BMNG",
+   "issuer": "Leverage Shares",
+   "underlying": "BMNR",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Leverage Shares 2X Long BMNR Daily ETF. Latest dated AUM is stale: $41.43M on 2026-09-02 (P&I). Launch date not found.",
+   "sources": [
+    "https://etf.pionline.com/fund/BMNG"
+   ]
+  },
+  {
+   "ticker": "GLXU",
+   "issuer": "REX Shares / Tuttle (T-REX)",
+   "underlying": "GLXY",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-08-08",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "T-REX 2X Long GLXY Daily Target ETF. Launch 2025-08-08 (StockAnalysis; Robinhood says 2025-08-07). AUM stale: ~$6.27M as of Apr 2026.",
+   "sources": [
+    "https://stockanalysis.com/etf/glxu/",
+    "https://robinhood.com/us/en/stocks/GLXU"
+   ]
+  },
+  {
+   "ticker": "IREX",
+   "issuer": "Tradr",
+   "underlying": "IREN",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-10-22",
+   "aum_usd": 27000000.0,
+   "aum_as_of": "2026-12",
+   "region": "US",
+   "notes": "APPROXIMATE: $27.0M per a December-2026-dated comparison (Tickeron); 1.30% fee.",
+   "sources": [
+    "https://stockanalysis.com/etf/irex/",
+    "https://www.tradretfs.com/irex",
+    "https://tickeron.com/blogs/irex-vs-spxl-weighing-tradr-s-2x-iren-bet-against-direxion-s-3x-s-p-500-fund-53818/"
+   ]
+  },
+  {
+   "ticker": "IRE",
+   "issuer": "Defiance",
+   "underlying": "IREN",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": "2025-10-20",
+   "aum_usd": 61970000.0,
+   "aum_as_of": "2026-11-30",
+   "region": "US",
+   "notes": "$61.97M per Defiance's fund explorer (page data as of 2026-11-30); a third-party list showed $88.1M. Inception date from a single third-party source.",
+   "sources": [
+    "https://www.defianceetfs.com/explore-our-etfs/",
+    "https://leveragedposition.com/blog/leveraged-iren-etfs/"
+   ]
+  },
+  {
+   "ticker": "RIOX",
+   "issuer": "Defiance",
+   "underlying": "RIOT",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": 14630000.0,
+   "aum_as_of": "2026-11-30",
+   "region": "US",
+   "notes": "$14.63M per Defiance's fund explorer (page data ~2026-11-30). Launch date not found.",
+   "sources": [
+    "https://www.defianceetfs.com/explore-our-etfs/"
+   ]
+  },
+  {
+   "ticker": "MRAL",
+   "issuer": "GraniteShares",
+   "underlying": "MARA",
+   "underlying_type": "crypto_equity",
+   "leverage": 2,
+   "strategy": "leveraged",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "GraniteShares 2x Long MARA Daily ETF; only a list entry found (~$2.1M average 20-day dollar volume). Launch date and AUM not found.",
+   "sources": [
+    "https://tradebrigade.co/leveraged-etfs/"
+   ]
+  },
+  {
+   "ticker": "MSTY",
+   "issuer": "YieldMax",
+   "underlying": "MSTR",
+   "underlying_type": "crypto_equity",
+   "leverage": 1,
+   "strategy": "covered_call",
+   "launch": "2024-02-21",
+   "aum_usd": 580000000.0,
+   "aum_as_of": "2026-12-01",
+   "region": "US",
+   "notes": "APPROXIMATE: ~$580M as of 2026-12-01 (DividendVision); a 2026-11-25 catalog showed $1.0B, so sources conflict. Synthetic covered-call on MSTR; headline yield ~86%.",
+   "sources": [
+    "https://www.dividendvision.com/compare/cony-vs-msty",
+    "https://www.dividendvision.com/compare/btci-vs-msty",
+    "https://www.tradingview.com/symbols/AMEX-MSTY/"
+   ]
+  },
+  {
+   "ticker": "CONY",
+   "issuer": "YieldMax",
+   "underlying": "COIN",
+   "underlying_type": "crypto_equity",
+   "leverage": 1,
+   "strategy": "covered_call",
+   "launch": "2023-08-14",
+   "aum_usd": 202000000.0,
+   "aum_as_of": "2026-12-01",
+   "region": "US",
+   "notes": "~$202M as of 2026-12-01 (DividendVision); $218.1M on 2026-11-25. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.dividendvision.com/compare/cony-vs-msty",
+    "https://www.dividendvision.com/compare/btci-vs-cony"
+   ]
+  },
+  {
+   "ticker": "YBIT",
+   "issuer": "YieldMax",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 1,
+   "strategy": "covered_call",
+   "launch": "2024-04-22",
+   "aum_usd": 34300000.0,
+   "aum_as_of": "2026-11-25",
+   "region": "US",
+   "notes": "~$34.3M (catalog dated 2026-11-25). TipRanks: an $11.43M outflow on 2026-11-18 equal to 31.8% of its then-$35.96M AUM. Writes calls on bitcoin ETP exposure. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.tipranks.com/news/cryptocurrencies/bitcoins-income-bet-takes-a-31-8-aum-hit-as-ybit-sees-heavy-outflow",
+    "https://www.dividendvision.com/best/btci-alternatives"
+   ]
+  },
+  {
+   "ticker": "BTCI",
+   "issuer": "NEOS",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 1,
+   "strategy": "covered_call",
+   "launch": "2024-10-17",
+   "aum_usd": 1030000000.0,
+   "aum_as_of": "2026-11-25",
+   "region": "US",
+   "notes": "~$1.03B (catalog dated 2026-11-25); $1.38B on 2026-10-05. Largest bitcoin option-income ETF; ~25-27% distribution yield. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.dividendvision.com/compare/btci-vs-cony",
+    "https://www.dividendvision.com/best/btci-alternatives"
+   ]
+  },
+  {
+   "ticker": "YBTC",
+   "issuer": "Roundhill",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 1,
+   "strategy": "covered_call",
+   "launch": "2024-01-18",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "US",
+   "notes": "Roundhill Bitcoin Covered Call Strategy ETF; ticker appears in session results but no AUM found. Launch date from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://totalrealreturns.com/n/YBIT,YBTC,BTCI,MSTY"
+   ]
+  },
+  {
+   "ticker": "BTC3",
+   "issuer": "Leverage Shares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": 3,
+   "strategy": "leveraged",
+   "launch": "2025-11-25",
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "EU",
+   "notes": "Leverage Shares 3x Long Bitcoin ETP. Leverage Shares became the 20th crypto ETP issuer on SIX Swiss Exchange on 2025-11-25, listing 3x long and -3x short ETPs on BTC and ETH (sibling tickers not captured, so not listed as separate rows). AUM not found.",
+   "sources": [
+    "https://crypto.leverageshares.com/etps/leverage-shares-3x-long-bitcoin-etp",
+    "https://crypto.leverageshares.com/",
+    "https://www.six-group.com/en/newsroom/media-releases/2025/20251125-leverage-shares-crypto-etp-issuer.html"
+   ]
+  },
+  {
+   "ticker": "SBTC",
+   "issuer": "21Shares",
+   "underlying": "BTC",
+   "underlying_type": "crypto",
+   "leverage": -1,
+   "strategy": "inverse",
+   "launch": null,
+   "aum_usd": null,
+   "aum_as_of": null,
+   "region": "EU",
+   "notes": "21Shares Short Bitcoin ETP (-1x). Existence and ticker are from prior knowledge, not re-verified in this session (the verifying search could not be run - search budget exhausted). Launch date and AUM not verified.",
+   "sources": []
+  }
+ ],
+ "eu_etp_underlyings": [
+  {
+   "underlying": "BTC",
+   "issuers": [
+    "21Shares",
+    "CoinShares",
+    "WisdomTree",
+    "VanEck",
+    "Bitwise (ex-ETC Group)",
+    "Virtune",
+    "Valour",
+    "BlackRock iShares"
+   ],
+   "leveraged_available": true,
+   "notes": "Deepest shelf. Leveraged: Leverage Shares 3x long / -3x short Bitcoin ETPs (SIX, Nov 2025); 21Shares Short Bitcoin (not re-verified). BlackRock/WisdomTree/21Shares BTC ETNs are among the nine offered by Hargreaves Lansdown. WisdomTree single-asset coverage is from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.tokensonar.com/etf-tracker.html",
+    "https://www.virtune.com/en/product/bitcoin",
+    "https://crypto.leverageshares.com/",
+    "https://coinalertnews.com/news/2026/09/03/hargreaves-lansdown-crypto-etns"
+   ]
+  },
+  {
+   "underlying": "ETH",
+   "issuers": [
+    "21Shares",
+    "CoinShares (staked)",
+    "WisdomTree",
+    "VanEck",
+    "Bitwise (ex-ETC Group)",
+    "Virtune",
+    "Valour"
+   ],
+   "leveraged_available": true,
+   "notes": "Includes staking variants (CoinShares staked ETH; WisdomTree Physical Lido Staked Ether 'LIST', backed by stETH). Leveraged: Leverage Shares 3x long / -3x short Ethereum ETPs. WisdomTree single-asset coverage is from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.theblock.co/post/381549/wisdomtree-first-market-ethereum-staking-fund-lido-steth",
+    "https://crypto.leverageshares.com/"
+   ]
+  },
+  {
+   "underlying": "SOL",
+   "issuers": [
+    "21Shares (staking, Jito staked SOL)",
+    "CoinShares (staked)",
+    "WisdomTree",
+    "VanEck",
+    "Bitwise",
+    "Virtune (staked)",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "No leveraged SOL ETP confirmed in this session (unknown rather than verified-absent). WisdomTree single-asset coverage is from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.tokensonar.com/etf-tracker.html",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "XRP",
+   "issuers": [
+    "21Shares (AXRP)",
+    "CoinShares",
+    "WisdomTree",
+    "Virtune",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Virtune XRP ETP listed Nasdaq Stockholm Jul 2024, Xetra May 2025. No leveraged XRP ETP confirmed. WisdomTree single-asset coverage is from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://finviz.com/news/64774/virtune-accelerates-european-expansion-with-xrp-etp-debut-on-deutsche-borse-xetra"
+   ]
+  },
+  {
+   "underlying": "ADA",
+   "issuers": [
+    "CoinShares (staked)",
+    "Bitwise (physical)",
+    "WisdomTree",
+    "21Shares"
+   ],
+   "leveraged_available": false,
+   "notes": "Notable: physically backed ADA ETPs exist in Europe while no US spot ADA ETF is confirmed live. 21Shares and WisdomTree ADA products are from prior knowledge, not re-verified in this session (not surfaced in session results).",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.tokensonar.com/etf-tracker.html"
+   ]
+  },
+  {
+   "underlying": "DOT",
+   "issuers": [
+    "21Shares (ADOT)",
+    "CoinShares (staked)",
+    "VanEck",
+    "Virtune",
+    "WisdomTree"
+   ],
+   "leveraged_available": false,
+   "notes": "WisdomTree single-asset coverage is from prior knowledge, not re-verified in this session.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "AVAX",
+   "issuers": [
+    "21Shares (staking)",
+    "VanEck",
+    "Bitwise (staking)",
+    "Virtune"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.tokensonar.com/etf-tracker.html",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "LINK",
+   "issuers": [
+    "21Shares",
+    "CoinShares",
+    "VanEck",
+    "Virtune"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "LTC",
+   "issuers": [
+    "CoinShares",
+    "Virtune"
+   ],
+   "leveraged_available": false,
+   "notes": "Legacy ETC Group/Bitwise LTC product not verified in session.",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "DOGE",
+   "issuers": [
+    "21Shares",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Valour launched the Nordics' first DOGE ETP.",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.valour.com/en/products",
+    "https://www.stocktitan.net/news/DEFTF/de-fi-technologies-subsidiary-valour-launches-first-dogecoin-doge-215urxdmvzpp.html"
+   ]
+  },
+  {
+   "underlying": "BNB",
+   "issuers": [
+    "CoinShares (staked)",
+    "Virtune"
+   ],
+   "leveraged_available": false,
+   "notes": "21Shares BNB ETP exists per prior knowledge but was not surfaced in session results.",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "SUI",
+   "issuers": [
+    "21Shares (ASUI, staking)",
+    "VanEck",
+    "Virtune",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.valour.com/en"
+   ]
+  },
+  {
+   "underlying": "HYPE",
+   "issuers": [
+    "21Shares (staking)",
+    "VanEck (VHRL)",
+    "Virtune",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html",
+    "https://www.valour.com/en/products"
+   ]
+  },
+  {
+   "underlying": "NEAR",
+   "issuers": [
+    "21Shares (staking)",
+    "Bitwise (staking)"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.tokensonar.com/etf-tracker.html"
+   ]
+  },
+  {
+   "underlying": "XLM",
+   "issuers": [
+    "21Shares (AXLM)",
+    "Virtune"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html"
+   ]
+  },
+  {
+   "underlying": "UNI",
+   "issuers": [
+    "21Shares (AUNI)",
+    "CoinShares"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets",
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/"
+   ]
+  },
+  {
+   "underlying": "AAVE",
+   "issuers": [
+    "21Shares"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets"
+   ]
+  },
+  {
+   "underlying": "INJ",
+   "issuers": [
+    "21Shares (AINJ, staking)"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.21shares.com/en-eu/product-documents/factsheets"
+   ]
+  },
+  {
+   "underlying": "ZEC",
+   "issuers": [
+    "21Shares"
+   ],
+   "leveraged_available": false,
+   "notes": "21Shares Zcash ETP (ticker ZCASH) launched 2026-09-22.",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2026/09/22/3365982/0/en/21shares-expands-product-suite-with-launches-of-ether-fi-etp-ethfi-and-zcash-etp-zcash.html"
+   ]
+  },
+  {
+   "underlying": "ETHFI",
+   "issuers": [
+    "21Shares"
+   ],
+   "leveraged_available": false,
+   "notes": "21Shares ether.fi ETP launched 2026-09-22.",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2026/09/22/3365982/0/en/21shares-expands-product-suite-with-launches-of-ether-fi-etp-ethfi-and-zcash-etp-zcash.html"
+   ]
+  },
+  {
+   "underlying": "TON",
+   "issuers": [
+    "CoinShares (staked)",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "21Shares Toncoin staking ETP exists per prior knowledge but was not surfaced in session results.",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.stocktitan.net/news/DEFTF/de-fi-technologies-subsidiary-valour-launches-first-dogecoin-doge-215urxdmvzpp.html"
+   ]
+  },
+  {
+   "underlying": "ALGO",
+   "issuers": [
+    "CoinShares (staked)",
+    "VanEck"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/",
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf"
+   ]
+  },
+  {
+   "underlying": "ATOM",
+   "issuers": [
+    "CoinShares (staked)"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/"
+   ]
+  },
+  {
+   "underlying": "XTZ",
+   "issuers": [
+    "CoinShares (staked)"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/"
+   ]
+  },
+  {
+   "underlying": "SEI",
+   "issuers": [
+    "CoinShares (staked)"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/"
+   ]
+  },
+  {
+   "underlying": "POL",
+   "issuers": [
+    "CoinShares (staked)"
+   ],
+   "leveraged_available": false,
+   "notes": "Listed by CoinShares as 'Polygon'.",
+   "sources": [
+    "https://coinshares.com/fi-en/insights/knowledge/understanding-the-coinshares-crypto-product-range/"
+   ]
+  },
+  {
+   "underlying": "TRX",
+   "issuers": [
+    "VanEck"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf"
+   ]
+  },
+  {
+   "underlying": "PYTH",
+   "issuers": [
+    "VanEck"
+   ],
+   "leveraged_available": false,
+   "notes": "",
+   "sources": [
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf"
+   ]
+  },
+  {
+   "underlying": "TIA",
+   "issuers": [
+    "VanEck"
+   ],
+   "leveraged_available": false,
+   "notes": "Celestia.",
+   "sources": [
+    "https://www.vaneck.com/globalassets/home/ucits/documents/etn-prospectus/2026-08-31_clean_base_prospectus_prolongation_2026.pdf"
+   ]
+  },
+  {
+   "underlying": "APT",
+   "issuers": [
+    "Bitwise (staking)"
+   ],
+   "leveraged_available": false,
+   "notes": "Bitwise withdrew its US Aptos ETF filing in Nov 2026; the European staking ETP remains.",
+   "sources": [
+    "https://www.tokensonar.com/etf-tracker.html"
+   ]
+  },
+  {
+   "underlying": "CC",
+   "issuers": [
+    "Bitwise"
+   ],
+   "leveraged_available": false,
+   "notes": "Canton (Bitwise Canton ETP).",
+   "sources": [
+    "https://www.tokensonar.com/etf-tracker.html"
+   ]
+  },
+  {
+   "underlying": "TAO",
+   "issuers": [
+    "Virtune",
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Bittensor.",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2026/07/03/3321744/0/en/virtune-ab-publ-virtune-has-completed-the-monthly-rebalancing-for-june-2026-of-its-virtune-crypto-top-10-index-etp-the-first-crypto-index-etp-in-the-nordics.html",
+    "https://www.valour.com/en/products"
+   ]
+  },
+  {
+   "underlying": "HBAR",
+   "issuers": [
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Valour Hedera ETP suite (2.5% fee) drew ~US$11M in April 2026.",
+   "sources": [
+    "https://www.valour.com/en/products",
+    "https://reflexivity.dev/reports/hedera-q2-2026"
+   ]
+  },
+  {
+   "underlying": "KAS",
+   "issuers": [
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Kaspa.",
+   "sources": [
+    "https://www.valour.com/en/products"
+   ]
+  },
+  {
+   "underlying": "LONG_TAIL",
+   "issuers": [
+    "Valour"
+   ],
+   "leveraged_available": false,
+   "notes": "Valour had 99 listed ETPs as of Sept 2025 (and added 8 more SEK ETPs on Spotlight on 2026-11-05), incl. Immutable (IMX), Quant (QNT), Theta, IOTA, Form; Valour AUM ~ $422M as of 2026-11-27. Full list not enumerated.",
+   "sources": [
+    "https://www.globenewswire.com/news-release/2025/09/24/3155264/0/en/Valour-Launches-Thirteen-New-ETPs-on-Spotlight-Stock-Market-Reaches-99-Listed-ETPs-and-Further-Bolsters-the-Largest-Digital-Asset-ETP-Selection-Globally.html",
+    "https://www.prnewswire.com/news-releases/defi-technologies-provides-november-corporate-update-valour-posts-approximately-9-5-million-in-preliminary-inflows-as-us-spot-bitcoin-etfs-see-record-monthly-outflows-302955189.html"
+   ]
+  },
+  {
+   "underlying": "MULTI",
+   "issuers": [
+    "WisdomTree (WCRP CoinDesk 20, ALTC altcoins)",
+    "Virtune (Crypto Top 10, AI Crypto Index)",
+    "21Shares (baskets)",
+    "VanEck (Crypto Leaders - older notice only)"
+   ],
+   "leveraged_available": false,
+   "notes": "Index/basket ETPs. WisdomTree reports ~ $3bn across 11 physically backed crypto ETPs.",
+   "sources": [
+    "https://www.wisdomtree.eu/en-gb/products/ucits-etfs-unleveraged-etps/cryptocurrency/wisdomtree-physical-coindesk-20",
+    "https://www.wisdomtree.com/be/products/digital-assets/wisdomtree-physical-crypto-altcoins",
+    "https://www.virtune.com/en/product/top10sek",
+    "https://www.21shares.com/en-uk/product"
+   ]
+  },
+  {
+   "underlying": "CRYPTO_EQUITY_LEVERAGED",
+   "issuers": [
+    "Leverage Shares",
+    "GraniteShares"
+   ],
+   "leveraged_available": null,
+   "notes": "NOT VERIFIED: 3x/short single-stock ETPs on MSTR/COIN from Leverage Shares and GraniteShares (LSE/Xetra) are known to exist from prior knowledge, but the verifying search could not be run (search budget exhausted), so no tickers are recorded.",
+   "sources": []
+  }
+ ],
+ "broker_availability": [
+  {
+   "broker": "Interactive Brokers",
+   "us_spot_etfs": "partial",
+   "us_leveraged_etfs": "partial",
+   "single_stock_leveraged": "partial",
+   "eu_etps": "yes",
+   "notes": "Depends on client residency. US/non-EEA clients: all US-listed spot, leveraged and single-stock ETFs. UK/EEA RETAIL clients: US-listed ETFs are blocked because they have no PRIIPs KID (IBKR's own FAQ; workaround = elective-professional status, or CFDs on large US ETFs), but European crypto ETPs/ETNs and LSE/Xetra leveraged ETPs with KIDs are tradable; IBKR is named among UK platforms offering crypto ETNs since the FCA ban ended on 2025-10-08.",
+   "sources": [
+    "https://www.interactivebrokers.com/support/faq/content/priips-regulation-1136192471",
+    "https://www.theblock.co/post/398415/uk-investors-regain-tax-free-access-to-crypto-etns-via-innovative-finance-isa-route"
+   ]
+  },
+  {
+   "broker": "Charles Schwab",
+   "us_spot_etfs": "yes",
+   "us_leveraged_etfs": "yes",
+   "single_stock_leveraged": "yes",
+   "eu_etps": "no",
+   "notes": "NOT VERIFIED THIS SESSION (search budget exhausted before broker-specific checks); values reflect prior knowledge of standing policy. Schwab lists US spot crypto ETFs and leveraged/inverse and single-stock ETFs (a Schwab research page for CONL exists); European ETPs are not offered to US retail accounts.",
+   "sources": [
+    "https://www.schwab.wallst.com/Prospect/Research/etfs/summary.asp?symbol=conl"
+   ]
+  },
+  {
+   "broker": "Fidelity",
+   "us_spot_etfs": "yes",
+   "us_leveraged_etfs": "partial",
+   "single_stock_leveraged": "partial",
+   "eu_etps": "no",
+   "notes": "NOT VERIFIED THIS SESSION (search budget exhausted before broker-specific checks); values reflect prior knowledge of standing policy. Fidelity issues its own spot funds (FBTC, FETH, FSOL) and has filed for FLNK. Leveraged/inverse products are available but typically require an acknowledgement/designated-investments agreement - hence 'partial'.",
+   "sources": [
+    "https://www.kucoin.com/news/insight/LINK/6b0c3940fe5fdf0007d5e9e7"
+   ]
+  },
+  {
+   "broker": "Vanguard",
+   "us_spot_etfs": "partial",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "no",
+   "notes": "Since 2025-12-02 Vanguard brokerage allows third-party spot crypto ETFs/mutual funds (BTC, ETH, XRP, SOL etc.) but excludes memecoin ETFs. It has not accepted purchases of leveraged or inverse ETFs/ETNs since 2019-01-22 (existing holdings can be held/sold), which covers 2x crypto and single-stock leveraged ETFs.",
+   "sources": [
+    "https://investor.vanguard.com/investor-resources-education/etfs/leveraged-inverse-etf-etn",
+    "https://www.theblock.co/news/markets/2025-12-01-vanguard-clients-trade-funds-crypto-bitcoin-xrp-solana-starting-week-bloomberg-380997",
+    "https://www.etf.com/sections/features/vanguard-allow-trading-crypto-etfs-its-platform"
+   ]
+  },
+  {
+   "broker": "Robinhood",
+   "us_spot_etfs": "yes",
+   "us_leveraged_etfs": "yes",
+   "single_stock_leveraged": "yes",
+   "eu_etps": "no",
+   "notes": "US brokerage: quote/trade pages exist for leveraged crypto and single-stock ETFs (SLON, GLXU, COIO), so US-listed families are available to US customers. European ETPs not offered. Robinhood UK/EU availability NOT verified.",
+   "sources": [
+    "https://robinhood.com/stocks/SLON",
+    "https://robinhood.com/us/en/stocks/GLXU",
+    "https://robinhood.com/us/en/stocks/COIO/"
+   ]
+  },
+  {
+   "broker": "eToro",
+   "us_spot_etfs": null,
+   "us_leveraged_etfs": null,
+   "single_stock_leveraged": null,
+   "eu_etps": null,
+   "notes": "NOT VERIFIED - the broker-specific search could not be run (search budget exhausted). Only data point found: eToro is reported to have no plans to offer an Innovative Finance ISA for crypto ETNs in the UK. Expect residency-dependent access (US-listed ETFs restricted for UK/EEA retail by PRIIPs).",
+   "sources": [
+    "https://based.info/uk-crypto-isa-promise-unravels-as-no-major-platform-will-offer-tax-free-products/"
+   ]
+  },
+  {
+   "broker": "Trading 212",
+   "us_spot_etfs": "no",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "yes",
+   "notes": "UK/EU retail platform: offers European crypto ETNs/ETPs (named among UK platforms offering crypto ETNs; the FT reported it sold them to UK retail between Oct 2025 and Jan 2026 before holding the relevant permission and then applied for it). US-listed ETFs are not available to its UK/EEA retail clients (PRIIPs/KID) - this 'no' is prior knowledge, not re-verified; LSE-listed leveraged ETPs (incl. single-stock) are the substitute.",
+   "sources": [
+    "https://www.theblock.co/post/398415/uk-investors-regain-tax-free-access-to-crypto-etns-via-innovative-finance-isa-route",
+    "https://en.wikipedia.org/wiki/Trading_212"
+   ]
+  },
+  {
+   "broker": "Hargreaves Lansdown",
+   "us_spot_etfs": "no",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "partial",
+   "notes": "Began offering crypto ETNs on 2026-09-03 (~11 months after the FCA ban was lifted): nine BTC/ETH ETNs from BlackRock, WisdomTree, 21Shares and others. Gated: self-certification, appropriateness test, 24-hour wait before first purchase, 10% portfolio cap. Not eligible for Stocks & Shares ISAs since 2026-04-06 (IFISA only); SIPP and general accounts allowed. US-listed ETFs unavailable to UK retail (no KID) - prior knowledge.",
+   "sources": [
+    "https://coinalertnews.com/news/2026/09/03/hargreaves-lansdown-crypto-etns",
+    "https://dailycoin.com/uk-investment-giant-hl-opens-crypto-etn-trading-to-2m-clients",
+    "https://www.coindesk.com/policy/2025/10/11/bitcoin-is-not-an-asset-class-says-one-of-uk-s-largest-retail-investment-platforms"
+   ]
+  },
+  {
+   "broker": "AJ Bell",
+   "us_spot_etfs": "no",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "partial",
+   "notes": "LOW CONFIDENCE on eu_etps: Sept-2026 secondary reports say AJ Bell (with interactive investor and Aviva) added crypto ETNs within weeks of the Oct 2025 FCA change, while 2025 reports said it would not offer them immediately; no primary AJ Bell source found. AJ Bell has said it has no plans for an IFISA. US-listed ETFs unavailable to UK retail (no KID) - prior knowledge.",
+   "sources": [
+    "https://www.pickaxe.io/resources/news/uk-etns-and-clarity-act-signal-regulatory-momentum",
+    "https://www.investomania.co.uk/the-great-crypto-etn-waiting-game-unbanned-but-unavailable/",
+    "https://based.info/uk-crypto-isa-promise-unravels-as-no-major-platform-will-offer-tax-free-products/"
+   ]
+  },
+  {
+   "broker": "DEGIRO",
+   "us_spot_etfs": "no",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "yes",
+   "notes": "EU retail: wide shelf of crypto ETPs/ETNs (VanEck, 21Shares, WisdomTree etc. on its country sites); some reports say direct crypto trading was added in several countries from Oct 2025 (conflicting). US-domiciled ETFs unavailable to retail because of PRIIPs/KID (elective-professional clients excepted).",
+   "sources": [
+    "https://www.degiro.ie/investing/crypto-etps",
+    "https://www.degiro.nl/zelf-beleggen/crypto-etps",
+    "https://quantroutine.com/brokers/degiro/"
+   ]
+  },
+  {
+   "broker": "Saxo",
+   "us_spot_etfs": "no",
+   "us_leveraged_etfs": "no",
+   "single_stock_leveraged": "no",
+   "eu_etps": "yes",
+   "notes": "Offers crypto ETPs/ETNs; for UK clients 13 of 17 FCA-eligible crypto ETNs were available at launch (Oct 2025), subject to an appropriateness test. Saxo's launch note about ISA eligibility is superseded by the April 2026 HMRC change (IFISA only). Note Saxo made some ETCs/ETNs professional-only from 2025-09-25. 'no' for US-listed ETFs applies to UK/EEA retail (PRIIPs) and is prior knowledge, not re-verified.",
+   "sources": [
+    "https://www.help.saxo/hc/en-gb/articles/30877485121949-Crypto-ETNs-for-UK-Clients",
+    "https://www.home.saxo/en-gb/content/articles/equities/cryptos-coming-all-you-need-to-know-about-crypto-etns-at-saxo-30092025",
+    "https://www.help.saxo/hc/en-us/articles/29948830107805-Who-can-trade-high-risk-instruments-like-ETCs-and-ETNs"
+   ]
+  }
+ ],
+ "headline_facts": [
+  {
+   "fact": "US spot bitcoin ETFs (12 funds) held $56.04B, 6.21% of bitcoin's market cap, with $49.42B cumulative net inflows.",
+   "as_of": "2026-12-04",
+   "source": "https://sosovalue.com/assets/etf/us-crypto-spot"
+  },
+  {
+   "fact": "US spot bitcoin ETFs had their worst month on record in November 2026: $6.2B of net outflows, with total net assets down ~30% to about $69B.",
+   "as_of": "2026-11-30",
+   "source": "https://cointelegraph.com/markets/btc-etf-november-worst-month-6-2-billion-outflow"
+  },
+  {
+   "fact": "US spot ether ETFs (11 funds) held $7.65B, 4.46% of ETH's market cap.",
+   "as_of": "2026-12-04",
+   "source": "https://sosovalue.com/assets/etf/us-crypto-spot"
+  },
+  {
+   "fact": "Spot XRP ETFs ($862.8M, 5 funds) are now larger than spot Solana ETFs ($752.2M, 9 funds).",
+   "as_of": "2026-12-04",
+   "source": "https://sosovalue.com/assets/etf/us-crypto-spot"
+  },
+  {
+   "fact": "Grayscale's Zcash ETF (ZCSH), launched 2026-08-25, holds $560M - a single fund nearly the size of the whole Solana ETF category.",
+   "as_of": "2026-12-04",
+   "source": "https://sosovalue.com/assets/etf/us-crypto-spot"
+  },
+  {
+   "fact": "At least 14 underlyings beyond BTC and ETH have a live US spot ETF (SOL, XRP, DOGE, LTC, HBAR, LINK, AVAX, SUI, DOT, HYPE, BNB, ZEC, NEAR, INJ); 30 such funds across 11 coins listed between 2025-10-28 and 2026-06-03 alone.",
+   "as_of": "2026-12-05",
+   "source": "https://cryptoetf.today/en/blog/new-crypto-etfs-2026-full-list"
+  },
+  {
+   "fact": "No US spot Cardano ETF could be confirmed as trading (Grayscale's GADA is still pending), although Cardano ETPs are available in Europe from CoinShares and Bitwise.",
+   "as_of": "2026-12-05",
+   "source": "https://www.kucoin.com/news/flash/grayscale-plans-to-launch-cardano-etf-by-end-of-2026"
+  },
+  {
+   "fact": "Bitwise liquidated its spot Dogecoin ETF (BWOW) about 10 months after launch; all US spot DOGE ETFs together hold only ~$13.4M.",
+   "as_of": "2026-10-21",
+   "source": "https://theblock.co/news/markets/2026-09-10-bitwise-shuts-down-dogecoin-etf-less-than-a-year-after-launch-414184"
+  },
+  {
+   "fact": "Bitwise's BSOL became the first Solana ETF to reach $1B AUM on 2026-08-28; the whole SOL category has since shrunk to ~$0.75B.",
+   "as_of": "2026-12-04",
+   "source": "https://theblock.co/news/markets/2026-08-28-bitwise-fund-is-first-solana-etf-to-hit-1-billion-aum-413035"
+  },
+  {
+   "fact": "73 leveraged and inverse ETFs had closed in 2026 as of 23 July (Morningstar Direct), including crypto-linked LMBO and REKT in April.",
+   "as_of": "2026-07-23",
+   "source": "https://cryptobriefing.com/leveraged-etfs-surge-record-shutdowns-2026/"
+  },
+  {
+   "fact": "The SEC approved a rule change on 2026-10-02 clearing six 3x leveraged ETPs (including Bitcoin and Ether) for US listing; trading still awaited an effective S-1.",
+   "as_of": "2026-10-02",
+   "source": "https://cryptobriefing.com/sec-approves-3x-leveraged-bitcoin-ether-etps/"
+  },
+  {
+   "fact": "GraniteShares' 2x Coinbase ETF (CONL) had $380.7M in net assets at a NAV of $1.55, against a 52-week high above $52.",
+   "as_of": "2026-11-20",
+   "source": "https://sg.finance.yahoo.com/quote/CONL/"
+  },
+  {
+   "fact": "Vanguard opened its brokerage to third-party crypto ETFs on 2025-12-02 but still refuses purchases of leveraged/inverse ETFs (since 2019) and memecoin ETFs.",
+   "as_of": "2026-12-05",
+   "source": "https://investor.vanguard.com/investor-resources-education/etfs/leveraged-inverse-etf-etn"
+  },
+  {
+   "fact": "Hargreaves Lansdown started offering nine Bitcoin/Ether ETNs to ~2M UK clients on 2026-09-03, with an appropriateness test, 24-hour cooling-off and a 10% portfolio cap.",
+   "as_of": "2026-09-03",
+   "source": "https://coinalertnews.com/news/2026/09/03/hargreaves-lansdown-crypto-etns"
+  },
+  {
+   "fact": "UK retail access to crypto ETNs reopened on 2025-10-08, but from 2026-04-06 they are eligible only for Innovative Finance ISAs, not Stocks & Shares ISAs.",
+   "as_of": "2026-04-06",
+   "source": "https://www.theblock.co/post/398415/uk-investors-regain-tax-free-access-to-crypto-etns-via-innovative-finance-isa-route"
+  },
+  {
+   "fact": "EEA and UK retail clients cannot buy US-listed ETFs (IBIT, BITX, MSTU etc.) at Interactive Brokers because the issuers publish no PRIIPs KID.",
+   "as_of": "2026-12-05",
+   "source": "https://www.interactivebrokers.com/support/faq/content/priips-regulation-1136192471"
+  },
+  {
+   "fact": "Valour (DeFi Technologies) had 99 listed crypto ETPs by Sept 2025 - the broadest selection of underlyings - and ~$422M AUM as of 2026-11-27.",
+   "as_of": "2026-11-27",
+   "source": "https://www.prnewswire.com/news-releases/defi-technologies-provides-november-corporate-update-valour-posts-approximately-9-5-million-in-preliminary-inflows-as-us-spot-bitcoin-etfs-see-record-monthly-outflows-302955189.html"
+  },
+  {
+   "fact": "WisdomTree manages about $3bn across 11 physically backed crypto ETPs in Europe.",
+   "as_of": "2026",
+   "source": "https://www.wisdomtree.eu/en-gb/products/ucits-etfs-unleveraged-etps/cryptocurrency/wisdomtree-physical-coindesk-20"
+  },
+  {
+   "fact": "Leverage Shares became the 20th crypto ETP issuer on SIX Swiss Exchange with 3x long and -3x short Bitcoin and Ether ETPs.",
+   "as_of": "2025-11-25",
+   "source": "https://www.six-group.com/en/newsroom/media-releases/2025/20251125-leverage-shares-crypto-etp-issuer.html"
+  },
+  {
+   "fact": "The largest leveraged ether ETF, ETHU, held $480M, down from about $1.57B a year earlier.",
+   "as_of": "2026-11-27",
+   "source": "https://www.tipranks.com/news/cryptocurrencies/ethers-leveraged-bet-loses-4-million-as-ethu-investors-pull-back"
+  }
+ ],
+ "coverage_notes": [
+  "Research method: WebSearch only. Direct page fetches were not possible (hosts outside the session's network allowlist), so every figure comes from search-result extracts, not from reading the page itself.",
+  "The session's shared WebSearch budget ran out before the last four queries (Schwab/Fidelity policy, Trading 212/eToro/Robinhood UK, GraniteShares/Leverage Shares single-stock ETPs, 21Shares/WisdomTree/Bitwise-ETC Group product lists). Rows affected are flagged 'NOT VERIFIED' or 'prior knowledge' in their notes.",
+  "Extra fields beyond the requested shape: 'aum_as_of' on spot_by_underlying and leveraged_inverse rows, and this 'coverage_notes' array.",
+  "AUM rule used: a number is given only when a dated (Oct-Dec 2026) or mutually consistent source figure exists; otherwise null with the candidate figures in notes. Crypto fell sharply in Nov-Dec 2026 (BTC ~ $77.9k on 1 Nov to ~ $60k on 30 Nov and ~ $45-50k by 4 Dec), so any figure dated before December overstates current AUM, especially for 2x funds.",
+  "top_fund_adv_usd is null for every underlying except BTC (and the BTC value is derived, not published): no reliable average-daily-dollar-volume figures surfaced.",
+  "Tickers seen in list pages but NOT recorded as rows because issuer/underlying/leverage could not be confirmed: BTCU, SUIL, CHNU, EVMU, ZECX (leveraged crypto list); SOLX and XRPK (T-REX 2x SOL / 2x XRP, reported as being shut down - timing unverified); SOLC and QSOL (spot SOL); MSTP and MSDD (GraniteShares MSTR); CONI; MSST.",
+  "Leverage value 1 on covered_call rows means unlevered exposure with an options overlay."
+ ]
+}

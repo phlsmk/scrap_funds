@@ -1,0 +1,1116 @@
+{
+ "as_of": "2026-12-05",
+ "method_note": "Compiled from web-search result extracts only. Direct page fetches were blocked by the session network allowlist, so provider pages / IR PDFs listed as sources were NOT opened in full; figures are as quoted in search extracts of those documents or in trade press. The shared web-search budget ran out before every provider could be completed, so many product-list fields are null. Values marked 'background knowledge' in notes were not re-verified this session. revenue_usd_m is filled only where the source reports USD (or a cited USD conversion); no FX conversion was performed. Extra key financials.other_periods holds other reporting periods.",
+ "providers": [
+  {
+   "name": "IG Group",
+   "hq": "UK",
+   "listed": "LSE: IGG",
+   "crypto_cfd_count": 14,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "BCH",
+    "LTC",
+    "ADA",
+    "DOT",
+    "DOGE",
+    "LINK",
+    "UNI",
+    "EOS",
+    "XLM"
+   ],
+   "crypto_indices": [
+    "Crypto 10 Index"
+   ],
+   "crypto_crosses": true,
+   "spot_crypto": "yes",
+   "spot_crypto_note": "UK spot crypto launched 2 Jun 2025 via Uphold; IG granted its own FCA cryptoasset registration 30 Sep 2025 and moved to its own licensed platform; 13 May 2026 press release: UK offering expanded with 50 new digital assets, crypto swaps and advanced charting. Australia: spot crypto for IG clients from Mar 2026 via Independent Reserve (70% acquired, completed 30 Jan 2026).",
+   "index_cfd_count": 80,
+   "index_markets": [
+    "FTSE 100",
+    "Germany 40",
+    "Wall Street",
+    "US 500",
+    "US Tech 100",
+    "US Russell 2000",
+    "Japan 225",
+    "Hong Kong HS50",
+    "Australia 200",
+    "Brazil 60",
+    "Mexico MX35",
+    "Crypto Stocks Index (thematic)"
+   ],
+   "weekend_markets": [
+    "Weekend UK 100",
+    "Weekend Germany 40",
+    "Weekend Wall Street",
+    "Weekend US Tech 100",
+    "Weekend Hong Kong HS50",
+    "Sunday Wall Street",
+    "Weekend GBP/USD",
+    "Weekend EUR/USD",
+    "Weekend USD/JPY",
+    "Crypto CFDs (24/7 on IG Singapore page; Crypto 10 shown as 24-hour dealing)"
+   ],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "EU / Switzerland / Australia / Singapore / South Africa etc.: yes; UK: crypto CFDs and crypto spread bets professional clients only (retail UK gets spot crypto instead); US: no CFDs",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": "CY2025 (12 months to 31 Dec 2025). IG moved its year-end from 31 May to 31 Dec; the statutory transitional financial year was 7 months, 1 Jun-31 Dec 2025 (total revenue GBP 658.9m)",
+    "revenue_usd_m": null,
+    "revenue_local": "Total revenue GBP 1,123.4m (+7%); net trading revenue GBP 1,004.6m",
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Crypto (spot) revenue was only ~GBP 0.8m in calendar 2025. H1 2026: crypto net trading revenue GBP 5.3m (H1 2025: GBP 0.3m), i.e. ~0.9% of GBP 588.8m net trading revenue (computed), helped by consolidation of Independent Reserve from 30 Jan 2026 (GBP 2.1m revenue in its first two months; Q3 2026 spot crypto revenue GBP 3.2m vs GBP 0.3m). Independent Reserve deal (announced 19 Sep 2025): initial enterprise value A$178.0m (GBP 86.8m); 70% stake for A$109.6m plus up to A$15.0m contingent, call option over remaining 30%. IG sold Small Exchange to Kraken in a ~US$100m deal (2025). Crypto CFD revenue is not disclosed separately from OTC derivatives.",
+    "other_periods": "H1 2026 (6 months to 30 Jun 2026, published 30 Jul 2026): total revenue GBP 642.8m (+18%), net trading revenue GBP 588.8m (+21%), net interest income GBP 54.0m; AUA on IG platform GBP 21.5bn (+34%). Q3 2026 trading update (2 Oct 2026): revenue ~GBP 240m (-14% YoY vs GBP 280.1m), OTC revenue retention ~70%; FY2026 guidance cut to mid-single-digit % revenue growth; monthly active customers 864.7k (+17%) per AJ Bell coverage. 30 Jul 2026: agreed to buy US prediction-markets / fantasy operator Underdog for US$1.1bn upfront (up to US$1.3bn). Strategy update held 22 Oct 2026 (contents not retrieved)."
+   },
+   "notes": "Crypto CFD count 14 = '11 major cryptocurrencies, two crypto crosses and a crypto index' on IG's international page; IG Singapore advertises 31 crypto markets; other regional pages add SOL, AVAX (and TIA, ATOM, HBAR on the Swiss page). Crosses: Ether/Bitcoin, Bitcoin Cash/Bitcoin. Crypto 10 Index is calculated by BITA. Index count: one IG page cites '80+' markets while another says 'over 30 global indices' - treat 80 as approximate/not fully verified. India 50, China A50 and VIX were NOT confirmed in this session. Active-customer figure left null: a reported figure of 753.0k (+176%, including Freetrade; organic 298.8k) appeared in search summaries but its exact period could not be pinned down. Revenue split by underlying asset class (indices/FX/commodities/shares/crypto) not found. Freetrade acquisition (GBP 160m, completed Apr 2025) is background knowledge, not re-verified. Primary PDFs could not be opened (network allowlist); figures come from search-result extracts of the RNS and trade press.",
+   "sources": [
+    "https://www.iggroup.com/~/media/Files/I/IG-Group/documents/investors/financial-results/results-reports-and-presentations/2026/igg-cy25-results-rns.pdf",
+    "https://www.investegate.co.uk/announcement/rns/ig-group-holdings--igg/fy-results-to-dec-25-trading-update/9481431",
+    "https://www.iggroup.com/~/media/Files/I/IG-Group/documents/investors/financial-results/results-reports-and-presentations/2026/ig-group-h1-2026-results-rns.pdf",
+    "https://www.investegate.co.uk/announcement/rns/ig-group-holdings--igg/half-year-results/9696896",
+    "https://www.londonstockexchange.com/en/news/article/IGG/q3-trading-update/17816554",
+    "https://www.ajbell.co.uk/news/articles/ig-group-backs-outlook-despite-14-third-quarter-revenue-decline",
+    "https://www.londonstockexchange.com/news-article/IGG/acquisition-of-independent-reserve/17238879",
+    "https://www.ajbell.co.uk/news/articles/brief-ig-group-completes-independent-reserve-acquisition",
+    "https://www.ig.com/uk/media-centre/press-release-overview/ig-secures-fca-crypto-licence--paving-way-for-expanded-offering",
+    "https://www.ig.com/uk/media-centre/press-release-overview/IG-expands-UK-crypto-offering-with-50-new-digital-assets-and-advanced-trading-features",
+    "https://www.ig.com/en/cryptocurrency-trading",
+    "https://www.ig.com/sg/cryptocurrency-trading",
+    "https://www.ig.com/uk/help-and-support/spread-betting-and-cfds/products-markets-and-trading-hours/what-are-igs-bitcoin-cfd-product-details",
+    "https://www.ig.com/uk/trading/weekend-trading",
+    "https://www.ig.com/ie/markets/indices/indices-cfd-costs-and-details",
+    "https://www.financemagnates.com/forex/brokers/ig-group-exits-small-exchange-in-100m-deal-with-kraken/",
+    "https://www.financemagnates.com/forex/ig-makes-prediction-markets-a-growth-priority-with-13-billion-underdog-deal/"
+   ]
+  },
+  {
+   "name": "CMC Markets",
+   "hq": "UK",
+   "listed": "LSE: CMCX",
+   "crypto_cfd_count": 35,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "XRP",
+    "BCH",
+    "LTC",
+    "DASH",
+    "NEO",
+    "XLM",
+    "TRX",
+    "XMR",
+    "ADA"
+   ],
+   "crypto_indices": [
+    "All Crypto Index",
+    "Major Crypto Index",
+    "Emerging Crypto Index"
+   ],
+   "crypto_crosses": null,
+   "spot_crypto": null,
+   "spot_crypto_note": "Not verified in this session. FY2026 results refer to 24/7 crypto trading on the multi-asset platform and to Web3/DeFi and tokenisation infrastructure 'advanced towards operational capability'; whether a retail spot-crypto product is live could not be confirmed.",
+   "index_cfd_count": 80,
+   "index_markets": [
+    "UK 100",
+    "Germany 40",
+    "US 30",
+    "Thematic share baskets (exclusive CFD baskets)"
+   ],
+   "weekend_markets": [
+    "Crypto CFDs (24/7; launched in Australia Mar 2025; Irish FAQ still describes a Friday 9pm UK close)"
+   ],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "EU (Germany/Ireland entity), Australia, NZ, Singapore: yes; UK: professional clients only; US: no",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": "FY2026 (year to 31 Mar 2026)",
+    "revenue_usd_m": null,
+    "revenue_local": "Net operating income GBP 392.6m (+15%; FY2025 GBP 340.1m); profit before tax GBP 101.3m; net investing revenue GBP 57.8m (+30%)",
+    "active_clients": 55081,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "No crypto revenue figure disclosed. FY2026 release says the group launched 24/7 crypto trading and that its Web3 and DeFi infrastructure 'advanced towards operational capability'; outlook cites continued development of tokenisation and digital-asset infrastructure. CMC holds a 51% stake in StrikeX (per Wikipedia; not verified against a primary filing).",
+    "other_periods": "H1 FY2027 (6 months to 30 Sep 2026, published 26 Nov 2026): record net operating income GBP 286.6m (+54% vs GBP 186.2m), EBITDA GBP 116.5m, PBT GBP 106.0m (+115%); FY2027 guidance at least GBP 550m net operating income and GBP 250m EBITDA; growth attributed to institutional/B2B channel."
+   },
+   "notes": "active_clients = 55,081 active TRADING (CFD/spread-bet) clients for FY2026 (FY2025: 52,290); active INVESTING clients were 281,442 (FY2025: 238,656), per CMC's financial-highlights page. Crypto count is region-dependent: Australian page says '35+ cryptos', German FAQ says 24 crypto instruments. Coin list is taken from the constituent descriptions of CMC's crypto index pages (not a full instrument list). Index count: 'over 80 cash and forward global indices' (main/AU pages; Canadian page 70+, Norwegian/Polish pages 90+). Full index list, weekend index trading and crypto crosses not verified. spread_betting=true is background knowledge (UK/Ireland), not re-verified on a UK page this session. Revenue split by asset class not found.",
+   "sources": [
+    "https://www.cmcmarkets.com/group/press-releases/cmc-markets-releases-preliminary-results-for-the-year-ended-31-march-2026",
+    "https://www.investegate.co.uk/announcement/rns/cmc-markets--cmcx/preliminary-results/9600709",
+    "https://www.cmcmarkets.com/group/investors/financial-highlights",
+    "https://www.cmcmarkets.com/group/press-releases/cmc-markets-delivers-record-first-half-as-diversified-b2b-model-drives-growth",
+    "https://www.investegate.co.uk/announcement/rns/cmc-markets--cmcx/interim-results-/9894450",
+    "https://www.cmcmarkets.com/en-au/cfd/products/cryptocurrencies/cryptocurrency-index-trading",
+    "https://cmcmarkets.com/en-au/cryptocurrencies",
+    "https://www.cmcmarkets.com/en-de/support/faqs/cryptocurrencies",
+    "https://www.cmcmarkets.com/en/markets-indices",
+    "https://www.financemagnates.com/forex/cmc-markets-now-offers-247-crypto-cfd-trading-in-australia/"
+   ]
+  },
+  {
+   "name": "Plus500",
+   "hq": "Israel",
+   "listed": "LSE: PLUS",
+   "crypto_cfd_count": 28,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "ADA",
+    "MATIC",
+    "BCH",
+    "LTC",
+    "XRP",
+    "XMR",
+    "IOTA",
+    "EOS",
+    "NEO"
+   ],
+   "crypto_indices": [
+    "Crypto 10 Index"
+   ],
+   "crypto_crosses": null,
+   "spot_crypto": "no",
+   "spot_crypto_note": "No spot-crypto product found; Plus500 offers crypto as CFDs (plus US futures / prediction markets in its non-OTC business). 'no' is background knowledge, not explicitly confirmed by a source this session.",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [
+    "Crypto CFDs (around the clock incl. weekends, except one hour on Sundays - per Plus500 AU page)"
+   ],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "EU / Australia / Singapore etc.: yes; UK: not available to retail clients; US: no CFDs (Plus500 US offers futures only)",
+   "max_retail_crypto_leverage": "2:1 (1:2 stated on Plus500 pages)",
+   "financials": {
+    "period": "FY2025 (year to 31 Dec 2025)",
+    "revenue_usd_m": 792.4,
+    "revenue_local": "Revenue US$792.4m (+3%); EBITDA US$348.1m",
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Plus500 does not disclose revenue by instrument type in the material found, and no crypto-specific commentary surfaced in FY2025 or 2026 results coverage. Non-OTC business (US futures, clearing, prediction markets) was ~14% of FY2025 group revenue (>US$100m). Completed acquisition of Mehta Equities (India) in Feb 2026.",
+    "other_periods": "H1 2026 (to 30 Jun 2026, published 10 Aug 2026): revenue US$462.9m (+12%), customer income US$460.8m (+24%), EBITDA US$187.5m, active customers 197,294 (+10%), customer deposits US$3.4bn. Q3 2026 update (26 Oct 2026): Q3 revenue US$203.2m (+11%), EBITDA US$88.4m, Q3 active customers 119,528; 9M 2026 revenue US$666.1m, 9M active customers 230,287 (+10%); FY2026 guidance raised to 'ahead of market expectations'."
+   },
+   "notes": "Crypto CFD count: 28 per BrokerChooser (data dated May 2026); another review says 19 - region-dependent. Coin list combines Plus500's AU page (BTC, ETH, ADA, Polygon) with an older FXStreet listing (BCH, LTC, XRP, XMR, IOTA, EOS, NEO) and may be stale; Solana was not confirmed. Index CFD list/count not researched (search budget exhausted). FY2025 full-year active-customer number not captured (null). spread_betting=false is background knowledge.",
+   "sources": [
+    "https://cdn.plus500.com/Media/Investors/Reports/Plus500_FY_Annual_Report_2025.pdf",
+    "https://cdn.plus500.com/Media/Investors/Reports/Plus500_Preliminary_Results_FY2025.pdf",
+    "https://investegate.co.uk/announcement/rns/plus500-ltd-di---plus/plus500-h1-2026-interim-results/9711890",
+    "https://www.lse.co.uk/rns/PLUS/q3-2026-update-x4wnjba8yrp647w.html",
+    "https://fxnewsgroup.com/forex-news/retail-forex/plus500-registers-11-y-y-increase-in-revenue-in-q3-2026/",
+    "https://www.plus500.com/en-au/trading/cryptocurrencies",
+    "https://www.plus500.com/en-ie/instruments/crypto10",
+    "https://www.plus500.com/en-fi/tradingacademy/faq/financialinstruments/whichtypeofinstrumentsdoyouoffer",
+    "https://finance.yahoo.com/news/plus500-h2-earnings-call-highlights-110448183.html"
+   ]
+  },
+  {
+   "name": "eToro",
+   "hq": "Israel",
+   "listed": "Nasdaq: ETOR",
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "yes",
+   "spot_crypto_note": "eToro offers 'real' (owned) cryptoassets as its main crypto product; eToro Europe is authorised under MiCA. Crypto CFDs (leveraged and short positions) are offered alongside in the EU - eToro publishes EU 'CFD Cryptoassets' key information documents (versions dated 26 Dec 2025 and 27 Aug 2026).",
+   "index_cfd_count": 18,
+   "index_markets": [
+    "SPX500",
+    "NSDQ100",
+    "DJ30",
+    "UK100",
+    "GER40",
+    "ESP35"
+   ],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "EU: real crypto plus crypto CFDs; UK: real crypto only for retail (crypto CFDs barred by FCA); US: real crypto only, no CFDs",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": "Q3 2026 (quarter to 30 Sep 2026, reported 10 Nov 2026)",
+    "revenue_usd_m": 186.0,
+    "revenue_local": "Net contribution US$186m (-13% YoY from US$215m); GAAP net income US$15m (-74%); adjusted EBITDA US$34m (-56%)",
+    "active_clients": 4390000,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": 14.0,
+     "other": null
+    },
+    "split_basis": "Crypto net trading contribution (US$26m) as % of total net contribution (US$186m), Q3 2026 - computed",
+    "crypto_commentary": "Crypto net trading contribution US$26m in Q3 2026, -53% YoY (+141% QoQ); decline in net contribution 'driven primarily by decreased crypto trading activity'; capital-markets net contribution +21% YoY. October 2026: 2.0m crypto trades, -62% YoY. FY2025: net trading income from cryptoasset derivatives US$124.0m (2024: loss of US$130.7m); Finance Magnates estimates ~US$13bn spot crypto volume generated only ~US$43m net spread - i.e. eToro earned more from crypto derivatives than spot in 2025.",
+    "other_periods": "FY2025 (year to 31 Dec 2025, reported 17 Feb 2026): net contribution US$868m (+10% from US$788m), GAAP net income US$216m (+12%). Q3 2026 assets under administration US$20.8bn (flat YoY); board authorised up to US$250m buyback."
+   },
+   "notes": "revenue_usd_m is NET CONTRIBUTION (eToro's headline metric = total revenue and income less cost of revenue from cryptoassets and margin interest expense), not gross revenue. active_clients = funded accounts at 30 Sep 2026 (4.39m, +18% YoY, includes acquisitions). Number of cryptoassets / crypto CFDs, crypto crosses and weekend hours could NOT be verified this session (null). Index count '18 indices' comes from an undated eToro marketing page; JPN225/HKG50/China50 not confirmed. spread_betting=false is background knowledge.",
+   "sources": [
+    "https://investors.etoro.com/news-releases/news-release-details/etoro-reports-third-quarter-2026-results",
+    "https://globenewswire.com/news-release/2026/11/10/3399315/0/en/etoro-reports-third-quarter-2026-results.html",
+    "https://www.financemagnates.com/fintech/etoro-clients-placed-62-fewer-crypto-trades-in-october-despite-18-account-growth/",
+    "https://investors.etoro.com/news-releases/news-release-details/etoro-reports-fourth-quarter-and-full-year-2025-results",
+    "https://www.sec.gov/Archives/edgar/data/1493318/000121390026016862/ea027725101ex99-1_etoro.htm",
+    "https://www.financemagnates.com/fintech/etoros-record-year-sends-shares-soaring-but-crypto-cracks-emerge/",
+    "https://www.etoro.com/wp-content/uploads/2026/09/NL-EU-CFD-Cryptoassets-Final-27.08.2026.pdf",
+    "https://etoro.com/blog/market-insights/buy-cryptos-outright-or-trade-cfds-on-etoro",
+    "https://go.etoro.com/en/top-indices"
+   ]
+  },
+  {
+   "name": "Saxo Bank",
+   "hq": "Denmark",
+   "listed": null,
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "LTC"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "partial",
+   "spot_crypto_note": "No spot coins/wallet found. Exposure is via leveraged 'Crypto FX' pairs (BTC, ETH, LTC against USD, EUR, JPY; launched 2021, initially Singapore/Australia; nine pairs by late 2021) and exchange-traded crypto ETPs/ETNs (products on BTC, ETH, BCH, XLM, DOT, SOL, XRP, XTZ, ADA, LTC, TRX listed on Saxo UK's crypto ETN page). No 2026 spot-crypto launch found.",
+   "index_cfd_count": 30,
+   "index_markets": [
+    "US 500",
+    "Germany 40",
+    "UK 100",
+    "US Wall St 30"
+   ],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "Crypto FX offered via selected entities (Singapore, Australia, MENA); UK: crypto ETNs (retail access to UK-listed cETNs since 8 Oct 2025), no retail crypto derivatives; US: not served",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": "FY2025 (year to 31 Dec 2025)",
+    "revenue_usd_m": 782.0,
+    "revenue_local": "Total income EUR 664m (2024: EUR 626m) / DKK 4,957m; net profit EUR 72m (DKK 539m); adjusted net profit EUR 120m",
+    "active_clients": 1500000,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "No crypto revenue disclosure found. Client assets EUR 133bn at end-2025.",
+    "other_periods": "H1 2026 (to 30 Jun 2026, published 3 Sep 2026): total income EUR 375m (+12%), net profit EUR 87m (+18%; DKK 648m), client assets EUR 153bn (+30%), 1.7m clients; FY2026 net profit guidance DKK 1,000-1,100m. J. Safra Sarasin completed its majority-stake acquisition on 2 Mar 2026."
+   },
+   "notes": "Private (majority-owned by J. Safra Sarasin since 2 Mar 2026). USD revenue (US$782m) is FX News Group's conversion of DKK 4.957bn. active_clients = 'more than 1.5 million' end clients at end-2025. Index count = '30+ index-tracking CFDs' per Saxo MENA CFD page. Crypto FX pair count (9) is from 2021 and was not re-verified, so crypto_cfd_count is null. Crypto leverage, weekend trading and asset-class revenue split not found. spread_betting=false is background knowledge.",
+   "sources": [
+    "https://www.home.saxo/en-sg/content/commentaries/pr/press-release/saxo-bank-reports-record-breaking-number-of-clients-and-client-assets-14042026",
+    "https://fxnewsgroup.com/forex-news/retail-forex/saxo-bank-sees-2-revenue-decline-posts-loss-in-h2-2025/",
+    "https://www.home.saxo/content/commentaries/pr/press-release/saxo-bank-delivers-strongest-first-half-year-financial-results-in-its-history-03092026",
+    "https://home.saxo/en-mena/rates-and-conditions/crypto-fx/spreads-and-commissions",
+    "https://www.home.saxo/en-gb/campaigns/crypto-etn",
+    "https://home.saxo/en-mena/products/cfds",
+    "https://www.home.saxo/campaigns/global-campaigns/pr/2021-h2/saxo-bank-crypto-volumes-exceed"
+   ]
+  },
+  {
+   "name": "XTB",
+   "hq": "Poland",
+   "listed": "WSE: XTB",
+   "crypto_cfd_count": 39,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "partial",
+   "spot_crypto_note": "XTB Limited (Cyprus) received MiCA CASP authorisation from CySEC on 15 Dec 2025 and launched spot crypto for Cypriot-entity clients in H1 2026, with plans to extend to more countries before end-2026; spot crypto also launched in Chile with 46 assets. Not available via the Polish entity (Poland had not implemented MiCA - bill vetoed Dec 2025, Feb 2026, Jun 2026). Crypto CFDs remain a separate product.",
+   "index_cfd_count": 20,
+   "index_markets": [
+    "US500",
+    "US100",
+    "DE40",
+    "UK100",
+    "JAP225",
+    "W20 (WIG20)",
+    "RUS50",
+    "KOSP200",
+    "VOLX (volatility index)"
+   ],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "EU: yes; UK: no retail crypto CFDs (FCA ban); US: not served",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": "FY2025 (year to 31 Dec 2025)",
+    "revenue_usd_m": null,
+    "revenue_local": "Operating income PLN 2,146.1m (EUR 506.7m; +14.6%); net profit PLN 644.2m",
+    "active_clients": 1189422,
+    "asset_class_split": {
+     "indices": 36.0,
+     "fx": 13.7,
+     "commodities": 43.7,
+     "shares": null,
+     "crypto": null,
+     "other": 6.6
+    },
+    "split_basis": "% of revenue by CFD class, FY2025 (XTB preliminary annual report). 'fx' = currency CFDs, which INCLUDES crypto CFDs; 'other' = computed residual (stock/ETP CFDs and other instruments)",
+    "crypto_commentary": "XTB does not report crypto CFDs separately: they sit inside the 'currency CFDs' class (13.7% of FY2025 revenue, 14.6% in 2024), where the most profitable instruments were CFDs on Ethereum and Bitcoin. CEO has said he wants spot crypto to help reduce CFD revenue dominance from ~95% towards 70% (Finance Magnates).",
+    "other_periods": "H1 2026: commodity CFDs 75.3% of gross result on financial instruments (H1 2025: 33.1%), index CFDs 13.9%. Q3 2026 (preliminary): operating income PLN 623.3m (+65.9% YoY), net profit PLN 213.7m (+301%), index CFDs 12.0% of revenue (Q3 2025: 32.4%), stocks/ETFs and other instruments 12.3% (8.3%), CFDs ~90.5% of instrument result; active clients 1,566,408 (919,976 a year earlier), ~3.14m total clients, client assets ~US$14.6bn."
+   },
+   "notes": "Crypto CFD count 39 per BrokerChooser (updated 6 May 2026); XTB advertises 'more than 35 crypto assets' via Cyprus. Full coin list not captured - only BTC and ETH verified. Index count = '20+ CFD indices' on xtb.com. Weekend crypto CFD hours and crypto crosses not verified. active_clients (FY2025) = 1,189,422 active; 2.16m total clients at end-2025. spread_betting=false is background knowledge.",
+   "sources": [
+    "https://ir.xtb.com/en/xtb-ends-2025-with-a-record-of-eur-506-7-mm-operating-income-and-2-16-mm-clients/",
+    "https://ir.xtb.com/wp-content/uploads/2026/01/RB-2-2026-Wstepne-wyniki-finansowe-i-operacyjne-2025-ENG-all.pdf",
+    "https://ir.xtb.com/wp-content/uploads/2026/03/XTB-prezentacja-2025-ENG.pdf",
+    "https://ir.xtb.com/en/xtb-preliminary-h1-2026-results-all-time-high-consolidated-net-profit-and-record-client-base-growth/",
+    "https://www.financemagnates.com/forex/brokers/xtbs-quarterly-profit-quadruples-and-beats-forecasts-as-clients-trade-less/",
+    "https://liquidityfinder.com/news/xtb-q3-2026-net-profit-quadruples-to-pln-2137-million-as-active-clients-rise-70",
+    "https://www.tokenpost.com/news/business/43399",
+    "https://ir.xtb.com/en/xtb-secures-a-cyprus-authorisation-for-spot-crypto-trading/",
+    "https://www.financemagnates.com/forex/brokers/xtb-uses-chile-as-testing-ground-again-launches-spot-crypto-with-46-assets/",
+    "https://www.financemagnates.com/forex/brokers/xtb-ceo-wants-spot-crypto-to-slash-cfd-revenue-dominance-from-95-to-70",
+    "https://www.xtb.com/en/trading-services/range-of-markets/indices-trading",
+    "https://brokerchooser.com/sq/cfd/trading/trading-tips-strategies/xtb-crypto-cfds"
+   ]
+  },
+  {
+   "name": "Pepperstone",
+   "hq": "Australia",
+   "listed": null,
+   "crypto_cfd_count": 20,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "BCH",
+    "LTC",
+    "XRP",
+    "DOT",
+    "DOGE",
+    "DASH",
+    "RENDER",
+    "HBAR",
+    "SUI",
+    "TON",
+    "HYPE",
+    "FET",
+    "INJ",
+    "TRX",
+    "PEPE",
+    "ATOM",
+    "BONK"
+   ],
+   "crypto_indices": [
+    "Crypto10",
+    "Crypto20",
+    "Crypto30"
+   ],
+   "crypto_crosses": true,
+   "spot_crypto": "partial",
+   "spot_crypto_note": "Launched 'Pepperstone Crypto', a dedicated spot exchange, in Australia only (12 Feb 2026 per Finance Magnates; company posts dated 16 Feb 2026); five assets at launch (BTC, ETH, SOL, USDC, USDT per a secondary source), flat 0.1% fee, AUSTRAC-registered. Not available elsewhere.",
+   "index_cfd_count": 20,
+   "index_markets": [
+    "US500",
+    "US30",
+    "UK100",
+    "GER40",
+    "JPN225",
+    "HSTECH",
+    "US400",
+    "TAIEX"
+   ],
+   "weekend_markets": [
+    "Crypto CFDs (most tradable 24/7; Dash excepted)"
+   ],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "Australia, EU (CySEC/BaFin entities), UAE etc.: yes; UK: professional clients only; US: not served",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": null,
+    "revenue_usd_m": null,
+    "revenue_local": null,
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Private company; no group financial report found this session.",
+    "other_periods": null
+   },
+   "notes": "Crypto count: 'around 20 individual cryptocurrencies' plus 3 crypto indices, and 14 crypto cross pairs added in 2025 (current cross count unverified). Coin list assembled from several pepperstone.com pages (FET = Artificial Superintelligence Alliance). Index count = '20+ index CFDs'; indices are priced 24/5 (23/5 on some), no weekend index trading found. spread_betting=true (UK) is background knowledge, not re-verified. Financials null (private).",
+   "sources": [
+    "https://pepperstone.com/en/markets/cryptocurrencies/",
+    "https://pepperstone.com/en-eu/markets/cryptocurrencies/",
+    "https://pepperstone.com/en-gb/ways-to-trade/professional-clients/cryptocurrencies",
+    "https://pepperstone.com/en/go/2025-07-global-tactical-crypto",
+    "https://pepperstone.com/en-eu/markets/index-cfds/",
+    "https://www.financemagnates.com/cryptocurrency/breaking-pepperstone-launches-its-dedicated-crypto-exchange-in-australia/",
+    "https://cryptonews.com/reviews/pepperstone-crypto/"
+   ]
+  },
+  {
+   "name": "IC Markets",
+   "hq": "Australia",
+   "listed": null,
+   "crypto_cfd_count": 21,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "ADA",
+    "XTZ"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "no",
+   "spot_crypto_note": "No spot-crypto product found (CFD-only); not explicitly confirmed.",
+   "index_cfd_count": null,
+   "index_markets": [
+    "CBOE VIX (futures CFD)",
+    "ICE Dollar Index (futures CFD)"
+   ],
+   "weekend_markets": [
+    "Crypto CFDs (7 days a week; some symbols unavailable at weekends)"
+   ],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "Global (Seychelles), Australia, EU (Cyprus): yes; UK: no retail crypto CFDs; US: not served",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": null,
+    "revenue_usd_m": null,
+    "revenue_local": null,
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Private company; no financial report found this session.",
+    "other_periods": null
+   },
+   "notes": "Crypto count is inconsistent across IC Markets' own pages: range-of-products page says 21 cryptocurrencies, crypto landing page claims 'over 50 CFDs'; third-party reviews say 22. Only BTC, ETH, ADA and XTZ were confirmed by name. Cash index CFD count/list not verified (null). Leverage by jurisdiction not verified. spread_betting=false and spot_crypto=no are background knowledge.",
+   "sources": [
+    "https://www.icmarkets.com/en/trading-markets/range-of-markets",
+    "https://www.icmarkets.com/global/th/trade-crypto",
+    "https://icmarkets.com/forex-trading/cryptocurrency",
+    "https://fxnewsgroup.com/forex-news/cryptocurrency/ic-markets-boosts-crypto-offering-with-5-new-products-including-cardano-and-tezos/"
+   ]
+  },
+  {
+   "name": "Capital.com",
+   "hq": "Cyprus / UAE",
+   "listed": null,
+   "crypto_cfd_count": 450,
+   "crypto_underlyings": [
+    "BTC"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": null,
+   "spot_crypto_note": "Not verified this session.",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "EU (CySEC), Australia, UAE etc.: yes; UK: crypto derivatives not available to retail clients of Capital Com (UK) Ltd; US: not served",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": null,
+    "revenue_usd_m": null,
+    "revenue_local": null,
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Private; publishes client trading volumes rather than revenue. 2025: client trading volume US$3.42tn; crypto CFD volume +150% YoY; 'more than 450 crypto CFDs'. H1 2026 Pulse Report (published Oct 2026): volume US$2.45tn (+27.7% half-on-half; Q1 US$1.27tn, Q2 US$1.13tn), average monthly active traders ~96,115; gold was 42% of Q2 volume.",
+    "other_periods": "Capital.com UK entity revenue reportedly halved after staff were moved to a separate group entity (Finance Magnates) - figures not captured."
+   },
+   "notes": "Crypto count '450+' is the company's own 2025 statement and implies many crosses, but the list, crosses, crypto indices, index count and weekend hours were NOT verified (search budget exhausted). Spread bets are available only to UK clients (company release wording). Group revenue not disclosed/found -> financial fields null.",
+   "sources": [
+    "https://invezz.com/news/2026/02/24/capital-com-reports-3-42t-trading-volume-in-2025-as-activity-surges/",
+    "https://capital.com/en-gb/press/pulse-report-when-market-conditions-changed-traders-changed-with-them",
+    "https://www.crowdfundinsider.com/2026/04/274552-capital-com-reports-1-27-trillion-in-client-trading-for-q1-2026/",
+    "https://www.financemagnates.com/forex/trades-fell-23-bet-sizes-jumped-16-capitalcoms-113-trillion-q2/",
+    "https://www.financemagnates.com/forex/brokers/capitalcom-uk-revenue-halves-as-group-moves-staff-to-separate-entity/"
+   ]
+  },
+  {
+   "name": "City Index / FOREX.com (StoneX)",
+   "hq": "US (StoneX Group); City Index UK",
+   "listed": "Nasdaq: SNEX",
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "LTC",
+    "XRP",
+    "BCH",
+    "SOL",
+    "LINK"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": null,
+   "spot_crypto_note": "Not verified this session.",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [
+    "Crypto CFDs (FOREX.com Australia: open through the weekend; City Index AU learn page says 24h Mon-Fri - conflicting)"
+   ],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "Australia, Singapore, EU (FOREX.com Cyprus/Ireland pages): yes; UK: not available to retail; US: no CFDs (FOREX.com US offers spot FX / futures)",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": "FY2026 (StoneX fiscal year to 30 Sep 2026, reported 18 Nov 2026) - Self-Directed/Retail segment",
+    "revenue_usd_m": 372.9,
+    "revenue_local": "Self-Directed/Retail segment operating revenues US$372.9m (-8% from US$405.5m); segment income US$79.8m (-38%); StoneX group net income US$525.4m (+72%, record)",
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "No crypto CFD disclosure. Q4 FY2026 retail segment operating revenues US$75.7m (-7%), segment income US$6.4m (-56%); management cited lower client activity with FX/CFD volumes down 17%; FX/CFD rate per million (RPM) US$122 in FY2026 vs US$134 in FY2025 (10-K, as summarised).",
+    "other_periods": null
+   },
+   "notes": "revenue_usd_m is the StoneX Self-Directed/Retail SEGMENT (City Index + FOREX.com), not StoneX group revenue. FOREX.com AU FAQ says five crypto CFDs; pages collectively name BTC, ETH, LTC, XRP, BCH, SOL, LINK ('and many more') - count left null. Only BTC and ETH can be shorted on FOREX.com (per its FAQ). City Index index count: a third-party review cites 17 major indices (possibly outdated) - left null. spread_betting=true (City Index / FOREX.com UK) is background knowledge. Active clients not captured.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000049/intl-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000044/snex2026er_exhq4roll.htm",
+    "https://finviz.com/news/424888/stonex-group-inc-reports-fiscal-2026-fourth-quarter-financial-results",
+    "https://cityindex.com/en-au/help-and-support/cryptocurrency",
+    "https://www.forex.com/en-au/cryptocurrency-trading/",
+    "https://www.forex.com/en-au/help-and-support/cryptocurrencies/",
+    "https://www.forex.com/en/cryptocurrency-trading/solana/",
+    "https://forex.com/ie/markets-to-trade/cryptocurrency-trading"
+   ]
+  },
+  {
+   "name": "OANDA",
+   "hq": "US (owned by FTMO)",
+   "listed": null,
+   "crypto_cfd_count": 13,
+   "crypto_underlyings": [
+    "BTC",
+    "BCH",
+    "ETH",
+    "LTC"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "partial",
+   "spot_crypto_note": "UK: 'OANDA Crypto' (trading name of OANDA Coinpass Limited, FCA-registered cryptoasset firm), launched Feb 2024 with 63+ crypto pairs incl. BTC, ETH, XRP. US spot crypto via Paxos not re-verified this session.",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "EU (OANDA TMS / OANDA Europe Markets, Malta), Australia, BVI: yes; UK: no retail crypto CFDs (spot via OANDA Crypto); US: no CFDs",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": null,
+    "revenue_usd_m": null,
+    "revenue_local": null,
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Private; no financial report found this session.",
+    "other_periods": null
+   },
+   "notes": "Crypto CFD count conflicts between OANDA's own EU pages: the trading-account page lists '13 Cryptocurrencies CFDs' while the crypto page names 'the 4 big names' (Bitcoin, Bitcoin Cash, Ether, Litecoin); Australia lists four. Index CFD count/list not verified. spread_betting=true (OANDA Europe Ltd, UK) and FTMO ownership are background knowledge, not re-verified (search budget exhausted).",
+   "sources": [
+    "https://www.oanda.com/eu-en/trading/cfds/cryptocurrencies",
+    "https://www.oanda.com/eu-en/invest/trading-account",
+    "https://oanda.com/au-en/trading/cfds/cryptocurrencies",
+    "https://oanda.com/group/media-center/press-releases/oanda-crypto-launches-in-the-uk",
+    "https://cloudflare-www.oanda.com/assets/documents/776/OEM_CFD_Crypto_KID.pdf"
+   ]
+  },
+  {
+   "name": "AvaTrade",
+   "hq": "Ireland",
+   "listed": null,
+   "crypto_cfd_count": 20,
+   "crypto_underlyings": [
+    "BTC"
+   ],
+   "crypto_indices": [
+    "Crypto index basket CFD (exact name not verified)"
+   ],
+   "crypto_crosses": null,
+   "spot_crypto": "no",
+   "spot_crypto_note": "No spot-crypto product found (CFDs only); not explicitly confirmed.",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [],
+   "spread_betting": true,
+   "retail_crypto_cfd_regions": "EU (Central Bank of Ireland entity), Australia, others: yes; UK and US residents: crypto CFDs not available",
+   "max_retail_crypto_leverage": "2:1 (ESMA / EU national measures)",
+   "financials": {
+    "period": null,
+    "revenue_usd_m": null,
+    "revenue_local": null,
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "Private; no financial report found. AvaTrade announced further crypto-spread reductions as of 11 Jan 2026 (trade press).",
+    "other_periods": null
+   },
+   "notes": "Crypto CFD count: 20 per BrokerChooser; FXEmpire lists 213 - large conflict, no official AvaTrade count found. Coin list, index count/list, weekend hours not verified. spread_betting=true (UK/Ireland) and spot_crypto=no are background knowledge, not re-verified. Revenue not found.",
+   "sources": [
+    "https://brokerchooser.com/nl/cfd/trading/trading-tips-strategies/avatrade-crypto-cfds",
+    "https://www.fxempire.com/brokers/best/crypto",
+    "https://www.avatrade.com/llms.txt",
+    "https://tradersunion.com/news/brokers-news/show/2779891-avatrade-updates-cryptocurrency-cfd-features/"
+   ]
+  },
+  {
+   "name": "Swissquote",
+   "hq": "Switzerland",
+   "listed": "SIX: SQN",
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "yes",
+   "spot_crypto_note": "Real crypto held in a Swissquote wallet: 55-56 cryptocurrencies on the Swiss site, 40-44 at Swissquote Bank Europe (Luxembourg); own SQX crypto exchange aggregating external liquidity; 45 assets / 50+ direct pairs for institutions. Pages state these are genuine crypto assets, not derivatives.",
+   "index_cfd_count": null,
+   "index_markets": [
+    "US500",
+    "DE40",
+    "US100"
+   ],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "No current crypto CFD offering found; spot crypto in Switzerland and EU (Luxembourg bank); UK entity (Swissquote Ltd, FCA) offers FX/CFDs",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": "H1 2026 (6 months to 30 Jun 2026)",
+    "revenue_usd_m": null,
+    "revenue_local": "Net revenues CHF 364.2m (+1.7%); pre-tax profit CHF 182.9m; net profit CHF 153.6m",
+    "active_clients": 1220000,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": 4.0,
+     "other": null
+    },
+    "split_basis": "Net crypto assets income (CHF 14.6m) as % of net revenues (CHF 364.2m), H1 2026 - computed",
+    "crypto_commentary": "Net crypto assets income fell 66.2% YoY to CHF 14.6m in H1 2026 (weaker client participation, falling prices, CHF -5.3m mark-to-market on inventory supporting liquidity on its own crypto exchange); FY2026 guidance cut to ~CHF 730m net revenues (from CHF 760m) and ~CHF 365m pre-tax profit (from CHF 385m); shares fell ~12%.",
+    "other_periods": "Client assets record CHF 96.3bn at 30 Jun 2026 (+19.8% YoY), net new money CHF 5.1bn; Yuh 423,409 accounts."
+   },
+   "notes": "active_clients = total client accounts (1.22m at 30 Jun 2026), not active traders. Whether Swissquote offers leveraged crypto CFDs on its FX/CFD platforms could not be confirmed (null). Index CFD count not found - UK page only says '400+ currency pairs, metals and CFDs on indices, commodities & bonds'. spread_betting=false is background knowledge. FY2025 annual figures not captured.",
+   "sources": [
+    "https://www.financemagnates.com/forex/swissquote-inches-toward-chf-100-billion-club-even-as-crypto-income-craters/",
+    "https://fxnewsgroup.com/forex-news/retail-forex/swissquote-shares-drop-12-following-h1-2026-revenue-and-profit-decline-lowered-guidance/",
+    "https://quartr.com/events/swissquote-group-holding-ltd-sqn-h1-2026_F9Onu006",
+    "https://liquidityfinder.com/news/swissquote-delivers-record-client-assets-of-chf-963-billion-in-first-half-of-2026",
+    "https://swissquote.com/en-ch/private/trade/products/cryptocurrencies",
+    "https://www.swissquote.com/en-lu/private/trade/products/cryptocurrencies",
+    "https://swissquote.com/en-uk/private/trade/products/cfds"
+   ]
+  },
+  {
+   "name": "Interactive Brokers",
+   "hq": "US",
+   "listed": "Nasdaq: IBKR",
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [
+    "BTC",
+    "ETH",
+    "LTC",
+    "BCH",
+    "LINK",
+    "SOL",
+    "ADA",
+    "XRP",
+    "DOGE",
+    "AVAX",
+    "SUI"
+   ],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "yes",
+   "spot_crypto_note": "Spot crypto (not CFDs): UK launch May 2024 via Interactive Brokers (U.K.) Limited; EEA retail launch 31 Mar 2026 via Interactive Brokers Ireland (authorised CASP) with 11 coins, zerohash providing trading/custody; commissions 0.12-0.18% of trade value. US clients trade via Paxos or zerohash. The coin list shown is the EEA SPOT list, not CFDs.",
+   "index_cfd_count": 13,
+   "index_markets": [
+    "IBUS500 (US 500)",
+    "IBUS30 (US 30)",
+    "IBUST100 (US Tech 100)",
+    "IBGB100 (UK 100)",
+    "IBEU50 (Euro 50)",
+    "IBDE40 (Germany 40)",
+    "IBFR40 (France 40)",
+    "IBES35 (Spain 35)",
+    "IBNL25 (Netherlands 25)",
+    "IBCH20 (Switzerland 20)",
+    "IBJP225 (Japan 225)",
+    "IBHK50 (Hong Kong 50)",
+    "IBAU200 (Australia 200)"
+   ],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "No crypto CFDs found in any region; CFDs (shares, indices, FX, oil) for non-US clients only; US residents cannot trade CFDs",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": "Q3 2026 (quarter to 30 Sep 2026, reported 15 Oct 2026)",
+    "revenue_usd_m": 1910.0,
+    "revenue_local": "GAAP net revenues US$1.91bn (adjusted US$1.87bn; year-ago US$1.66bn); commissions US$602m (+12%); net interest income US$1.15bn (+19%); pretax margin 78%",
+    "active_clients": 5580000,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": null,
+     "crypto": null,
+     "other": null
+    },
+    "split_basis": null,
+    "crypto_commentary": "No crypto revenue disclosure found. Product moves: EEA retail crypto launch (31 Mar 2026); forecast/event contracts.",
+    "other_periods": "Customer equity US$964.7bn (+27%); total DARTs 4.27m (+18%); margin loans US$105.2bn."
+   },
+   "notes": "active_clients = customer accounts (5.58m). IBKR's index-CFD ticker FAQ lists 13 index CFDs plus two oil CFDs (IBUSOIL, IBUKOIL). CFD revenue is not broken out. No crypto CFDs were found - not explicitly confirmed by an IBKR statement. spread_betting=false is background knowledge.",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/0001381197/000138119726000154/ibkr-ex99_1.htm",
+    "https://seekingalpha.com/pr/20688532",
+    "https://www.interactivebrokers.com/support/faq/content/tickers-index-cfds-37139270",
+    "https://www.interactivebrokers.co.uk/en/pricing/commissions-cfd-index.php",
+    "https://www.businesswire.com/news/home/20260331327850/en/interactive-brokers-launches-crypto-asset-trading-for-individual-investors-in-the-european-economic-area/",
+    "https://www.theblock.co/news/business/2026-03-31-interactive-brokers-launches-crypto-trading-in-eea-including-btc-eth-sol-and-xrp-395885"
+   ]
+  },
+  {
+   "name": "Robinhood (UK / EU)",
+   "hq": "US",
+   "listed": "Nasdaq: HOOD",
+   "crypto_cfd_count": null,
+   "crypto_underlyings": [],
+   "crypto_indices": [],
+   "crypto_crosses": null,
+   "spot_crypto": "partial",
+   "spot_crypto_note": "EU/EEA (30 countries): spot crypto, staking, crypto perpetual futures (launched 30 Jun 2025 at up to 3x; a later campaign page says up to 7x for eligible traders; orders routed via Bitstamp's perpetuals exchange) and 2,000+ stock tokens; Jul 2026: commodity, ETF and FX perpetual futures being rolled out in Europe. UK: no crypto yet - Robinhood said in Jul 2026 it plans to launch UK crypto trading; UK offers stocks, ISA, options and US futures (via Robinhood Derivatives, LLC).",
+   "index_cfd_count": null,
+   "index_markets": [],
+   "weekend_markets": [],
+   "spread_betting": false,
+   "retail_crypto_cfd_regions": "No CFDs or spread bets found. Leveraged crypto exposure in EU via perpetual futures (ESMA said in Feb 2026 such products likely fall under national CFD restrictions, i.e. 2x for crypto); UK: none; US: spot crypto, futures, event contracts",
+   "max_retail_crypto_leverage": null,
+   "financials": {
+    "period": "Q3 2026 (quarter to 30 Sep 2026, reported 27 Oct 2026)",
+    "revenue_usd_m": 1420.0,
+    "revenue_local": "Total net revenues US$1.42bn (record, +12% YoY)",
+    "active_clients": null,
+    "asset_class_split": {
+     "indices": null,
+     "fx": null,
+     "commodities": null,
+     "shares": 8.5,
+     "crypto": 8.5,
+     "other": null
+    },
+    "split_basis": "% of total net revenues, Q3 2026 - computed from crypto revenue US$120m and equities revenue US$121m; options US$399m (28%) and event contracts US$173m (12%) are not mapped to these buckets",
+    "crypto_commentary": "Crypto revenue US$120m, -55% YoY (+~20% QoQ), including US$26m from Robinhood Chain; crypto notional volume US$50bn (-38% YoY; app -48%, Bitstamp -28%). Event-contract (prediction market) revenue US$173m exceeded both crypto and equities revenue. Bitstamp acquisition (US$200m) completed 2 Jun 2025.",
+    "other_periods": null
+   },
+   "notes": "Robinhood is included for comparison: it is NOT a CFD/spread-bet provider. Counts left null because no CFD product was found (not explicitly confirmed by a company statement). Funded-customer number not captured. Current EU perps leverage cap unverified (3x at launch vs 7x on a campaign page).",
+   "sources": [
+    "https://investors.robinhood.com/news-releases/news-release-details/robinhood-reports-third-quarter-2026-results",
+    "https://cryptopotato.com/robinhood-q3-revenue-hits-1-42b-as-crypto-income-falls-55/",
+    "https://www.ccn.com/news/crypto/robinhood-q3-revenue-prediction-markets-crypto-decline/",
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking",
+    "https://robinhood.com/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+    "https://www.financemagnates.com/forex/robinhood-bets-big-on-europe-to-offer-crypto-in-the-uk-but-eu-already-gets-perps/",
+    "https://www.theblock.co/news/deals/2025-06-03-robinhood-bitstamp-acquisition-356701"
+   ]
+  }
+ ],
+ "regulatory": [
+  {
+   "jurisdiction": "UK",
+   "rule": "FCA ban on the sale, marketing and distribution to retail clients of derivatives (CFDs, spread bets, futures, options) and ETNs referencing unregulated transferable cryptoassets (PS20/10). Crypto CFDs / spread bets are therefore professional-client-only at IG, CMC, Pepperstone, Capital.com etc. Exact date and PS number are background knowledge; FCA sources retrieved confirm 'January 2021' and that the derivatives ban remains in place.",
+   "effective": "2021-01-06",
+   "source": "https://fca.org.uk/news/press-releases/fca-opens-retail-access-crypto-etns"
+  },
+  {
+   "jurisdiction": "UK",
+   "rule": "FCA reopened retail access to crypto ETNs (cETNs) that are on the Official List and admitted to a UK Recognised Investment Exchange (Conduct of Business (Cryptoasset Products) Instrument 2025); financial-promotion rules (RMMI) apply, no FSCS cover. The retail ban on cryptoasset derivatives remains.",
+   "effective": "2025-10-08",
+   "source": "https://fca.org.uk/news/press-releases/fca-opens-retail-access-crypto-etns"
+  },
+  {
+   "jurisdiction": "UK",
+   "rule": "HMRC: from 6 Apr 2026 crypto ETNs can no longer be bought in a stocks & shares ISA (existing positions may be held) - as stated on Saxo's UK crypto ETN page.",
+   "effective": "2026-04-06",
+   "source": "https://www.home.saxo/en-gb/campaigns/crypto-etn"
+  },
+  {
+   "jurisdiction": "UK",
+   "rule": "New FCA cryptoasset regime: authorisation gateway opens 30 Sep 2026; platforms without a licence cannot operate legally in the UK after Oct 2027 (per IG's summary of FCA rules). FCA says retail access to cETNs and crypto derivatives is 'under review' and derivatives will be taken forward via further consultation.",
+   "effective": "2026-09-30",
+   "source": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime"
+  },
+  {
+   "jurisdiction": "UK",
+   "rule": "UNCONFIRMED press report (TradeInformer, Nov 2026, two unnamed sources): FCA plans to consult in 2027 on changing the retail crypto-derivatives restrictions, potentially permitting perpetual futures. FCA declined to comment; no consultation paper exists.",
+   "effective": null,
+   "source": "https://tradeinformer.com/regulations/exclusive-fca-to-consult-on-crypto-derivatives-changes-paving-way-for-uk-perpetual-futures"
+  },
+  {
+   "jurisdiction": "EU",
+   "rule": "ESMA product-intervention measures on retail CFDs (Decision (EU) 2018/796): leverage limits from 30:1 (major FX) down to 2:1 for cryptocurrency CFDs, plus margin close-out, negative-balance protection and risk warnings. ESMA's temporary measures were subsequently replaced by equivalent national measures (background knowledge).",
+   "effective": "2018-08-01",
+   "source": "https://eur-lex.europa.eu/eli/dec/2018/796/oj/eng"
+  },
+  {
+   "jurisdiction": "EU",
+   "rule": "ESMA statement (Feb 2026; exact day not captured): crypto derivatives marketed as 'perpetual futures' are likely within scope of the national CFD product-intervention measures, implying the 2:1 retail leverage cap applies to crypto perps; rebranding does not avoid the rules.",
+   "effective": "2026-02",
+   "source": "https://cms.law/en/int/regulatory-news/esma-statement-on-identifying-derivatives-within-the-scope-of-the-national-product-intervention-measures-on-cfds"
+  },
+  {
+   "jurisdiction": "EU",
+   "rule": "MiCA crypto-asset service provider (CASP) authorisation now governs spot crypto offered by brokers: e.g. XTB Limited authorised by CySEC 15 Dec 2025 and passporting (listed on the French AMF CASP white list); Interactive Brokers Ireland an authorised CASP (EEA retail crypto from 31 Mar 2026); eToro Europe MiCA-authorised. Poland had not implemented MiCA as of mid-2026 (presidential vetoes Dec 2025, Feb 2026, Jun 2026).",
+   "effective": "2025-12-15",
+   "source": "https://ir.xtb.com/en/xtb-secures-a-cyprus-authorisation-for-spot-crypto-trading/"
+  },
+  {
+   "jurisdiction": "US",
+   "rule": "CFDs and spread bets are not available to US residents (OTC CFDs are not permitted for US retail clients); providers serve the US via regulated futures, spot FX, spot crypto or event contracts instead (Plus500 US futures, IG's tastytrade / Underdog, StoneX FOREX.com). Legal basis (Dodd-Frank / CFTC-SEC rules) is background knowledge; source is Plus500's statement that it does not provide CFD services to US residents.",
+   "effective": null,
+   "source": "https://www.plus500.com/en-fi/tradingacademy/faq/financialinstruments/whichtypeofinstrumentsdoyouoffer"
+  },
+  {
+   "jurisdiction": "Australia",
+   "rule": "Retail crypto CFD leverage capped at 2:1 (Plus500 AU page states cryptocurrencies tradable with up to 1:2 leverage). The underlying ASIC CFD product-intervention order (in force since Mar 2021 and since extended) is background knowledge - no ASIC source was retrieved this session.",
+   "effective": null,
+   "source": "https://www.plus500.com/en-au/trading/cryptocurrencies"
+  }
+ ],
+ "convergence_events": [
+  {
+   "date": "2025-03",
+   "event": "Kraken agrees to acquire US retail futures broker NinjaTrader for US$1.5bn - described as the largest crypto/TradFi deal to date (completion, reported for H1 2025, not re-verified this session)",
+   "source": "https://www.theblock.co/post/347719/crypto-heading-toward-one-stop-shop-multi-asset-investment-platforms-m-and-a-bernstein"
+  },
+  {
+   "date": "2025-05",
+   "event": "Coinbase agrees to acquire crypto options/derivatives exchange Deribit for ~US$2.9bn (US$700m cash + 11m COIN shares), announced 8 May 2025",
+   "source": "https://www.theblock.co/news/business/2025-05-08-coinbase-agrees-to-acquire-crypto-derivatives-exchange-deribit-in-record-2-9-billion-deal-353657"
+  },
+  {
+   "date": "2025-06",
+   "event": "Robinhood completes US$200m acquisition of crypto exchange Bitstamp (closed 2 Jun 2025; announced Jun 2024)",
+   "source": "https://www.theblock.co/news/deals/2025-06-03-robinhood-bitstamp-acquisition-356701"
+  },
+  {
+   "date": "2025-06",
+   "event": "IG launches spot crypto trading for UK retail (2 Jun 2025) via Uphold - first UK-listed firm to do so",
+   "source": "https://www.theblock.co/news/business/2025-06-02-ig-group-becomes-first-uk-listed-firm-to-offer-retail-crypto-trading-through-uphold-partnership-356585"
+  },
+  {
+   "date": "2025-06",
+   "event": "Robinhood launches stock tokens and crypto perpetual futures (up to 3x) for EU customers and unveils its own Layer-2 chain (30 Jun 2025)",
+   "source": "https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking"
+  },
+  {
+   "date": "2025-08",
+   "event": "Coinbase completes Deribit acquisition (~US$2.9bn), closed 14 Aug 2025",
+   "source": "https://www.theblock.co/news/deals/2025-08-14-coinbase-completes-2-9-billion-cash-and-stock-acquisition-of-deribit-366957"
+  },
+  {
+   "date": "2025-09",
+   "event": "IG announces acquisition of Australian crypto exchange Independent Reserve (19 Sep 2025): initial EV A$178.0m (GBP 86.8m); 70% stake for A$109.6m plus up to A$15.0m contingent, call option on remaining 30%",
+   "source": "https://www.londonstockexchange.com/news-article/IGG/acquisition-of-independent-reserve/17238879"
+  },
+  {
+   "date": "2025-09",
+   "event": "IG granted FCA cryptoasset registration (30 Sep 2025) - first UK-listed firm on the FCA cryptoasset register",
+   "source": "https://www.ig.com/uk/media-centre/press-release-overview/ig-secures-fca-crypto-licence--paving-way-for-expanded-offering"
+  },
+  {
+   "date": "2025",
+   "event": "IG exits US futures venue Small Exchange in a ~US$100m deal with Kraken (month not verified)",
+   "source": "https://www.financemagnates.com/forex/brokers/ig-group-exits-small-exchange-in-100m-deal-with-kraken/"
+  },
+  {
+   "date": "2025-12",
+   "event": "XTB's Cypriot entity receives MiCA CASP authorisation (15 Dec 2025); spot crypto launched for Cyprus-entity clients in H1 2026 (and in Chile with 46 assets)",
+   "source": "https://ir.xtb.com/en/xtb-secures-a-cyprus-authorisation-for-spot-crypto-trading/"
+  },
+  {
+   "date": "2025-12",
+   "event": "Kraken announces purchase of Backed, issuer of xStocks tokenized equities",
+   "source": "https://www.theblock.co/post/390537/tokenized-xstocks-surpass-25-billion-total-transaction-volume-kraken"
+  },
+  {
+   "date": "2026-01",
+   "event": "IG completes acquisition of 70% of Independent Reserve (30 Jan 2026); spot crypto for IG Australia clients from Mar 2026",
+   "source": "https://www.ajbell.co.uk/news/articles/brief-ig-group-completes-independent-reserve-acquisition"
+  },
+  {
+   "date": "2026-02",
+   "event": "Pepperstone (CFD broker) launches dedicated spot exchange 'Pepperstone Crypto' in Australia (12 Feb 2026)",
+   "source": "https://www.financemagnates.com/cryptocurrency/breaking-pepperstone-launches-its-dedicated-crypto-exchange-in-australia/"
+  },
+  {
+   "date": "2026-02",
+   "event": "ESMA says crypto 'perpetual futures' likely fall under national CFD restrictions (2:1 cap) - aligning crypto-exchange perps with CFD-broker rules in the EU",
+   "source": "https://www.financemagnates.com/forex/10x-down-to-2x-has-europe-killed-crypto-perps-even-before-it-started/"
+  },
+  {
+   "date": "2026-03",
+   "event": "Interactive Brokers launches crypto trading for EEA retail clients (31 Mar 2026; 11 coins, zerohash infrastructure)",
+   "source": "https://www.businesswire.com/news/home/20260331327850/en/interactive-brokers-launches-crypto-asset-trading-for-individual-investors-in-the-european-economic-area/"
+  },
+  {
+   "date": "2026-05",
+   "event": "IG expands UK spot crypto on its own FCA-licensed platform with 50 new digital assets, crypto swaps and advanced charting (13 May 2026)",
+   "source": "https://www.ig.com/uk/media-centre/press-release-overview/IG-expands-UK-crypto-offering-with-50-new-digital-assets-and-advanced-trading-features"
+  },
+  {
+   "date": "2026-07",
+   "event": "Robinhood rolls out commodity, ETF and FX perpetual futures in Europe, launches Robinhood Chain mainnet and announces plan to launch crypto trading in the UK (1 Jul 2026)",
+   "source": "https://robinhood.com/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/"
+  },
+  {
+   "date": "2026-07",
+   "event": "IG agrees to buy US prediction-markets / daily-fantasy operator Underdog for US$1.1bn upfront, up to US$1.3bn (30 Jul 2026) - CFD broker moving into event contracts",
+   "source": "https://www.financemagnates.com/forex/ig-makes-prediction-markets-a-growth-priority-with-13-billion-underdog-deal/"
+  },
+  {
+   "date": "2026-11",
+   "event": "Kraken's xStocks adds 200+ tokenized UK and EU shares (incl. all DAX 40); UK and US investors excluded (11 Nov 2026)",
+   "source": "https://www.coindesk.com/business/2026/11/11/kraken-s-xstocks-adds-200-uk-and-eu-shares-as-its-assets-top-usd1-1-billion"
+  }
+ ],
+ "headline_facts": [
+  {
+   "fact": "IG Group: total revenue GBP 1,123.4m and net trading revenue GBP 1,004.6m for the 12 months to 31 Dec 2025; spot crypto revenue only ~GBP 0.8m in 2025, rising to GBP 5.3m in H1 2026 (~0.9% of net trading revenue) after consolidating Independent Reserve.",
+   "as_of": "CY2025 / H1 2026",
+   "source": "https://www.iggroup.com/~/media/Files/I/IG-Group/documents/investors/financial-results/results-reports-and-presentations/2026/ig-group-h1-2026-results-rns.pdf"
+  },
+  {
+   "fact": "XTB FY2025 revenue mix: commodity CFDs 43.7%, index CFDs 36.0%, currency CFDs 13.7% (this class includes crypto CFDs, with ETH and BTC CFDs its most profitable instruments). In H1 2026 commodity CFDs jumped to 75.3% of the instrument result and index CFDs fell to 13.9%.",
+   "as_of": "FY2025 / H1 2026",
+   "source": "https://ir.xtb.com/wp-content/uploads/2026/01/RB-2-2026-Wstepne-wyniki-finansowe-i-operacyjne-2025-ENG-all.pdf"
+  },
+  {
+   "fact": "eToro Q3 2026: crypto net trading contribution US$26m (-53% YoY), about 14% of US$186m net contribution; funded accounts 4.39m. In FY2025 eToro earned US$124.0m from cryptoasset derivatives.",
+   "as_of": "Q3 2026 (30 Sep 2026)",
+   "source": "https://investors.etoro.com/news-releases/news-release-details/etoro-reports-third-quarter-2026-results"
+  },
+  {
+   "fact": "Swissquote H1 2026: net crypto assets income fell 66.2% to CHF 14.6m (~4% of CHF 364.2m net revenues); FY2026 revenue guidance cut to ~CHF 730m.",
+   "as_of": "H1 2026 (30 Jun 2026)",
+   "source": "https://fxnewsgroup.com/forex-news/retail-forex/swissquote-shares-drop-12-following-h1-2026-revenue-and-profit-decline-lowered-guidance/"
+  },
+  {
+   "fact": "Robinhood Q3 2026: record net revenues US$1.42bn; crypto revenue US$120m (-55% YoY) was overtaken by event-contract (prediction market) revenue of US$173m.",
+   "as_of": "Q3 2026 (30 Sep 2026)",
+   "source": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-reports-third-quarter-2026-results"
+  },
+  {
+   "fact": "Plus500: FY2025 revenue US$792.4m, EBITDA US$348.1m; 9M 2026 revenue US$666.1m (+11%) with FY2026 guidance raised; non-OTC (US futures etc.) ~14% of FY2025 revenue. No crypto revenue split disclosed.",
+   "as_of": "FY2025 / 9M 2026 (26 Oct 2026 update)",
+   "source": "https://www.lse.co.uk/rns/PLUS/q3-2026-update-x4wnjba8yrp647w.html"
+  },
+  {
+   "fact": "CMC Markets: FY2026 (to 31 Mar 2026) net operating income GBP 392.6m; record H1 FY2027 net operating income GBP 286.6m (+54%); 55,081 active trading clients and 281,442 active investing clients in FY2026.",
+   "as_of": "FY2026 / H1 FY2027 (30 Sep 2026)",
+   "source": "https://www.cmcmarkets.com/group/press-releases/cmc-markets-delivers-record-first-half-as-diversified-b2b-model-drives-growth"
+  },
+  {
+   "fact": "Capital.com says it offers more than 450 crypto CFDs; 2025 client trading volume US$3.42tn with crypto CFD volume +150% YoY; H1 2026 volume US$2.45tn.",
+   "as_of": "2025 / H1 2026",
+   "source": "https://invezz.com/news/2026/02/24/capital-com-reports-3-42t-trading-volume-in-2025-as-activity-surges/"
+  },
+  {
+   "fact": "Crypto CFD breadth varies widely: IG ~14 markets on its international page (31 in Singapore), CMC 24-35+, Plus500 ~28, Pepperstone ~20 coins + 3 indices + crosses, IC Markets ~21, XTB ~39, Capital.com 450+.",
+   "as_of": "2026 (provider pages / third-party counts, see provider notes)",
+   "source": "https://www.ig.com/en/cryptocurrency-trading"
+  },
+  {
+   "fact": "Broker-branded crypto index CFDs: IG 'Crypto 10 Index' (BITA), Plus500 'Crypto 10 Index', CMC 'All / Major / Emerging Crypto Index', Pepperstone 'Crypto10 / Crypto20 / Crypto30'.",
+   "as_of": "2026",
+   "source": "https://pepperstone.com/en/markets/cryptocurrencies/"
+  },
+  {
+   "fact": "Weekend index trading is an IG speciality: Weekend UK 100, Germany 40, Wall Street, US Tech 100 and Hong Kong HS50 (plus weekend GBP/USD, EUR/USD, USD/JPY); most other brokers only offer crypto at weekends.",
+   "as_of": "2026",
+   "source": "https://www.ig.com/uk/trading/weekend-trading"
+  },
+  {
+   "fact": "UK retail clients still cannot trade crypto CFDs or spread bets (FCA ban since Jan 2021); crypto ETNs reopened to UK retail on 8 Oct 2025; EU retail crypto CFD leverage is capped at 2:1 and ESMA signalled in Feb 2026 that crypto perpetual futures likely fall under the same cap.",
+   "as_of": "2026-12",
+   "source": "https://fca.org.uk/news/press-releases/fca-opens-retail-access-crypto-etns"
+  },
+  {
+   "fact": "Interactive Brokers: 5.58m customer accounts, US$964.7bn customer equity, Q3 2026 net revenues US$1.91bn; offers 13 index CFDs and spot crypto (11 coins in the EEA since 31 Mar 2026) but no crypto CFDs were found.",
+   "as_of": "Q3 2026 (30 Sep 2026)",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001381197/000138119726000154/ibkr-ex99_1.htm"
+  },
+  {
+   "fact": "Saxo Bank: client assets EUR 153bn and 1.7m clients at 30 Jun 2026; H1 2026 total income EUR 375m; FY2025 total income EUR 664m.",
+   "as_of": "H1 2026 (30 Jun 2026)",
+   "source": "https://www.home.saxo/content/commentaries/pr/press-release/saxo-bank-delivers-strongest-first-half-year-financial-results-in-its-history-03092026"
+  },
+  {
+   "fact": "StoneX (City Index / FOREX.com) Self-Directed/Retail segment: FY2026 operating revenues US$372.9m (-8%), segment income US$79.8m (-38%).",
+   "as_of": "FY2026 (30 Sep 2026)",
+   "source": "https://www.sec.gov/Archives/edgar/data/0000913760/000091376026000049/intl-20260930.htm"
+  }
+ ]
+}

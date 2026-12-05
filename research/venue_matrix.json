@@ -1,0 +1,3407 @@
+{
+ "as_of": "2026-12-05",
+ "method": "Web-search snippets only (WebSearch; page fetches were blocked by the session network policy and the search budget ran out before every gap was closed). Each cell carries `confidence`: high / medium / low / baseline (baseline = long-standing product not researched this session, no source collected). status null = could not verify. Multiple cells may share one venue x asset_class x product key; `segment` distinguishes them. Prediction-market cells use product 'event'. ETF-referenced perps (SPY, QQQ etc.) are filed under asset_class 'indices'. Pre-IPO perps are filed under 'stocks'.",
+ "cells": [
+  {
+   "venue": "robinhood",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 50,
+   "regions": "US (state exclusions for some coins, e.g. NY/TX); EU/EEA (Robinhood Crypto EU); UK crypto launch 'planned' per Reuters 2026-07 (a later report of 50+ coins in the UK app via Bitstamp was seen but is undated)",
+   "mechanism": "Brokerage-style crypto (Robinhood Crypto, market-maker routed); Bitstamp exchange owned since 2025-06",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP",
+    "BNB",
+    "HYPE",
+    "SUI",
+    "HBAR",
+    "TON"
+   ],
+   "note": "US coin count: 'over 45' (Robinhood, 2025-12-08) and 50 (Motley Fool citing Robinhood site, 2026-01-17). No later official count found; one 2026-07 review lists 33 and another 90, so treat ~50 as approximate and take the live number from the coin-availability page. Original launch (2018) not re-verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/this-year-in-crypto-2025",
+    "https://finviz.com/news/279585/here-are-all-50-cryptocurrencies-that-us-investors-can-buy-on-robinhood-these-3-are-the-best-of-the-bunch",
+    "https://robinhood.com/us/en/support/articles/coin-availability"
+   ],
+   "count_scope": "US-listed coins, 2026-01 (approx.)"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-01",
+   "count": null,
+   "regions": "US only (Robinhood Derivatives, CFTC FCM)",
+   "mechanism": "CFTC-regulated CME futures routed via Robinhood Derivatives",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Futures announced 2024-10-16 (HOOD Summit / Legend); CME press release 2025-01-29 says all eligible US customers get bitcoin and ether futures. Later additions (e.g. XRP/SOL micro futures) were not verified.",
+   "confidence": "high",
+   "sources": [
+    "https://cmegroup.com/media-room/press-releases/2025/1/29/cme_group_futurestolaunchonrobinhoodbringingnewtradingopportunit.html",
+    "https://robinhood.com/us/en/newsroom/the-legend-awakens"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2025-06",
+   "count": null,
+   "regions": "EU/EEA (about 30 countries) in-app; non-US Robinhood Wallet users via Lighter (not US, UK, Canada, Switzerland, UAE, Singapore); US: crypto perps were listed among HOOD Summit 2026 (Sept 2026) announcements but no live US date was confirmed",
+   "mechanism": "EU: crypto perps (up to 3x at launch). Wallet: on-chain perps on a dedicated Lighter instance on Robinhood Chain, USDG collateral, 50/50 revenue split",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "EU perps launched 2025-06-30. Robinhood Wallet perps via Lighter went live with Robinhood Chain mainnet 2026-07-01; DefiLlama showed 71 markets and ~$446m 24h volume on the Lighter-Robinhood instance on 2026-11-30. US status = announced/unverified.",
+   "confidence": "medium",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking",
+    "https://www.theblock.co/post/406918/robinhood-chain-goes-live-mainnet-alongside-24-7-tokenized-stocks-lighter-perps-planned-crypto-agentic-trading",
+    "https://robinhood.com/us/en/support/articles/robinhood-wallet-perpetual-futures/",
+    "https://defillama.com/exchange/lighter-robinhood/information",
+    "https://finviz.com/news/397046/robinhood-introduces-ai-tools-perpetual-futures-and-247-equity-trading"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No native crypto options found in any search this session (equity options on spot-crypto ETFs are stock options). Not exhaustively verified.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "US brokerage equities",
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "US (core brokerage); UK brokerage also exists (not researched)",
+   "mechanism": "Registered broker-dealer cash equities; Robinhood 24 Hour Market (24/5, Sun 8pm-Fri 8pm ET)",
+   "examples": [
+    "TSLA",
+    "NVDA",
+    "AAPL"
+   ],
+   "note": "24 Hour Market symbol count last published as 922 (2024-02). At HOOD Summit 2026 (Sept 2026) Robinhood announced 24/7 trading of a curated list of US equities incl. weekends, pending regulatory review (press: early 2027) - announced, not live.",
+   "confidence": "medium",
+   "sources": [
+    "https://robinhood.com/us/en/support/articles/24hour-market",
+    "https://robinhood.com/us/en/newsroom/just-in-new-symbols-on-the-robinhood-24-hour-market/",
+    "https://robinhood.com/us/en/support/articles/hood-summit-2026-product-announcements/",
+    "https://cryptobriefing.com/robinhood-hood-summit-2026-new-features/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "EU tokenized stocks (Stock Tokens)",
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 2000,
+   "regions": "EU/EEA only for Classic Stock Tokens; Robinhood Chain Stock Tokens reach 120+ countries via Robinhood Wallet (jurisdictional limits); not offered to US customers",
+   "mechanism": "Tokenized US stocks/ETFs. 'Classic' Stock Tokens launched on Arbitrum 2025-06-30; Robinhood Chain (own Arbitrum-based L2, mainnet 2026-07-01) tokens are tokenized debt securities issued by Robinhood Assets (Jersey) Ltd giving economic exposure only, tradable 24/7",
+   "examples": [
+    "NVDA",
+    "AAPL",
+    "GOOG",
+    "COIN",
+    "SPY"
+   ],
+   "note": "Count path: 200+ at launch (2025-06) -> 1,000+ by end-2025 -> 2,000+ Classic Stock Tokens (Robinhood newsroom 2026-06-22). Separate on-chain range: 90+ Stock Tokens on Robinhood Chain at mainnet (2026-07). Do not add the two. Robinhood put cumulative stock-token trading at $15bn at the chain's 100-day mark (Finance Magnates headline).",
+   "confidence": "high",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking",
+    "https://robinhood.com/newsroom/europe-investment-gap-why-investors-are-turning-to-new-technologies-to-access-markets/",
+    "https://robinhood.com/us/en/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+    "https://www.financemagnates.com/fintech/robinhood-puts-stock-token-trading-at-15-billion-as-its-blockchain-turns-100-days/",
+    "https://www.theblock.co/post/406918/robinhood-chain-goes-live-mainnet-alongside-24-7-tokenized-stocks-lighter-perps-planned-crypto-agentic-trading"
+   ],
+   "count_scope": "EU Classic Stock Tokens (stocks + ETPs), 2026-06; excludes 90+ Robinhood Chain tokens"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Tokenized private companies (pre-IPO)",
+   "status": "regional",
+   "launch": "2025-07",
+   "count": 2,
+   "regions": "EU only (giveaway to eligible EU users); explicitly not planned for US customers",
+   "mechanism": "Tokenized private-company exposure via SPV-held shares, issued as Stock Tokens",
+   "examples": [
+    "OpenAI",
+    "SpaceX"
+   ],
+   "note": "Announced 2025-06-30 at Cannes: $1m of OpenAI and $0.5m of SpaceX tokens given away to EU users; OpenAI publicly said it did not endorse them. No evidence found of a broader tradable private-company token list in 2026 - current count/tradability unverified.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/post/360354/robinhood-to-offer-tokenized-shares-of-openai-spacex-to-eu-users-in-growth-push",
+    "https://www.theblock.co/amp/post/360864/openai-does-not-endorse-robinhood-tokenizing-its-private-shares-ai-studio-says"
+   ],
+   "count_scope": "private companies named at the 2025 giveaway"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Could not verify any single-stock perps. EU TradFi perps launched 2026-07 cover commodities, FX and ETFs (QQQ, EWY) - see indices/perps. In 2026-09 Robinhood and Crypto.com said they had discussed equity-linked perpetual futures subject to regulatory approval (not a launch). Whether the Lighter instance in Robinhood Wallet lists stock perps was not checked.",
+   "confidence": "low",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-cryptocom"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "US (UK options not researched)",
+   "mechanism": "Listed equity/ETF options via broker-dealer",
+   "examples": [],
+   "note": "Long-standing product; not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No single-stock futures found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "indices",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-01",
+   "count": 4,
+   "regions": "US (Robinhood Derivatives); UK since 2025-10-27",
+   "mechanism": "CFTC-regulated CME equity index futures via Robinhood Derivatives",
+   "examples": [
+    "S&P 500",
+    "Nasdaq-100",
+    "Russell 2000",
+    "Dow Jones"
+   ],
+   "note": "CME release 2025-01-29: four leading US equity indices. UK futures (index, energy, metals, FX) launched 2025-10-27.",
+   "confidence": "high",
+   "sources": [
+    "https://cmegroup.com/media-room/press-releases/2025/1/29/cme_group_futurestolaunchonrobinhoodbringingnewtradingopportunit.html",
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-futures-trading-for-uk-customers"
+   ],
+   "count_scope": "index families named by CME (2025-01)"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "indices",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "US",
+   "mechanism": "Cash-settled index options",
+   "examples": [
+    "SPX",
+    "VIX",
+    "RUT"
+   ],
+   "note": "Announced with Legend on 2024-10-16 (mobile first; $0.50/contract for non-Gold). Press reports list S&P 500, VIX and Russell 2000 options; XSP and the exact general-availability month were NOT verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/the-legend-awakens",
+    "https://www.financemagnates.com/forex/robinhood-users-gain-access-to-cme-groups-equity-crypto-and-commodity-futures/amp"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-07",
+   "count": 2,
+   "regions": "EU (phased rollout to eligible users)",
+   "mechanism": "ETF-referenced perpetual futures, up to 10x",
+   "examples": [
+    "QQQ",
+    "EWY"
+   ],
+   "note": "Part of the 2026-07-01 TradFi perps rollout (commodity, ETF and FX perps). ETF perps are filed here as index exposure.",
+   "confidence": "high",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+    "https://www.thestar.com.my/tech/tech-news/2026/07/02/robinhood-expands-perpetual-futures-offering-in-europe-plans-crypto-launch-in-uk",
+    "https://cryptobriefing.com/robinhood-perpetual-futures-europe/"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "commodities",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-01",
+   "count": null,
+   "regions": "US; UK since 2025-10-27",
+   "mechanism": "CFTC-regulated CME futures via Robinhood Derivatives",
+   "examples": [
+    "Gold",
+    "Silver",
+    "Copper",
+    "Crude oil",
+    "Natural gas"
+   ],
+   "note": "CME release 2025-01-29 lists metals (gold, silver, copper) and energy (crude oil, natural gas).",
+   "confidence": "high",
+   "sources": [
+    "https://cmegroup.com/media-room/press-releases/2025/1/29/cme_group_futurestolaunchonrobinhoodbringingnewtradingopportunit.html",
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-futures-trading-for-uk-customers"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-07",
+   "count": 4,
+   "regions": "EU (phased rollout to eligible users)",
+   "mechanism": "Commodity perpetual futures, up to 10x",
+   "examples": [
+    "Gold",
+    "Silver",
+    "WTI",
+    "Brent"
+   ],
+   "note": "Rollout began 2026-07-01; before that Robinhood perps were crypto-only.",
+   "confidence": "high",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+    "https://www.thestar.com.my/tech/tech-news/2026/07/02/robinhood-expands-perpetual-futures-offering-in-europe-plans-crypto-launch-in-uk",
+    "https://cryptobriefing.com/robinhood-perpetual-futures-europe/"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "commodities",
+   "product": "spot",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No spot commodities found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "fx",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-01",
+   "count": null,
+   "regions": "US; UK since 2025-10-27",
+   "mechanism": "CFTC-regulated CME FX futures via Robinhood Derivatives",
+   "examples": [
+    "EUR/USD",
+    "major pairs"
+   ],
+   "note": "CME release 2025-01-29: 'major FX currency pairs'.",
+   "confidence": "high",
+   "sources": [
+    "https://cmegroup.com/media-room/press-releases/2025/1/29/cme_group_futurestolaunchonrobinhoodbringingnewtradingopportunit.html",
+    "https://robinhood.com/us/en/newsroom/robinhood-launches-futures-trading-for-uk-customers"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-07",
+   "count": 1,
+   "regions": "EU (phased rollout to eligible users)",
+   "mechanism": "FX perpetual futures, up to 10x",
+   "examples": [
+    "EUR/USD"
+   ],
+   "note": "Only EUR/USD named in coverage of the 2026-07-01 rollout.",
+   "confidence": "high",
+   "sources": [
+    "https://robinhood.com/us/en/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+    "https://www.thestar.com.my/tech/tech-news/2026/07/02/robinhood-expands-perpetual-futures-offering-in-europe-plans-crypto-launch-in-uk"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "Bitstamp (global)",
+   "mechanism": "Bitstamp order-book fiat/stablecoin pairs",
+   "examples": [],
+   "note": "Robinhood's own apps are brokerage-style (no fiat FX pairs found); Bitstamp (acquired 2025-06, $200m cash) runs an order-book exchange with fiat pairs - specifics not researched.",
+   "confidence": "low",
+   "sources": [
+    "https://www.tradingview.com/news/cointelegraph%3Aff8469de0094b%3A0-robinhood-completes-200m-acquisition-of-crypto-exchange-bitstamp/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "robinhood",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-03",
+   "count": null,
+   "regions": "US",
+   "mechanism": "CFTC-regulated event contracts via Robinhood Derivatives: Kalshi (launch partner), ForecastEx, own exchange Rothera (ex-MIAXdx, JV with Susquehanna; acquisition closed 2026-01-20), Crypto.com routing for some football contracts from 2026-09",
+   "examples": [
+    "NCAA/NFL",
+    "Fed decisions",
+    "midterm elections",
+    "jobless claims",
+    "core PCE"
+   ],
+   "note": "Hub launched 2025-03-17. Rothera self-certified its first contracts in 2026. Reported: 9bn contracts / 1m+ users (Finance Magnates headline); Q2-2026 prediction-market revenue $156m exceeded crypto revenue ($100m) per secondary source. Earnings contracts with Cboe announced at HOOD Summit 2026.",
+   "confidence": "high",
+   "sources": [
+    "https://robinhood.com/newsroom/robinhood-prediction-markets-hub",
+    "https://robinhood.com/us/en/newsroom/robinhood-prediction-markets-joint-venture",
+    "https://finance.yahoo.com/markets/options/articles/robinhood-exchange-rothera-self-certifies-143021809.html",
+    "https://robinhood.com/us/en/newsroom/robinhood-cryptocom"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global incl. US",
+   "mechanism": "Central limit order book exchange + retail app",
+   "examples": [],
+   "note": "Baseline product; get counts from the API. Not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "US (Coinbase Derivatives DCM via Coinbase Financial Markets FCM); EU: futures for Coinbase Advanced users in 26 countries under a MiFID entity since 2026-03",
+   "mechanism": "CFTC-regulated dated futures on Coinbase Derivatives (ex-FairX); 24/7 BTC and ETH futures since 2025-05",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP"
+   ],
+   "note": "A Coinbase spokesperson (2026-03) said 30+ futures and perp contracts were live in the US across crypto, commodities and equity indices. Original launch date of dated futures not re-verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://coinbase.com/derivatives",
+    "https://www.theblock.co/amp/post/353836/coinbase-unveils-24-7-bitcoin-and-ethereum-futures-trading-one-day-after-announcing-landmark-deribit-acquisition",
+    "https://www.theblock.co/post/392797/coinbase-opens-crypto-futures-trading-europe",
+    "https://cointelegraph.com/news/coinbase-expands-24-7-stock-derivatives-venue"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": "US perpetual-style futures",
+   "status": "live",
+   "launch": "2025-07",
+   "count": null,
+   "regions": "US only",
+   "mechanism": "CFTC-regulated 'US perpetual-style futures' on Coinbase Derivatives: 5-year dated futures with funding, 24/7, up to 10x",
+   "examples": [
+    "nano BTC (0.01 BTC)",
+    "nano ETH (0.10 ETH)",
+    "AVAX",
+    "BCH",
+    "ADA",
+    "LINK",
+    "DOGE",
+    "HBAR"
+   ],
+   "note": "Launched 2025-07-21 with nano Bitcoin and nano Ether. Eleven altcoin perp-style contracts added on a Dec 15 (year not shown in snippet; presumably 2025). Whether SOL/XRP are included was not confirmed. CFTC formally opened the door to US perpetual contracts on 2026-05-28/29.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/business/2025-07-22-coinbase-launches-perpetual-futures-363796",
+    "https://www.theblock.co/amp/post/359852/coinbase-derivatives-two-us-perpetual-style-futures-contracts-to-begin-trading-on-july-21",
+    "https://help.coinbase.com/coinbase/derivatives/us-perpetual-futures-overview",
+    "https://finance.yahoo.com/news/coinbase-unveils-perp-listings-altcoins-094715424.html",
+    "https://www.theblock.co/news/regulation/2026-05-29-cftc-opens-door-for-crypto-perpetual-future-contracts-in-us-as-coinbase-kalshi-move-forward-403040"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": "Coinbase International / non-US",
+   "status": "regional",
+   "launch": "2023-05",
+   "count": 180,
+   "regions": "Non-US only: Coinbase International Exchange (Bermuda, institutions) and Coinbase Advanced retail in eligible jurisdictions; EU perps for Advanced users in 26 countries via MiFID entity since 2026-03",
+   "mechanism": "USDC-settled perpetual futures, up to 50x on crypto",
+   "examples": [
+    "BTC-PERP",
+    "ETH-PERP"
+   ],
+   "note": "Coinbase's page advertises '180+' markets across perps, stock perps, pre-launch and spot combined - so 180 is an upper bound, not a pure crypto-perp count. Launch month inferred from The Block's 2023 launch article.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.coinbase.com/en-de/international-exchange",
+    "https://www.theblock.co/amp/post/229021/coinbase-launches-perps-exchange",
+    "https://cointelegraph.com/news/coinbase-opens-stock-and-etf-trading-to-all-us-users-in-multi-asset-push"
+   ],
+   "count_scope": "ALL Coinbase International markets (perps + stock perps + pre-launch + spot); upper bound"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-11",
+   "count": 6,
+   "regions": "Non-US retail on Coinbase Advanced; US institutions (ECPs) via Coinbase Financial Markets 'Global Market Access' on Prime since ~2026-05; US retail 'coming months'",
+   "mechanism": "USDC-settled Deribit options surfaced in Coinbase Advanced",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "AVAX",
+    "HYPE",
+    "XRP"
+   ],
+   "note": "Launch date conflict: Coinbase FAQ versions said 2026-09-09 then late 2026-10; Crypto Briefing reports 2026-11-19. Month is therefore approximate.",
+   "confidence": "medium",
+   "sources": [
+    "https://cryptoslate.com/coinbase-opens-crypto-options-in-a-market-that-accounted-for-just-2-of-deribits-trading/",
+    "https://cryptobriefing.com/coinbase-launches-crypto-options-non-us-users/",
+    "https://cointelegraph.com/news/coinbase-regulated-access-global-crypto-perpetual-futures-options-us-institutions",
+    "https://www.coinbase.com/prime/global-derivatives"
+   ],
+   "count_scope": "underlyings offered on Coinbase Advanced"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "US brokerage equities",
+   "status": "live",
+   "launch": "2025-12",
+   "count": 8000,
+   "regions": "US only",
+   "mechanism": "Real US-listed stocks and ETFs via Coinbase Capital Markets Corp (broker-dealer), 24/5 for eligible symbols",
+   "examples": [
+    "AAPL",
+    "NVDA",
+    "TSLA",
+    "SPY"
+   ],
+   "note": "Rollout began 2025-12-17 ('everything exchange' event); opened to all US users 2026-02-24 with 8,000+ stocks and ETFs.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/markets/2025-12-17-coinbase-stocks-prediction-markets-solana-dex-jupiter-everything-exchange-383068",
+    "https://cointelegraph.com/news/coinbase-opens-stock-and-etf-trading-to-all-us-users-in-multi-asset-push",
+    "https://www.coinbase.com/nl/stocks"
+   ],
+   "count_scope": "US stocks + ETFs, 2026-02"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Tokenized stocks",
+   "status": "announced",
+   "launch": null,
+   "count": null,
+   "regions": "TBD",
+   "mechanism": "Tokenized equities via 'Coinbase Tokenize' (institutional RWA tokenization platform)",
+   "examples": [],
+   "note": "Announced 2025-12; as of 2026-02 coverage tokenized stocks were 'not yet live' and subject to regulatory approval. Status in late 2026 could not be re-checked (search budget) - treat as announced/unverified.",
+   "confidence": "low",
+   "sources": [
+    "https://www.theblock.co/news/markets/2025-12-17-coinbase-stocks-prediction-markets-solana-dex-jupiter-everything-exchange-383068",
+    "https://cointelegraph.com/news/coinbase-opens-stock-and-etf-trading-to-all-us-users-in-multi-asset-push"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": "Non-US stock perps",
+   "status": "regional",
+   "launch": "2026-03",
+   "count": 7,
+   "regions": "Non-US only (Coinbase International Exchange / Coinbase Bermuda; retail via Advanced in eligible jurisdictions)",
+   "mechanism": "USDC-settled synthetic stock perpetual futures, 24/7, up to 10x single names",
+   "examples": [
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "NVDA",
+    "META",
+    "TSLA"
+   ],
+   "note": "Launched 2026-03-20 with the Magnificent 7 plus ETF perps (SPY, QQQ). Count is the launch set; later additions not verified.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/amp/post/394485/coinbase-launches-stock-perpetual-futures-for-magnificent-7-names-including-apple-tesla-and-nvidia-expanding-everything-exchange-push",
+    "https://www.financemagnates.com/cryptocurrency/coinbase-launches-stock-perpetual-futures-for-non-us-users-amid-12t-perps-volume/"
+   ],
+   "count_scope": "single-stock perps at 2026-03 launch"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": "US single-stock perps",
+   "status": "announced",
+   "launch": null,
+   "count": null,
+   "regions": "US",
+   "mechanism": "CFTC-regulated single-stock perpetual futures on Coinbase Derivatives (24/5, hourly funding, cleared via Nodal Clear)",
+   "examples": [
+    "AAPL",
+    "TSLA",
+    "NVDA",
+    "BRK.B",
+    "AMZN",
+    "GOOGL",
+    "AMD",
+    "PEP",
+    "V"
+   ],
+   "note": "Coinbase filed 2026-09 (WSJ: ~50-60 stocks). CFTC chair approved single-stock perps for US venues on 2026-11-03; CFTC listing records show Coinbase Derivatives equity perpetual contracts certified 2026-11-05. No confirmed first-trade date found - may already be live.",
+   "confidence": "medium",
+   "sources": [
+    "https://cointelegraph.com/news/coinbase-files-to-bring-single-stock-perpetual-futures-to-us-market",
+    "https://www.theblock.co/news/regulation/2026-11-03-cftc-approves-individual-stock-perpetual-futures-trading-in-us-for-first-time-432422",
+    "https://www.cftc.gov/filings/ptc/ptc11052646324.pdf",
+    "https://decrypt.co/379516?amp=1"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No dated single-stock futures found (US single-stock perps are legally single-stock futures - see stocks/perps).",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No equity options found in any search this session. Not exhaustively verified.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "indices",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-09",
+   "count": 1,
+   "regions": "US",
+   "mechanism": "CFTC-regulated index futures on Coinbase Derivatives",
+   "examples": [
+    "Mag7 + Crypto Equity Index Futures"
+   ],
+   "note": "Launched 2025-09-22: first US futures mixing Magnificent-7 equities with crypto ETFs.",
+   "confidence": "high",
+   "sources": [
+    "https://blockworks.co/news/coinbase-crypto-equity-index-futures",
+    "https://www.fow.com/insights/coinbase-set-for-first-equity-index-futures-fow-data"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2026-06",
+   "count": 6,
+   "regions": "US (perpetual-style equity index futures); non-US ETF perps (SPY, QQQ) since 2026-03",
+   "mechanism": "US: perpetual-style (long-dated, funding-based) equity index futures on Coinbase Derivatives. Non-US: ETF perps on Coinbase International",
+   "examples": [
+    "AI10",
+    "China10",
+    "Defense10",
+    "Tech100",
+    "US500",
+    "Coin50",
+    "SPY",
+    "QQQ"
+   ],
+   "note": "Seeking Alpha (2026-05-21): launch set for 2026-06-08 with four thematic contracts (AI, China, defense, top Nasdaq). A CFTC rule filing lists perp-style US500, Tech100, Defense10, AI10, China10 and Coin50 contracts as 'currently listed'. Count = contracts named in that filing.",
+   "confidence": "medium",
+   "sources": [
+    "https://seekingalpha.com/news/4596088-coinbase-to-launch-perpetual-style-equity-index-futures-in-june",
+    "https://www.cftc.gov/filings/orgrules/rules10192634774.pdf",
+    "https://www.theblock.co/amp/post/394485/coinbase-launches-stock-perpetual-futures-for-magnificent-7-names-including-apple-tesla-and-nvidia-expanding-everything-exchange-push"
+   ],
+   "count_scope": "US perpetual-style index contracts named in CFTC filing"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "indices",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "commodities",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2024-06",
+   "count": 5,
+   "regions": "US (Coinbase Derivatives); platinum shown on EU derivatives page",
+   "mechanism": "CFTC-regulated small-size commodity futures",
+   "examples": [
+    "Gold (1 oz)",
+    "Silver (50 oz)",
+    "Crude oil (10 bbl)",
+    "Natural gas",
+    "Copper (2,000 lb)"
+   ],
+   "note": "Gold and oil futures launched 2024-06-03; silver, natural gas and copper added later (dates not verified). In 2026-06 gold and silver moved to 24/7 trading, oil to follow. Count = commodities seen on product pages.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/amp/post/295816/coinbase-to-launch-gold-and-oil-futures-trading",
+    "https://thedefiant.io/converge/cefi/coinbase-gold-silver-futures-24-7-trading-us-regulated-oil",
+    "https://www.coinbase.com/futures/slr-26jun26-cde"
+   ],
+   "count_scope": "distinct commodities seen on product pages"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-04",
+   "count": 2,
+   "regions": "Non-US only (Coinbase International Exchange for institutions from ~2026-04-22; retail app in supported jurisdictions from 2026-05-06)",
+   "mechanism": "USDC-settled linear perps, up to 25x",
+   "examples": [
+    "GOLD-PERP",
+    "SILVER-PERP"
+   ],
+   "note": "No oil or other commodity perps found. Coinbase said it is working with the CFTC on US access.",
+   "confidence": "high",
+   "sources": [
+    "https://www.kitco.com/news/article/2026-05-07/coinbase-launches-gold-perp-and-silver-perp-futures-offering-247365-metals",
+    "https://www.fow.com/insights/coinbase-introduces-gold-silver-perps-for-non-us-traders",
+    "https://onekey.so/blog/ecosystem/coinbase-international-exchange-launches-gold-and-silver-perpetual-futures-trading-20260422173401/"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No FX perps or FX futures found; Coinbase said it plans to add 'indices, commodities and other globally traded assets' over time.",
+   "confidence": "low",
+   "sources": [
+    "https://www.theblock.co/amp/post/394485/coinbase-launches-stock-perpetual-futures-for-magnificent-7-names-including-apple-tesla-and-nvidia-expanding-everything-exchange-push"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "fx",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global",
+   "mechanism": "Spot fiat and stablecoin pairs (USD, EUR, GBP; USDC/USDT etc.)",
+   "examples": [],
+   "note": "Baseline; not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "coinbase",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-12",
+   "count": null,
+   "regions": "US (all 50 states since 2026-01-28)",
+   "mechanism": "CFTC-regulated event contracts sourced from Kalshi",
+   "examples": [],
+   "note": "Announced 2025-12-17 with limited rollout; nationwide 2026-01-28. Coinbase said more venues would be added over time.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/markets/2025-12-17-coinbase-stocks-prediction-markets-solana-dex-jupiter-everything-exchange-383068",
+    "https://www.theblock.co/news/markets/2026-01-28-coinbase-prediction-markets-go-live-in-all-50-us-states-via-kalshi-387416",
+    "https://fortune.com/2025/12/17/coinbase-announces-stock-trading-and-new-kalshi-based-prediction-markets/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 7,
+   "regions": "Non-US (Deribit FZE, Dubai VARA); US institutions (ECPs) via Coinbase Financial Markets since ~2026-05",
+   "mechanism": "Inverse (coin-settled) BTC/ETH options plus USDC-settled linear options",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP",
+    "AVAX",
+    "TRX",
+    "HYPE"
+   ],
+   "note": "Linear USDC BTC/ETH options launched 2025-08-19; SOL/XRP linear options date from ~early 2024 (MATIC later discontinued); AVAX and TRX added 2026-01-14; HYPE appears in the Coinbase Advanced options set (2026-11). BNB/PAXG options not verified. Count = underlyings confirmed in sources.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/post/367106/deribit-linear-bitcoin-ether-options",
+    "https://www.cryptopolitan.com/deribit-launches-usdc-options-for-avax-trx/",
+    "https://cryptoslate.com/coinbase-opens-crypto-options-in-a-market-that-accounted-for-just-2-of-deribits-trading/"
+   ],
+   "count_scope": "underlyings confirmed in sources (may be incomplete)"
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Non-US",
+   "mechanism": "Inverse BTC/ETH perps and USDC-settled linear altcoin perps",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL"
+   ],
+   "note": "Baseline product described in the acquisition press release; counts from API.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.nasdaq.com/press-release/deribit-joins-coinbase-unlocking-future-global-crypto-derivatives-2025-08-14"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Non-US",
+   "mechanism": "Inverse and USDC-settled dated futures",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Baseline product described in the acquisition press release.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.nasdaq.com/press-release/deribit-joins-coinbase-unlocking-future-global-crypto-derivatives-2025-08-14"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Non-US",
+   "mechanism": "Limited spot markets (incl. yield-bearing assets and tokenized gold) used as collateral",
+   "examples": [],
+   "note": "Per acquisition press release: 'some spot markets, including yield-bearing assets and gold'.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.nasdaq.com/press-release/deribit-joins-coinbase-unlocking-future-global-crypto-derivatives-2025-08-14"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-03",
+   "count": null,
+   "regions": "Non-US only (Deribit FZE under VARA Limited Licence Approval)",
+   "mechanism": "USDC-quoted/margined/settled linear perps referencing 'Coinbase Index' price feeds; synthetic exposure only",
+   "examples": [
+    "NVDA",
+    "MSTR",
+    "AAOI",
+    "SPCX (SpaceX pre-IPO)"
+   ],
+   "note": "Equity perps first rolled out 2026-03 and 2026-06 (Crypto Briefing); on 2026-09-16 Deribit announced 90+ USDC-settled perps across equities, equity ETFs, commodities, pre-IPO companies and the COIN50 index, listed in stages (some marked 'unlisted' in specs). Split of the 90+ by asset class not available.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/",
+    "https://support.deribit.com/hc/en-us/articles/38325634622493",
+    "https://cryptobriefing.com/coinbase-deribit-six-equity-perpetual-futures/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-09",
+   "count": null,
+   "regions": "Non-US only",
+   "mechanism": "USDC-settled ETF and index perps",
+   "examples": [
+    "SPY",
+    "COIN50"
+   ],
+   "note": "Part of the 90+ perp expansion (2026-09-16).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/",
+    "https://support.deribit.com/hc/en-us/articles/38325634622493"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-09",
+   "count": null,
+   "regions": "Non-US only",
+   "mechanism": "USDC-settled commodity perps",
+   "examples": [],
+   "note": "Commodity category confirmed in Deribit support docs; specific underlyings not confirmed.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/",
+    "https://support.deribit.com/hc/en-us/articles/38325634622493"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No equity/ETF options found; expansion was perps only.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "deribit",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "FX not among the four new categories (equities, ETFs, commodities, pre-IPO).",
+   "confidence": "medium",
+   "sources": [
+    "https://support.deribit.com/hc/en-us/articles/38325634622493"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global incl. US",
+   "mechanism": "Order-book exchange",
+   "examples": [],
+   "note": "Baseline; get counts from the API.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-07",
+   "count": null,
+   "regions": "US: Kraken Derivatives US (CME-listed crypto futures via NinjaTrader FCM; launched 2025-07-15 in VT, WV, ND, MS, DC then expanded). Non-US: Kraken Futures dated contracts (baseline, not researched)",
+   "mechanism": "US: CFTC-regulated CME crypto futures inside Kraken Pro",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP"
+   ],
+   "note": "NinjaTrader deal ($1.5bn) announced 2025-03; close date not re-verified.",
+   "confidence": "high",
+   "sources": [
+    "https://www.businesswire.com/news/home/20250715200422/en/Kraken-Launches-US-Regulated-Derivatives-Offering-Creating-Unified-Access-to-Futures-and-Crypto-Spot-Markets",
+    "https://blog.kraken.com/product/kraken-derivatives/us-regulated-derivatives"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2026-06",
+   "count": null,
+   "regions": "US since 2026-06-15 (CFTC-regulated, listed on Bitnomial which Payward owns); non-US Kraken Pro perps long-standing",
+   "mechanism": "US: CFTC-regulated perpetual futures on Bitnomial DCM/DCO/FCM. Non-US: Kraken Futures multi-collateral perps",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Payward agreed to buy Bitnomial 2026-04-17 (up to $550m) and closed 2026-05-04; US perps launched on Kraken Pro 2026-06-15. US contract list not verified. Launch field = US launch.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-05-04-kraken-parent-payward-completes-bitnomial-acquisition-399851",
+    "https://www.theblock.co/news/markets/2026-06-15-kraken-launches-crypto-perps-trading-in-us-on-kraken-pro-404751",
+    "https://blog.kraken.com/product/kraken-derivatives/announcing-cftc-regulated-us-perps"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-07",
+   "count": 2,
+   "regions": "Eligible professional/institutional clients on Kraken Pro (non-US) from 2026-07-16; eligible EEA clients from ~2026-10 under Cyprus (CySEC) licence; US options via Bitnomial planned",
+   "mechanism": "European-style, USD cash-settled options, RFQ-based at launch, portfolio margin",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Order book and more underlyings planned. Reported launch limits 10 BTC / 100 ETH per account (third-party figure).",
+   "confidence": "high",
+   "sources": [
+    "https://www.businesswire.com/news/home/20260716785548/en/Kraken-Brings-Crypto-Options-to-a-Wider-Trader-Base-as-the-Market-Scales",
+    "https://www.financemagnates.com/cryptocurrency/exchange/kraken-brings-btc-and-eth-options-to-eea-under-cyprus-licence/",
+    "https://blog.kraken.com/product/options/new-contracts-btc-eth"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Brokerage equities (Kraken Securities / EEA)",
+   "status": "regional",
+   "launch": "2025-04",
+   "count": 11000,
+   "regions": "US: phased state-by-state rollout from 2025-04-14 (started NJ, CT, WY, OK, ID, IA, RI, KY, AL, DC; current state coverage NOT verified). EEA: 7,000+ US-listed equities since 2026-08-18 under MiFID II (Payward Europe Digital Solutions, CySEC)",
+   "mechanism": "Real US-listed stocks/ETFs: Kraken Securities LLC (FINRA member; launch used Alpaca brokerage infrastructure)",
+   "examples": [
+    "AAPL",
+    "NVDA",
+    "TSLA",
+    "SPY"
+   ],
+   "note": "Count is the US figure (11,000+ stocks and ETFs).",
+   "confidence": "high",
+   "sources": [
+    "https://www.businesswire.com/news/home/20250414231716/en/Kraken-Launches-U.S.-Listed-Stock-ETF-Trading-Expanding-Beyond-Crypto",
+    "https://www.theblock.co/post/350735/kraken-unveils-phased-rollout-for-us-stocks-and-etf-trading-shares-plans-for-uk-and-european-expansion",
+    "https://theblock.co/news/business/2026-08-18-kraken-us-stock-trading-europe-economic-area-412027",
+    "https://cointelegraph.com/news/kraken-us-stock-trading-eea-customers"
+   ],
+   "count_scope": "US stocks + ETFs (US offering); EEA offering is 7,000+"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Tokenized stocks (xStocks)",
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 1500,
+   "regions": "Non-US only; EU clients since 2025-09; UK investors still excluded (2026-11)",
+   "mechanism": "xStocks: fully-backed tokenized stocks/ETFs issued by Backed (Kraken agreed to acquire Backed 2025-12-02); on Solana and other chains, tradable on Kraken and withdrawable on-chain. UK/EU/HK names sourced via GTN partnership",
+   "examples": [
+    "AAPLx",
+    "NVDAx",
+    "TSLAx",
+    "SPYx",
+    "QQQx",
+    "HSBC",
+    "Shell",
+    "LVMH",
+    "Airbus"
+   ],
+   "note": "Count path: ~60 at launch (2025-06-30, with Bybit) -> 100 (early 2026; target 500+ by end-2026) -> 131 per FAQ (2026-09-18) -> 1,000+ instruments (2026-10-22, Crypto Briefing) -> 200+ UK/EU equities added 2026-11-11 taking 'total offering' past 1,500 assets (figure may include more than xStocks). xStocks passed $25bn cumulative volume 2026-02. Backed deal: only the agreement (2025-12-02) is confirmed by primary sources; completion not verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://backed.fi/news-updates/xstocks-are-going-live-tokenized-stocks-for-the-defi-era",
+    "https://blog.kraken.com/product/xstocks/now-available-to-eu-clients",
+    "https://blog.kraken.com/product/xstocks/celebrating-100-xstocks",
+    "https://cryptobriefing.com/kraken-xstocks-lineup-tops-1000-instruments/",
+    "https://theblock.co/news/business/2026-11-11-kraken-parent-payward-adds-200-tokenized-uk-and-european-equities-to-xstocks-offering-437837",
+    "https://blog.kraken.com/news/backed-acquisition",
+    "https://theblock.co/news/markets/2026-02-19-tokenized-xstocks-surpass-25-billion-total-transaction-volume-kraken-390537"
+   ],
+   "count_scope": "total tokenized offering incl. UK/EU names, 2026-11 (may exceed xStocks proper)"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-02",
+   "count": null,
+   "regions": "Non-US only: eligible clients in 110+ countries; US single-stock perps via Bitnomial filed 2026-09 and CFTC-approved 2026-11-03 (launch not confirmed)",
+   "mechanism": "Perpetual futures on xStocks tokenized equities (regulated venue), up to 20x",
+   "examples": [
+    "AAPLx",
+    "GOOGLx",
+    "NVDAx",
+    "TSLAx",
+    "HOODx"
+   ],
+   "note": "Launched 2026-02-24; Kraken said more tokenized stocks/ETFs would follow. Current count not verified.",
+   "confidence": "high",
+   "sources": [
+    "https://www.businesswire.com/news/home/20260224817384/en/Kraken-Lists-the-Worlds-First-Regulated-Tokenized-Equity-Perpetual-Futures-Using-xStocks",
+    "https://blog.kraken.com/product/xstocks/tokenized-equity-perpetual-futures",
+    "https://www.theblock.co/post/391089/kraken-rolls-out-round-the-clock-perps-gold-major-indexes-stocks-nvidia-apple-tesla",
+    "https://forklog.com/en/news/cftc-approves-trading-of-single-stock-perpetual-futures-in-the-u-s"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No equity options found. Small Exchange DCM (bought 2025-10 for $100m) and Bitnomial give futures/options licences but no equity-option product was found.",
+   "confidence": "low",
+   "sources": [
+    "https://blog.kraken.com/news/acquires-small-exchange"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No dated single-stock futures found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "indices",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": 4,
+   "regions": "US only (Kraken Derivatives US)",
+   "mechanism": "CFTC-regulated CME equity index futures via NinjaTrader FCM",
+   "examples": [
+    "S&P 500",
+    "Nasdaq",
+    "Dow",
+    "Russell"
+   ],
+   "note": "Kraken blog: 'This October ... Kraken now supports CME futures contracts - from equity indices to energy, metals, FX'. Year 2025 inferred from The Block coverage.",
+   "confidence": "medium",
+   "sources": [
+    "https://blog.kraken.com/product/kraken-derivatives/cme-contracts",
+    "https://www.theblock.co/amp/post/373899/kraken-expands-access-to-traditional-cme-contracts-like-oil-and-gold"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-02",
+   "count": 2,
+   "regions": "Non-US only (110+ countries)",
+   "mechanism": "Perps on tokenized index ETFs (xStocks)",
+   "examples": [
+    "SPYx",
+    "QQQx"
+   ],
+   "note": "Part of the 2026-02-24 xStocks perps launch.",
+   "confidence": "high",
+   "sources": [
+    "https://www.businesswire.com/news/home/20260224817384/en/Kraken-Lists-the-Worlds-First-Regulated-Tokenized-Equity-Perpetual-Futures-Using-xStocks",
+    "https://blog.kraken.com/product/xstocks/tokenized-equity-perpetual-futures"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "commodities",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": null,
+   "regions": "US only (Kraken Derivatives US)",
+   "mechanism": "CFTC-regulated CME energy and metals futures",
+   "examples": [
+    "Crude oil",
+    "Gold"
+   ],
+   "note": "See indices/futures note.",
+   "confidence": "medium",
+   "sources": [
+    "https://blog.kraken.com/product/kraken-derivatives/cme-contracts",
+    "https://www.theblock.co/amp/post/373899/kraken-expands-access-to-traditional-cme-contracts-like-oil-and-gold"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": null,
+   "count": 6,
+   "regions": "Everywhere Kraken operates except US, UK, Canada, Australia, India, UAE, Philippines, Kazakhstan, New Zealand, Singapore, Hong Kong (per Kraken page; regional pages differ)",
+   "mechanism": "USD cash-settled commodity perpetuals on Kraken Pro, 24/7, up to 25x (gold, silver, Brent) / 20x (copper, natural gas, WTI); plus GLDx tokenized-gold-ETF perp (2026-02) and PAXG/XAUT crypto-gold perps",
+   "examples": [
+    "Gold",
+    "Silver",
+    "Brent",
+    "WTI",
+    "Natural gas",
+    "Copper"
+   ],
+   "note": "Launch date not found (product page is undated; Kraken Prop added the same six on 2026-03-18 per a secondary source, so 2026-H1 is likely).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.kraken.com/pro/perps/commodity-perpetuals",
+    "https://www.kraken.com/gb/pro/perps/commodity-perpetuals",
+    "https://www.onebullex.com/news/articles/kraken-prop-adds-gold-silver-oil-copper-natural-gas-and-wti-crude-perpetuals"
+   ],
+   "count_scope": "commodity underlyings on product page"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2025-04",
+   "count": 5,
+   "regions": "Non-US (Kraken Pro derivatives jurisdictions)",
+   "mechanism": "FX perpetual futures benchmarked to dxFeed composite forex indices; up to 20x at launch (site later advertises up to 50x)",
+   "examples": [
+    "EUR/USD",
+    "GBP/USD",
+    "AUD/USD",
+    "USD/JPY",
+    "USD/CHF"
+   ],
+   "note": "Launch month inferred from the sequence of The Block article IDs (between 2025-04-14 and 2025-05-09); exact date not confirmed. Pair notation is my rendering of 'EUR, GBP, AUD, JPY and CHF pairs'.",
+   "confidence": "medium",
+   "sources": [
+    "https://blog.kraken.com/product/fx-perps/kraken-pro",
+    "https://www.theblock.co/amp/post/351275/kraken-forex-perpetual-futures-gbp-usd-eur-usd-trading-pairs"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "fx",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": null,
+   "regions": "US only (Kraken Derivatives US)",
+   "mechanism": "CFTC-regulated CME FX futures",
+   "examples": [],
+   "note": "See indices/futures note.",
+   "confidence": "medium",
+   "sources": [
+    "https://blog.kraken.com/product/kraken-derivatives/cme-contracts",
+    "https://www.theblock.co/amp/post/373899/kraken-expands-access-to-traditional-cme-contracts-like-oil-and-gold"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "fx",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "Fiat-vs-fiat spot pairs on the Kraken order book",
+   "examples": [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY"
+   ],
+   "note": "Kraken has historically listed fiat FX spot pairs, but this was NOT researched this session - confirm from the Kraken API (pairs whose base and quote are both fiat).",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global",
+   "mechanism": "Fiat and stablecoin quote pairs (USD, EUR, GBP, CAD, AUD, CHF, JPY; USDT/USD, USDC/USD etc.)",
+   "examples": [],
+   "note": "Baseline; not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "kraken",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": "announced",
+   "launch": null,
+   "count": null,
+   "regions": "US (planned)",
+   "mechanism": "Planned event contracts using acquired CFTC licences (Small Exchange DCM; Bitnomial)",
+   "examples": [],
+   "note": "Press reported Kraken planned prediction markets for 2026; no launch confirmation found. Payward led a $20m round in sports prediction app Onyx Odds (mid-2026).",
+   "confidence": "low",
+   "sources": [
+    "https://www.casino.org/news/kraken-could-be-next-crypto-broker-to-enter-prediction-markets/",
+    "https://www.theblock.co/post/374887/kraken-buys-small-exchange"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US (Binance.US separate)",
+   "mechanism": "Order-book exchange",
+   "examples": [],
+   "note": "Baseline; counts from API.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US and restricted jurisdictions",
+   "mechanism": "USD-M and COIN-M perpetuals",
+   "examples": [],
+   "note": "Baseline; counts from API.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Quarterly delivery futures (USD-M and COIN-M)",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Baseline; not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 6,
+   "regions": "Global ex-US",
+   "mechanism": "European-style USDT-settled options",
+   "examples": [
+    "BTC",
+    "ETH",
+    "BNB",
+    "SOL",
+    "XRP",
+    "DOGE"
+   ],
+   "note": "Six underlyings per Binance contract specs; option writing open to all users only for BTC (since 2025-08).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.binance.com/en-ZA/support/faq/cdee5d43b70d4d2386980d41786a8533"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Brokerage equities (Alpaca)",
+   "status": "regional",
+   "launch": "2026-06",
+   "count": 7000,
+   "regions": "Non-US only (eligible users; via Nest Trading Ltd, ADGM-licensed broker-dealer)",
+   "mechanism": "Real US-listed stocks and ETFs executed/custodied by Alpaca; 24/5, fractional from $5, zero commission",
+   "examples": [
+    "AAPL",
+    "NVDA",
+    "TSLA"
+   ],
+   "note": "Launched 2026-06-01; Binance disclosed a minority stake in Alpaca.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/markets/2026-06-01-binance-adds-us-stocks-etfs-traders-outside-united-states-super-app-push-403155",
+    "https://alpaca.markets/blog/binance-launches-us-stocks-and-etfs-trading-with-alpaca",
+    "https://www.aap.com.au/aapreleases/cision20260601ae72536/"
+   ],
+   "count_scope": "US stocks + ETFs"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Tokenized stocks (Ondo / bStocks)",
+   "status": "regional",
+   "launch": "2026-02",
+   "count": 10,
+   "regions": "Non-US only (Binance Alpha / Binance Wallet)",
+   "mechanism": "Tokenized stocks/ETFs issued by Ondo Global Markets; own 'bStocks' tokenized securities on BNB Chain previewed 2026-06",
+   "examples": [
+    "AAPLon",
+    "GOOGLon",
+    "TSLAon",
+    "NVDAon",
+    "QQQon"
+   ],
+   "note": "History: Binance launched its own stock tokens in 2021 and wound them down the same year under BaFin/FCA pressure. Relaunch 2026-02-24 with 10 Ondo tokens on Alpha/Wallet (count = launch set). bStocks launch status not verified (reports say 'soon' / late 2026).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-02-24-binance-brings-back-tokenized-stocks-via-ondo-finance-partnership-391030",
+    "https://cointelegraph.com/news/binance-tokenized-stock-offerings",
+    "https://www.aap.com.au/aapreleases/cision20260601ae72536/"
+   ],
+   "count_scope": "Ondo tokens at 2026-02 relaunch"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-01",
+   "count": 146,
+   "regions": "Eligible non-US users (TradFi perps offered through Binance's ADGM-regulated entity)",
+   "mechanism": "USDT-settled 'TradFi Perpetual Contracts' (USDS-M), 24/7; plus Pre-IPO perps (up to 5x, no equity ownership)",
+   "examples": [
+    "TSLA",
+    "MSTR",
+    "AMZN",
+    "CRCL",
+    "COIN",
+    "NVDA",
+    "SNDK",
+    "TEM",
+    "MRK",
+    "IONQ",
+    "MARA",
+    "PDD",
+    "SPCX (SpaceX pre-IPO)",
+    "OPENAI (pre-IPO)"
+   ],
+   "note": "First stock perp TSLAUSDT 2026-01-28; MSTR/AMZN/CRCL/COIN 2026-02-09. Pre-IPO perps: SPCXUSDT 2026-05-21, OPENAIUSDT 2026-05-26. Count snapshots for ALL TradFi perps (stocks+ETFs+commodities): 69 (2026-06-03), 146 pairs (Binance Square post, ~2026-08; weakly sourced) - 146 is not a stock-only count. Binance listed 227 futures pairs in 2026, most TradFi. TradFi perp volume $433.4bn in 2026-08 (~15x January; ~37% of Binance perp volume).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.fow.com/insights/binance-to-launch-perpetual-futures-on-tesla-stocks",
+    "https://en.cryptonomist.ch/2026/01/26/tsla-perpetual-futures-binance",
+    "https://www.aap.com.au/aapreleases/cision20260521ae65073/",
+    "https://www.aap.com.au/aapreleases/cision20260526ae67563/",
+    "https://onekey.so/blog/ecosystem/tradfi-summer-binance-69-tradfi-20260603165259/",
+    "https://cryptobriefing.com/binance-227-futures-pairs-2026-tradfi/",
+    "https://theblock.co/news/business/2026-09-01-binance-adds-options-1000-us-stocks-etfs-monthly-tradfi-perpetual-volume-surge-413213",
+    "https://www.binance.com/ar/square/post/350220182879938"
+   ],
+   "count_scope": "ALL TradFi perp pairs (stocks + ETFs + commodities), ~2026-08, weak source; NOT stock-only"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-09",
+   "count": 1000,
+   "regions": "Non-US only (Nest Trading Ltd, ADGM)",
+   "mechanism": "Physically-settled options on US stocks/ETFs (shares held by Alpaca); long-only (buy calls/puts) at launch",
+   "examples": [],
+   "note": "Launched 2026-09-01 on 1,000+ selected US stocks and ETFs.",
+   "confidence": "high",
+   "sources": [
+    "https://theblock.co/news/business/2026-09-01-binance-adds-options-1000-us-stocks-etfs-monthly-tradfi-perpetual-volume-surge-413213",
+    "https://www.morningstar.com/news/pr-newswire/20260901cn38029/binance-adds-us-stock-options-to-its-multi-asset-platform",
+    "https://alpaca.markets/blog/binance-launches-us-options-with-alpaca-to-expand-multi-asset-super-app/"
+   ],
+   "count_scope": "optionable US stocks + ETFs"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No dated single-stock futures found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": null,
+   "count": null,
+   "regions": "Eligible non-US users",
+   "mechanism": "ETF-referenced TradFi perps",
+   "examples": [
+    "US Treasury bond ETFs",
+    "ProShares Bitcoin ETF",
+    "STAR 50 ETF"
+   ],
+   "note": "ETF perps confirmed (bond ETFs, a bitcoin ETF, a China STAR-50 ETF; a Binance Square post says ETF perps went 'from zero to 74% of the market in 90 days'). Dedicated S&P 500 / Nasdaq-100 index or SPY/QQQ perps were NOT confirmed. Launch month not found.",
+   "confidence": "low",
+   "sources": [
+    "https://coingape.com/binance-launches-tradfi-perp-futures-tied-to-us-treasury-bonds-proshares-bitcoin-etf/",
+    "https://onekey.so/blog/ecosystem/binance-lists-8-new-tradfi-perpetual-contracts-us-equities-meet-the-50-etf-in-crypto-style-futures-20260702170519/",
+    "https://www.binance.com/ar/square/post/348144366044690"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-01",
+   "count": 8,
+   "regions": "Eligible non-US users (ADGM-regulated entity)",
+   "mechanism": "USDT-settled TradFi perps",
+   "examples": [
+    "XAUUSDT",
+    "XAGUSDT",
+    "Platinum",
+    "Palladium",
+    "Copper",
+    "WTI",
+    "Brent",
+    "Natural gas"
+   ],
+   "note": "Gold listed 2026-01-05, silver 2026-01-07 (announced 2026-01-08 as Binance's first regulated TradFi perps). Platinum, palladium, copper and energy (WTI, Brent, natural gas - reportedly 2026-04-01) come from a Binance Square post only; treat those and the count as medium/low confidence.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/markets/2026-01-08-binance-gold-silver-perpetual-contracts-usdt-settled-384743",
+    "https://www.aap.com.au/aapreleases/cision20260108ae59114",
+    "https://www.binance.com/ar/square/post/350220182879938"
+   ],
+   "count_scope": "commodity underlyings named in sources (partly weak)"
+  },
+  {
+   "venue": "binance",
+   "asset_class": "commodities",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "Tokenized gold (PAXG, XAUT) spot pairs only",
+   "examples": [
+    "PAXG"
+   ],
+   "note": "Not researched; no physical commodity spot found.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Could not verify any FX (e.g. EUR/USD) TradFi perps on Binance - searches returned nothing either way.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Fiat quote pairs (EUR, TRY, BRL, etc.) and stablecoin pairs (e.g. EUR/USDT, USDC/USDT)",
+   "examples": [],
+   "note": "Baseline; not researched this session.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "binance",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-04",
+   "count": null,
+   "regions": "Binance Wallet users (availability by jurisdiction not verified)",
+   "mechanism": "On-chain prediction markets inside Binance Wallet via Predict.fun (BNB Chain), gas sponsored; 'Event Rush' bonding-curve product added 2026-05",
+   "examples": [],
+   "note": "Beta late 2026-03; broad rollout 2026-04-09. Not supervised by ADGM FSRA per reporting.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/markets/2026-04-09-binance-wallet-rolls-out-gas-free-prediction-markets-via-predict-fun-integration-396858",
+    "https://www.theblock.co/news/business/2026-03-31-binance-tests-prediction-market-feature-395817"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global; OKX US launched ~2025-04 (CEX + wallet)",
+   "mechanism": "Order-book exchange",
+   "examples": [],
+   "note": "Baseline. A 2025-05-21 CFTC comment letter from OKX US's CEO says OKX 'recently launched' its exchange and wallet in the US; exact month and US product scope (spot only vs derivatives) not verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://comments.cftc.gov/Handlers/PdfHandler.ashx?id=35636"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US; EU via MiFID entity",
+   "mechanism": "USDT/USDC/coin-margined perpetual swaps",
+   "examples": [],
+   "note": "Baseline; counts from API. Pre-market perps/futures not verified.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Dated (weekly/quarterly) expiry futures",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Baseline; not researched.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 2,
+   "regions": "Global ex-US",
+   "mechanism": "Coin-margined and USDS-margined European options",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "BTC and ETH confirmed (USDS-M options press release). Other underlyings (e.g. SOL) NOT verified - confirm via API.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.zawya.com/en/press-release/companies-news/okx-launches-usds-m-options-on-bitcoin-and-ether-evvcd1lj"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "okx",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-07",
+   "count": 40,
+   "regions": "Eligible non-US, non-EU users",
+   "mechanism": "'Unified Tokenized Stocks': one shared USDT order book per stock, backed by xStocks (Backed Assets / Payward); tickers prefixed X (XAAPL, XTSLA, XNVDA); 24/7. Separately, 260+ Ondo tokenized stocks tradable in the OKX CeDeFi account in offshore markets",
+   "examples": [
+    "XAAPL",
+    "XTSLA",
+    "XNVDA",
+    "xNVDL",
+    "xSKDD"
+   ],
+   "note": "Launched 2026-07-15/16 with 40+ US stocks and ETFs (an Arabic OKX post dated 2026-10 describes a later regional rollout; a further spot batch opened 2026-11-10). Ondo page is undated. ICE/OKX 50-50 JV (announced 2026-06) aims to add NYSE tokenized equities and ICE futures - pending approvals.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.okx.com/help/unified-tokenized-stocks",
+    "https://www.okx.com/learn/unified-tokenized-stocks",
+    "https://thedefiant.io/news/cefi/okx-launches-tokenized-us-stocks-on-shared-order-book",
+    "https://www.payward.com/press-release/okx-launches-tokenized-stocks-xstocks",
+    "https://www.okx.com/ar-ae/learn/ondo-tokenized-stocks",
+    "https://www.theblock.co/post/405640"
+   ],
+   "count_scope": "xStocks-backed Unified Tokenized Stocks at 2026-07 launch (Ondo range of 260+ separate)"
+  },
+  {
+   "venue": "okx",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-03",
+   "count": null,
+   "regions": "Global ex-US (USDT equity perps); EU retail via 'X-Perps' (5-year expiry futures with funding, MiFID) since 2026-06",
+   "mechanism": "USDT-settled equity perpetual swaps, 24/7, up to 5x at launch; EU X-Perps up to 10x",
+   "examples": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "GOOGL",
+    "MSFT",
+    "AMZN",
+    "META",
+    "HOOD",
+    "MSTR",
+    "CEG",
+    "BAC",
+    "IBKR",
+    "MPWR",
+    "Tencent",
+    "Meituan",
+    "Kuaishou",
+    "JD"
+   ],
+   "note": "The Block: launched 2026-03-24 with 20+ contracts incl. the full Mag 7 (another outlet says phased from 2026-02-25 with 17 contracts - conflict). Later batches: 7 US stocks (2026-07-06), Hong Kong names (2026-11). EU X-Perps launched 2026-06-08/09 with 13 markets (Mag 7, gold, silver, WTI, Brent, SPY, QQQ). Current total not found.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-03-24-okx-equity-perpetual-swaps-394776",
+    "https://decrypt.co/362158/okx-equity-perps-mag-7-sp-500",
+    "https://www.okx.com/learn/equity-perpetuals",
+    "https://cointelegraph.com/news/okx-targets-eu-retail-mica-mag-7-stock-perps",
+    "https://thedefiant.io/news/cefi/okx-magnificent-7-stocks-commodities-european-x-perps",
+    "https://onekey.so/blog/ecosystem/okx-adds-tradfi-perpetual-contracts-for-tencent-meituan-kuaishou-and-jd-ae132a4f0c6f/",
+    "https://voi.id/en/amp/561356"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-06",
+   "count": 7,
+   "regions": "EU retail only",
+   "mechanism": "X-Perps are legally 5-year expiry futures with a funding mechanism",
+   "examples": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "MSFT",
+    "NVDA",
+    "TSLA"
+   ],
+   "note": "Same product as the EU leg of stocks/perps; listed here because the instrument type is a dated future.",
+   "confidence": "medium",
+   "sources": [
+    "https://cointelegraph.com/news/okx-targets-eu-retail-mica-mag-7-stock-perps",
+    "https://thedefiant.io/news/cefi/okx-magnificent-7-stocks-commodities-european-x-perps"
+   ],
+   "count_scope": "EU X-Perps single stocks"
+  },
+  {
+   "venue": "okx",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-03",
+   "count": null,
+   "regions": "Global ex-US (ETF perps); EU X-Perps (SPY, QQQ) since 2026-06",
+   "mechanism": "ETF-referenced perps",
+   "examples": [
+    "SPY",
+    "QQQ"
+   ],
+   "note": "Global launch coverage mentions 'global ETFs' alongside stock contracts; SPY/QQQ confirmed for EU X-Perps.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-03-24-okx-equity-perpetual-swaps-394776",
+    "https://cointelegraph.com/news/okx-targets-eu-retail-mica-mag-7-stock-perps",
+    "https://voi.id/en/amp/561356"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-01",
+   "count": 5,
+   "regions": "Global ex-US; EU via X-Perps (gold, silver, WTI, Brent) since 2026-06",
+   "mechanism": "USDT-settled commodity perpetuals, 24/7; oil perps priced against licensed ICE Brent/WTI benchmarks",
+   "examples": [
+    "XAUUSDT",
+    "XAGUSDT",
+    "XCUUSDT",
+    "CLUSDT (ICE WTI)",
+    "Brent"
+   ],
+   "note": "OKX renamed its XAUT perp to XAUUSDT on 2026-01-15 (secondary source) - used as the launch month for spot-referenced gold; silver/copper dates not found. ICE-benchmarked Brent and WTI perps for non-US traders announced ~2026-05-22 alongside ICE's strategic investment.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.okx.com/id/help/commodity-perpetuals",
+    "https://www.spendnode.io/blog/crypto-exchanges-race-to-offer-gold-perpetual-futures-as-prices-hit-all-time-highs/",
+    "https://cointelegraph.com/news/nyse-owner-ice-oil-perpetual-futures-okx",
+    "https://decrypt.co/368755/nyse-parent-okx-counter-hyperliquid-regulated-oil-perpet-futures",
+    "https://thedefiant.io/news/cefi/okx-magnificent-7-stocks-commodities-european-x-perps"
+   ],
+   "count_scope": "commodity underlyings named in sources"
+  },
+  {
+   "venue": "okx",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No FX perps found; not verified either way.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global",
+   "mechanism": "Fiat and stablecoin quote pairs",
+   "examples": [],
+   "note": "Baseline; not researched.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "okx",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Not researched (search budget exhausted).",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Order-book exchange",
+   "examples": [],
+   "note": "Baseline; counts from API.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "USDT/USDC/inverse perpetuals",
+   "examples": [],
+   "note": "Baseline; counts from API. Pre-market perps not verified.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Dated USDC/inverse futures",
+   "examples": [
+    "BTC",
+    "ETH"
+   ],
+   "note": "Baseline; not researched.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 6,
+   "regions": "Global ex-US",
+   "mechanism": "European-style, USDT-settled options (new USDC-settled options stopped 2025-02-26)",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XRP",
+    "MNT",
+    "DOGE"
+   ],
+   "note": "BTC/ETH/SOL per Bybit help page; XRP, MNT and DOGE added per Bybit press release (date not shown). Bybit also lists XAUT (tokenized gold) options.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/bybit-expands-derivatives-suite-with-xrp-mnt-and-doge-options-contracts-blt01d1c756315ae78b",
+    "https://www.bybit.com/en/learn/options/get-started-with-crypto-options-trading",
+    "https://cryptobriefing.com/bybit-tether-gold-xaut-options-launch/"
+   ],
+   "count_scope": "underlyings named in the cited sources (launch set; may have grown)"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Tokenized stocks (xStocks)",
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 60,
+   "regions": "Non-US (eligible Bybit Spot users)",
+   "mechanism": "xStocks tokenized US stocks/ETFs (Backed) quoted in USDT on Bybit Spot",
+   "examples": [
+    "METAx",
+    "TSLAx",
+    "HOODx",
+    "CRCLx",
+    "NVDAx"
+   ],
+   "note": "Listed 2025-06-30 (launch day, with Kraken): 60+ tokenized stocks and ETFs. Current count not found.",
+   "confidence": "high",
+   "sources": [
+    "https://www.bybit.com/en/press/post/bybit-s-bridge-to-wall-street-gets-wider-with-xstocks-tokenized-equities-bltac19ee3d8c67a220",
+    "https://www.bybit.com/en/learn/bybit-guide/trade-xstocks-on-bybit-spot",
+    "https://thedefiant.io/news/cefi/bybit-kraken-list-60-tokenized-u-s-stocks-via-backeds-xstocks-fc3d67da"
+   ],
+   "count_scope": "xStocks at 2025-06 launch (stocks + ETFs)"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": "Brokerage equities (Alpaca)",
+   "status": "regional",
+   "launch": "2026-10",
+   "count": 1000,
+   "regions": "Eligible non-US users in permitted jurisdictions (KYC)",
+   "mechanism": "Real US stocks/ETFs executed and custodied by Alpaca, settled in USDC, fractional, extended weekday hours",
+   "examples": [],
+   "note": "Launched 2026-10-12 with 1,000+ US stocks and ETFs.",
+   "confidence": "high",
+   "sources": [
+    "https://www.bybit.com/press/post/bybit-supports-stocks-trading-giving-eligible-global-users-access-to-1000-us-stocks-and-etfs-bb3b97094fedfd41d7b",
+    "https://thepaypers.com/crypto-web3-and-cbdc/news/bybit-adds-us-equities-to-its-multi-asset-platform"
+   ],
+   "count_scope": "US stocks + ETFs"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": "TradFi perpetuals",
+   "status": "regional",
+   "launch": "2026-04",
+   "count": 200,
+   "regions": "Non-US",
+   "mechanism": "USDT-settled 'TradFi Perpetuals' on the main derivatives engine, 24/7, up to 10x; incl. pre-IPO perps",
+   "examples": [
+    "NVDA",
+    "ORCL",
+    "CRCL",
+    "TSLA",
+    "SPCX (SpaceX)"
+   ],
+   "note": "Launched ~2026-04 (secondary source). 2026-05-08: 20 US stocks + 3 commodities + 3 ETFs. 2026-08-14: 200+ TradFi listings incl. US, Hong Kong and South Korean equities and pre-IPO names (200 = all TradFi perps, not stock-only).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/bybit-introduces-24-7-tradfi-perpetual-contracts-trading-for-dozens-of-us-stocks-and-global-etfs-blta424a3e20fe61b6e",
+    "https://www.webull.com/news/15401789796017152",
+    "https://www.coinperps.com/learn/bybit-tradfi-review"
+   ],
+   "count_scope": "ALL TradFi perp listings (equities + ETFs + commodities + pre-IPO), 2026-08; NOT stock-only"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": "MT5 CFDs",
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 380,
+   "regions": "Non-US (Bybit TradFi / 'Bybit CFD', powered by Infra Capital, Mauritius FSC)",
+   "mechanism": "MT5 CFD-style stock CFDs (rebranded from 'Gold & FX' to Bybit TradFi 2025-06-16; reportedly renamed 'Bybit CFD' 2026-07)",
+   "examples": [
+    "AAPL",
+    "TSLA"
+   ],
+   "note": "78 stock CFDs at 2025-06-16 launch; later snapshots: 150+ US stock CFDs (CoinPerps), 380+ stock CFDs within 400+ instruments (Datawallet), '500+ instruments' (Bybit guide). 24/5 trading for 20 stock CFDs added late 2025. Counts conflict - 380 is the largest stock-specific figure seen.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/introducing-bybit-tradfi-trading-the-world-on-bybit-blt86c42c551701c834",
+    "https://www.financemagnates.com/forex/crypto-exchange-bybit-now-offers-full-tradfi-access-including-fx-stocks-and-gold/",
+    "https://www.bybit.com/en/learn/bybit-tradfi/xstocks-cfds-perpetuals-bybit",
+    "https://finance.yahoo.com/news/bybit-launches-24-5-trading-165621288.html"
+   ],
+   "count_scope": "stock CFDs per third-party review; sources conflict (78 at launch, 150+, 380+)"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "regional",
+   "launch": "2026-09",
+   "count": 8,
+   "regions": "Non-US",
+   "mechanism": "'Perp Options': 24/7 options whose underlying is Bybit's own stock/ETF perpetual",
+   "examples": [
+    "SPCX",
+    "NVDA",
+    "TSLA",
+    "QQQ",
+    "SOXL"
+   ],
+   "note": "Announced 2026-08-28; live 2026-09-17 with SpaceX and NVIDIA; later expanded to eight tickers.",
+   "confidence": "high",
+   "sources": [
+    "https://theblock.co/news/markets/2026-08-28-bybit-launches-24-7-options-on-stock-perpetuals-starting-with-spacex-and-nvidia-413032",
+    "https://www.bybit.com/en/press/post/bybit-expands-tradfi-perp-options-with-tesla-qqq-soxl-and-more-launches-trading-challenge-with-up-to-70000-usdt-in-prizes-bbb5bec4b09a254184a"
+   ],
+   "count_scope": "tickers with Perp Options"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 20,
+   "regions": "Non-US",
+   "mechanism": "MT5 index CFDs (20+); plus ETF TradFi perps (QQQ, EWJ, EWY) since 2026-05",
+   "examples": [
+    "QQQ",
+    "EWJ",
+    "EWY"
+   ],
+   "note": "Index CFD count from a third-party review (older snapshot).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/introducing-bybit-tradfi-trading-the-world-on-bybit-blt86c42c551701c834",
+    "https://www.bybit.com/en/press/post/bybit-introduces-24-7-tradfi-perpetual-contracts-trading-for-dozens-of-us-stocks-and-global-etfs-blta424a3e20fe61b6e",
+    "https://www.coinperps.com/learn/bybit-tradfi-review"
+   ],
+   "count_scope": "MT5 index CFDs (third-party figure)"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2025-06",
+   "count": null,
+   "regions": "Non-US",
+   "mechanism": "MT5 CFDs on gold, oil and other commodities; USDT perps XAUUSDT/XAGUSDT (precious-metal perps, up to 75x) and an oil perp; earlier tokenized-gold perps XAUTUSDT/PAXGUSDT",
+   "examples": [
+    "XAUUSDT",
+    "XAGUSDT",
+    "Oil",
+    "XAUTUSDT",
+    "PAXGUSDT"
+   ],
+   "note": "MT5 gold trading predates the 2025-06 TradFi rebrand ('Gold & FX' pilot, record $24bn daily volume 2025-04-17). Launch date of XAUUSDT/XAGUSDT perps not found (press suggests ~2026-01/02). By 2026-05 TradFi perps had 3 commodities (gold, silver, oil).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/introducing-bybit-tradfi-trading-the-world-on-bybit-blt86c42c551701c834",
+    "https://www.bybit.com/en/press/post/bybit-introduces-24-7-tradfi-perpetual-contracts-trading-for-dozens-of-us-stocks-and-global-etfs-blta424a3e20fe61b6e",
+    "https://www.bybit.com/en/learn/bybit-guide/bybit-gold-derivatives-trading",
+    "https://tradersunion.com/news/bonuses-and-promotions/show/1655803-bybit-launches-50/"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "regional",
+   "launch": "2025-06",
+   "count": 60,
+   "regions": "Non-US",
+   "mechanism": "MT5 forex CFDs (60+ pairs per third-party review)",
+   "examples": [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY"
+   ],
+   "note": "FX is CFD-only (MT5); no USDT-margined FX perps on the main engine were found. Example pairs are illustrative of 'major pairs', not taken from a Bybit list.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.bybit.com/en/press/post/introducing-bybit-tradfi-trading-the-world-on-bybit-blt86c42c551701c834",
+    "https://www.coinperps.com/learn/bybit-tradfi-review"
+   ],
+   "count_scope": "MT5 forex pairs (third-party figure)"
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Global ex-US",
+   "mechanism": "Stablecoin and some fiat quote pairs",
+   "examples": [],
+   "note": "Baseline; not researched.",
+   "confidence": "baseline",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "bybit",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Not researched.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 358,
+   "regions": "Permissionless on-chain (front-end geo-restrictions not researched)",
+   "mechanism": "HyperCore on-chain order book; validator-listed perps plus HIP-3 builder-deployed perps",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "HYPE"
+   ],
+   "note": "DefiLlama snapshot 2026-12-01: 717 markets = 359 spot + 358 USD perps (the perp figure appears to include non-crypto HIP-3 markets). Of 104 new markets listed in 2026, 98 came from HIP-3 deployers (Messari).",
+   "confidence": "medium",
+   "sources": [
+    "https://defillama.com/exchange/hyperliquid/execution",
+    "https://messari.io/report/hyperliquid-s-hip-3-deployer-bottleneck"
+   ],
+   "count_scope": "ALL USD perps incl. HIP-3 non-crypto markets, 2026-12-01"
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 359,
+   "regions": "Permissionless on-chain",
+   "mechanism": "HyperCore spot order book (HIP-1/HIP-2 tokens); majors bridged natively via Unit (BTC, ETH, SOL)",
+   "examples": [
+    "HYPE",
+    "UBTC",
+    "UETH",
+    "USOL"
+   ],
+   "note": "Unit launched native BTC spot first (early 2025 per background knowledge), then ETH and SOL. 359 spot markets per DefiLlama 2026-12-01 (CoinGecko counts are much lower and inconsistent). Ticker names UBTC/UETH/USOL are from background knowledge.",
+   "confidence": "medium",
+   "sources": [
+    "https://defillama.com/exchange/hyperliquid/execution",
+    "https://thedefiant.io/news/defi/hyperliquid-debuts-unit-on-chain-btc-trading-hype-token-surges-above-28-9fb7cbde",
+    "https://www.theblock.co/amp/post/348512/decentralized-exchange-hyperliquid-rolls-out-eth-spot-trading-shortly-after-merging-hypercore-and-hyperevm"
+   ],
+   "count_scope": "all spot markets, 2026-12-01"
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No dated futures.",
+   "confidence": "medium",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No native options. HIP-4 'Outcomes' (mainnet 2026-05-02) are fully-collateralized contracts settling in a fixed range, described by Hyperliquid as usable for 'bounded options-like instruments'; true options are listed as a future roadmap stage.",
+   "confidence": "high",
+   "sources": [
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-4-outcome-markets",
+    "https://www.theblock.co/news/ecosystems/2026-02-02-hyperliquid-outcome-prediction-markets-limited-risk-options-trading-388023"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": 125,
+   "regions": "Permissionless on-chain (deployers may geo-block front-ends)",
+   "mechanism": "HIP-3 builder-deployed perps (deployer stakes 500k HYPE). Dominant deployer trade[XYZ] (Hyperunit team; ~97% of HIP-3 volume and OI); also Paragon, EntropyIO (pre-IPO), Markets by Kinetiq. Closed: Felix (2026-06), Ventuals (2026-06), HyENA, earlier Kinetiq DEX (2026-09)",
+   "examples": [
+    "NVDA",
+    "TSLA",
+    "PLTR",
+    "BABA",
+    "SPCX (SpaceX)",
+    "CXMT",
+    "SKHY",
+    "SNDK"
+   ],
+   "note": "HIP-3 went live 2025-10-13; trade[XYZ] deployed the first market (XYZ100) that day. Hyperdash (late 2026): 170 stock/index/commodity/FX perps traded in the prior 7 days across three HIP-3 DEXs - trade[XYZ] 125, Paragon 27, EntropyIO 18 (125 = all trade[XYZ] RWA perps, not stock-only; a 2026-06 report counted 92 trade[XYZ] markets). Pre-IPO: trade[XYZ] deployed its first 'IPOP' in 2026-05 (SPCX, CBRS, QNT, SKHY, CXMT, UNITREE, SHEIN, JIO since converted to standard perps); Ventuals ran OpenAI/Anthropic valuation perps until its 2026-06 shutdown. DefiLlama 2026-11-28: 7 HIP-3 deployer protocols, $1.979bn 24h volume, of which trade[XYZ] ~$1.97bn, Paragon ~$5.6m, Kinetiq Markets ~$0.2m.",
+   "confidence": "medium",
+   "sources": [
+    "https://defillama.com/protocols/hyperliquid-hip3-deployer",
+    "https://hyperdash.com/learn/hyperliquid-stocks-and-commodities",
+    "https://www.coinperps.com/learn/hyperliquid-hip-3-statistics",
+    "https://defillama.com/protocol/tradexyz",
+    "https://blockworks.co/news/hip-3-equity-perps",
+    "https://www.sec.gov/comments/CLL-16/cll16-1007099-3207347.pdf",
+    "https://www.kucoin.com/news/flash/felix-first-hip-3-platform-on-hyperliquid-announces-shutdown",
+    "https://cryptobriefing.com/ventuals-shutdown-hip3-markets/",
+    "https://cryptobriefing.com/entropyio-pre-ipo-perps-hyperliquid/"
+   ],
+   "count_scope": "ALL trade[XYZ] RWA perps active in 7 days (stocks + indices + commodities + FX); NOT stock-only"
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "Tokenized equities on HyperCore spot / HyperEVM (third-party issuers)",
+   "examples": [],
+   "note": "Felix said its 'spot stock trading' business continues after closing its HIP-3 DEX, and The Defiant reported a tokenized-equity spot market 'heating up' on Hyperliquid - details, issuers and counts NOT verified.",
+   "confidence": "low",
+   "sources": [
+    "https://thedefiant.io/news/defi/tokenized-equity-market-on-hyperliquid-heats-up",
+    "https://www.kucoin.com/news/flash/felix-first-hip-3-platform-on-hyperliquid-announces-shutdown"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "stocks",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None.",
+   "confidence": "medium",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "stocks",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "None.",
+   "confidence": "medium",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": 4,
+   "regions": "Permissionless on-chain",
+   "mechanism": "HIP-3 index perps via trade[XYZ] (official S&P Dow Jones Indices licence for the S&P 500 perp since 2026-03); Markets by Kinetiq volume is ~95% two index perps",
+   "examples": [
+    "XYZ100",
+    "SP500",
+    "JP225",
+    "KR200"
+   ],
+   "note": "XYZ100 (Nasdaq-100-style) was the first HIP-3 market (2025-10-13). Count = trade[XYZ] indices named by Hyperdash.",
+   "confidence": "medium",
+   "sources": [
+    "https://hyperdash.com/learn/hyperliquid-stocks-and-commodities",
+    "https://defillama.com/protocol/tradexyz",
+    "https://www.chaincatcher.com/en/article/2289724"
+   ],
+   "count_scope": "trade[XYZ] index perps named by Hyperdash"
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-12",
+   "count": null,
+   "regions": "Permissionless on-chain",
+   "mechanism": "HIP-3 commodity perps (trade[XYZ]; earlier Felix silver/oil)",
+   "examples": [
+    "Gold",
+    "Silver",
+    "Crude oil"
+   ],
+   "note": "Felix listed silver and oil pairs around 2025-12/2026-01; a commodities boom drove HIP-3 OI to a then-record $790m on 2026-01-26. HIP-3 OI ~$3.2bn in 2026-06 (record cited: $4.44bn). Exact first commodity listing date and current count not verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/defi/2026-01-26-hyperliquids-hip-3-dexs-high-790-million-open-interest-commodities-trading-boom-387129",
+    "https://en.cryptonomist.ch/2026/06/12/tradexyz-dominance-hip-3/",
+    "https://hyperdash.com/learn/hyperliquid-stocks-and-commodities"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": 3,
+   "regions": "Permissionless on-chain",
+   "mechanism": "HIP-3 FX perps via trade[XYZ]",
+   "examples": [
+    "EUR",
+    "JPY",
+    "GBP"
+   ],
+   "note": "Pairs named by Hyperdash; launch date not found.",
+   "confidence": "medium",
+   "sources": [
+    "https://hyperdash.com/learn/hyperliquid-stocks-and-commodities"
+   ],
+   "count_scope": "trade[XYZ] FX perps named by Hyperdash"
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "Stablecoin spot pairs (USDC quote; USDH being phased out per one report)",
+   "examples": [],
+   "note": "No fiat rails. Not researched in detail.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "hyperliquid",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": "live",
+   "launch": "2026-05",
+   "count": null,
+   "regions": "Permissionless on-chain",
+   "mechanism": "HIP-4 outcome markets: fully collateralized binary contracts settling 0/1, no leverage or liquidations",
+   "examples": [],
+   "note": "Announced/testnet 2026-02-02; activated on mainnet 2026-05-02. Settlement asset reported as USDC (earlier coverage said USDH). Full deployer spec not yet published per Messari.",
+   "confidence": "high",
+   "sources": [
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-4-outcome-markets",
+    "https://unchainedcrypto.com/hyperliquid-expands-into-prediction-markets-with-hip-4-protocol-upgrade/",
+    "https://www.galaxy.com/insights/research/hyperliquid-hip-4-prediction-markets-polymarket-kalshi-analysis",
+    "https://messari.io/report/hip-4-outcomes"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "crypto",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-10",
+   "count": 208,
+   "regions": "Permissionless on-chain (Ethereum zk-rollup); Robinhood Wallet instance excludes US, UK, Canada, Switzerland, UAE, Singapore",
+   "mechanism": "ZK-proved order book settling to Ethereum; zero fees for retail",
+   "examples": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "LIT"
+   ],
+   "note": "Public mainnet opened ~2025-10 (Blockworks; month from background knowledge, not shown in snippet). DefiLlama 2026-12-01: 219 markets = 11 spot + 208 USD perps (208 includes RWA perps). Separate Lighter instance on Robinhood Chain: 71 markets (2026-11-30).",
+   "confidence": "medium",
+   "sources": [
+    "https://defillama.com/exchange/lighter?country=ee",
+    "https://blockworks.co/news/lighter-opens-public-mainnet",
+    "https://defillama.com/exchange/lighter-robinhood/information"
+   ],
+   "count_scope": "ALL USD perps incl. RWA perps, 2026-12-01"
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "crypto",
+   "product": "spot",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-12",
+   "count": 11,
+   "regions": "Permissionless on-chain",
+   "mechanism": "On-chain spot order book",
+   "examples": [
+    "ETH",
+    "LIT"
+   ],
+   "note": "Spot rolled out 2025-12-04 starting with ETH; LIT-USDC spot opened at the token launch 2025-12-30. 11 spot markets per DefiLlama 2026-12-01.",
+   "confidence": "high",
+   "sources": [
+    "https://www.theblock.co/news/defi/2025-12-04-breakout-ethereum-perps-dex-lighter-rolls-out-spot-trading-381427",
+    "https://www.theblock.co/news/ecosystems/2025-12-30-lighter-native-token-lit-383940",
+    "https://defillama.com/exchange/lighter?country=ee"
+   ],
+   "count_scope": "all spot markets, 2026-12-01"
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "crypto",
+   "product": "futures",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No dated futures found.",
+   "confidence": "medium",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "crypto",
+   "product": "options",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No options found.",
+   "confidence": "medium",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "stocks",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-11",
+   "count": null,
+   "regions": "Permissionless on-chain",
+   "mechanism": "Synthetic equity perps (Chainlink 24/5 US Equities Streams oracle); 24/5 trading since 2026-01-06, 24/7 planned",
+   "examples": [
+    "COIN",
+    "HOOD",
+    "NVDA",
+    "Samsung Electronics",
+    "SK Hynix",
+    "Hyundai"
+   ],
+   "note": "Equity perps began with COIN and HOOD shortly before 2025-12 (month approximate); 24/5 equity perps rolled out 2026-01-06; Korean blue chips added later (date not found). Lighter also accepts Robinhood tokenized equities as perp margin. Stock-perp count not found.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/post/384493/dominant-onchain-perps-exchange-lighter-rolls-out-24-5-equity-perps-trading",
+    "https://www.theblock.co/news/defi/2025-12-04-breakout-ethereum-perps-dex-lighter-rolls-out-spot-trading-381427",
+    "https://cryptobriefing.com/lighter-chainlink-oracle-integration-expansion/",
+    "https://messari.io/project/lighter-xyz"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "stocks",
+   "product": "spot",
+   "segment": null,
+   "status": "none",
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "No tokenized-stock spot markets found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "indices",
+   "product": "perps",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Not verified.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "commodities",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": null,
+   "count": null,
+   "regions": "Permissionless on-chain",
+   "mechanism": "Synthetic commodity perps (Pyth/Chainlink oracles)",
+   "examples": [
+    "XAU (gold)",
+    "PAXG"
+   ],
+   "note": "DefiLlama RWA-perps pages list a Lighter PAXG commodity perp and an XAU contract on the Lighter-Robinhood instance; Chainlink RWA feeds (incl. commodities) integrated 2025-11. Silver/oil and launch dates NOT verified.",
+   "confidence": "medium",
+   "sources": [
+    "https://defillama.com/rwa/perps/venue/lighter",
+    "https://defillama.com/rwa/perps/contract/lighter-robinhood:xau"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "fx",
+   "product": "perps",
+   "segment": null,
+   "status": "live",
+   "launch": "2025-11",
+   "count": null,
+   "regions": "Permissionless on-chain",
+   "mechanism": "Synthetic FX perps",
+   "examples": [
+    "EURUSD"
+   ],
+   "note": "The Block (2025-12-04) says Lighter had recently been 'expanding foreign exchange offerings'; DefiLlama lists a lighter:eurusd forex perp. Other pairs and exact launch month not verified (month approximate).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.theblock.co/news/defi/2025-12-04-breakout-ethereum-perps-dex-lighter-rolls-out-spot-trading-381427",
+    "https://defillama.com/rwa/perps/venue/lighter"
+   ],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "fiat_stable",
+   "product": "spot",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "USDC collateral; no fiat rails",
+   "examples": [],
+   "note": "Not researched.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  },
+  {
+   "venue": "lighter",
+   "asset_class": "prediction",
+   "product": "event",
+   "segment": null,
+   "status": null,
+   "launch": null,
+   "count": null,
+   "regions": "-",
+   "mechanism": "-",
+   "examples": [],
+   "note": "Not researched; none found.",
+   "confidence": "low",
+   "sources": [],
+   "count_scope": null
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2021",
+   "venue": "binance",
+   "event": "Launched then wound down first-generation stock tokens under BaFin/FCA pressure",
+   "source": "https://cointelegraph.com/news/binance-tokenized-stock-offerings"
+  },
+  {
+   "date": "2024-06",
+   "venue": "coinbase",
+   "event": "Coinbase Derivatives lists gold and oil futures (first non-crypto contracts)",
+   "source": "https://www.theblock.co/amp/post/295816/coinbase-to-launch-gold-and-oil-futures-trading"
+  },
+  {
+   "date": "2024-10",
+   "venue": "robinhood",
+   "event": "Announces futures and index options alongside Robinhood Legend",
+   "source": "https://robinhood.com/us/en/newsroom/the-legend-awakens"
+  },
+  {
+   "date": "2025-01",
+   "venue": "robinhood",
+   "event": "CME futures (equity index, BTC/ETH, FX, metals, energy) roll out to all eligible US customers",
+   "source": "https://cmegroup.com/media-room/press-releases/2025/1/29/cme_group_futurestolaunchonrobinhoodbringingnewtradingopportunit.html"
+  },
+  {
+   "date": "2025-03",
+   "venue": "robinhood",
+   "event": "Prediction markets hub launches with Kalshi (2025-03-17)",
+   "source": "https://robinhood.com/newsroom/robinhood-prediction-markets-hub"
+  },
+  {
+   "date": "2025-03",
+   "venue": "kraken",
+   "event": "Announces $1.5bn NinjaTrader acquisition (US futures)",
+   "source": "https://cointelegraph.com/news/kraken-us-crypto-derivatives-launch-ninjatrader"
+  },
+  {
+   "date": "2025-04",
+   "venue": "kraken",
+   "event": "US stock and ETF trading via Kraken Securities (11,000+ symbols, phased by state) (2025-04-14)",
+   "source": "https://www.businesswire.com/news/home/20250414231716/en/Kraken-Launches-U.S.-Listed-Stock-ETF-Trading-Expanding-Beyond-Crypto"
+  },
+  {
+   "date": "2025-04",
+   "venue": "kraken",
+   "event": "FX perpetual futures launch on Kraken Pro (non-US)",
+   "source": "https://blog.kraken.com/product/fx-perps/kraken-pro"
+  },
+  {
+   "date": "2025-06",
+   "venue": "robinhood",
+   "event": "Completes $200m Bitstamp acquisition",
+   "source": "https://www.tradingview.com/news/cointelegraph%3Aff8469de0094b%3A0-robinhood-completes-200m-acquisition-of-crypto-exchange-bitstamp/"
+  },
+  {
+   "date": "2025-06",
+   "venue": "bybit",
+   "event": "Bybit TradFi launches (MT5: gold, FX, indices, commodities, 78 stock CFDs) (2025-06-16)",
+   "source": "https://www.bybit.com/en/press/post/introducing-bybit-tradfi-trading-the-world-on-bybit-blt86c42c551701c834"
+  },
+  {
+   "date": "2025-06",
+   "venue": "kraken",
+   "event": "xStocks tokenized equities go live on Kraken and Bybit (~60 names) (2025-06-30)",
+   "source": "https://backed.fi/news-updates/xstocks-are-going-live-tokenized-stocks-for-the-defi-era"
+  },
+  {
+   "date": "2025-06",
+   "venue": "bybit",
+   "event": "Lists xStocks on Bybit Spot (2025-06-30)",
+   "source": "https://www.bybit.com/en/press/post/bybit-s-bridge-to-wall-street-gets-wider-with-xstocks-tokenized-equities-bltac19ee3d8c67a220"
+  },
+  {
+   "date": "2025-06",
+   "venue": "robinhood",
+   "event": "EU Stock Tokens (200+ on Arbitrum), EU crypto perps and Robinhood Chain plans unveiled; OpenAI/SpaceX token giveaway (2025-06-30)",
+   "source": "https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking"
+  },
+  {
+   "date": "2025-07",
+   "venue": "kraken",
+   "event": "Kraken Derivatives US launches CME crypto futures (2025-07-15)",
+   "source": "https://www.businesswire.com/news/home/20250715200422/en/Kraken-Launches-US-Regulated-Derivatives-Offering-Creating-Unified-Access-to-Futures-and-Crypto-Spot-Markets"
+  },
+  {
+   "date": "2025-07",
+   "venue": "coinbase",
+   "event": "US perpetual-style futures (nano BTC, nano ETH) start trading (2025-07-21)",
+   "source": "https://www.theblock.co/news/business/2025-07-22-coinbase-launches-perpetual-futures-363796"
+  },
+  {
+   "date": "2025-08",
+   "venue": "deribit",
+   "event": "Coinbase completes $2.9bn Deribit acquisition (2025-08-14)",
+   "source": "https://www.theblock.co/news/deals/2025-08-14-coinbase-completes-2-9-billion-cash-and-stock-acquisition-of-deribit-366957"
+  },
+  {
+   "date": "2025-08",
+   "venue": "deribit",
+   "event": "USDC-settled linear BTC/ETH options launch (2025-08-19)",
+   "source": "https://www.theblock.co/post/367106/deribit-linear-bitcoin-ether-options"
+  },
+  {
+   "date": "2025-09",
+   "venue": "kraken",
+   "event": "xStocks opened to EU clients",
+   "source": "https://www.theblock.co/post/370125/kraken-xstocks-europe"
+  },
+  {
+   "date": "2025-09",
+   "venue": "coinbase",
+   "event": "Mag7 + Crypto Equity Index Futures launch on Coinbase Derivatives (2025-09-22)",
+   "source": "https://blockworks.co/news/coinbase-crypto-equity-index-futures"
+  },
+  {
+   "date": "2025-10",
+   "venue": "hyperliquid",
+   "event": "HIP-3 builder-deployed perps go live; trade[XYZ] lists XYZ100 (2025-10-13)",
+   "source": "https://defillama.com/protocol/tradexyz"
+  },
+  {
+   "date": "2025-10",
+   "venue": "kraken",
+   "event": "Kraken Derivatives US adds CME equity index, energy, metals and FX futures; buys Small Exchange DCM for $100m",
+   "source": "https://www.theblock.co/amp/post/373899/kraken-expands-access-to-traditional-cme-contracts-like-oil-and-gold"
+  },
+  {
+   "date": "2025-10",
+   "venue": "robinhood",
+   "event": "Futures trading launches for UK customers (2025-10-27)",
+   "source": "https://robinhood.com/us/en/newsroom/robinhood-launches-futures-trading-for-uk-customers"
+  },
+  {
+   "date": "2025-11",
+   "venue": "robinhood",
+   "event": "Announces JV with Susquehanna to buy MIAXdx (later 'Rothera') for prediction markets (2025-11-25)",
+   "source": "https://robinhood.com/us/en/newsroom/robinhood-prediction-markets-joint-venture"
+  },
+  {
+   "date": "2025-12",
+   "venue": "kraken",
+   "event": "Agrees to acquire Backed Finance (xStocks issuer) (2025-12-02)",
+   "source": "https://blog.kraken.com/news/backed-acquisition"
+  },
+  {
+   "date": "2025-12",
+   "venue": "lighter",
+   "event": "Spot trading rolls out starting with ETH (2025-12-04)",
+   "source": "https://www.theblock.co/news/defi/2025-12-04-breakout-ethereum-perps-dex-lighter-rolls-out-spot-trading-381427"
+  },
+  {
+   "date": "2025-12",
+   "venue": "coinbase",
+   "event": "'Everything exchange': US stock trading rollout and Kalshi-powered prediction markets (2025-12-17)",
+   "source": "https://www.theblock.co/news/markets/2025-12-17-coinbase-stocks-prediction-markets-solana-dex-jupiter-everything-exchange-383068"
+  },
+  {
+   "date": "2025-12",
+   "venue": "lighter",
+   "event": "LIT token launches (2025-12-30)",
+   "source": "https://www.theblock.co/news/ecosystems/2025-12-30-lighter-native-token-lit-383940"
+  },
+  {
+   "date": "2026-01",
+   "venue": "lighter",
+   "event": "24/5 equity perps roll out (2026-01-06)",
+   "source": "https://www.theblock.co/post/384493/dominant-onchain-perps-exchange-lighter-rolls-out-24-5-equity-perps-trading"
+  },
+  {
+   "date": "2026-01",
+   "venue": "binance",
+   "event": "First regulated TradFi perps: XAUUSDT and XAGUSDT (announced 2026-01-08)",
+   "source": "https://www.theblock.co/news/markets/2026-01-08-binance-gold-silver-perpetual-contracts-usdt-settled-384743"
+  },
+  {
+   "date": "2026-01",
+   "venue": "deribit",
+   "event": "AVAX and TRX USDC options listed (2026-01-14)",
+   "source": "https://www.cryptopolitan.com/deribit-launches-usdc-options-for-avax-trx/"
+  },
+  {
+   "date": "2026-01",
+   "venue": "robinhood",
+   "event": "Robinhood/Susquehanna JV closes MIAXdx acquisition (2026-01-20)",
+   "source": "https://finance.yahoo.com/markets/options/articles/robinhood-exchange-rothera-self-certifies-143021809.html"
+  },
+  {
+   "date": "2026-01",
+   "venue": "hyperliquid",
+   "event": "HIP-3 open interest hits then-record ~$790m on commodities boom (2026-01-26)",
+   "source": "https://www.theblock.co/news/defi/2026-01-26-hyperliquids-hip-3-dexs-high-790-million-open-interest-commodities-trading-boom-387129"
+  },
+  {
+   "date": "2026-01",
+   "venue": "binance",
+   "event": "First stock perp TSLAUSDT goes live (2026-01-28)",
+   "source": "https://en.cryptonomist.ch/2026/01/26/tsla-perpetual-futures-binance"
+  },
+  {
+   "date": "2026-01",
+   "venue": "coinbase",
+   "event": "Prediction markets live in all 50 US states via Kalshi (2026-01-28)",
+   "source": "https://www.theblock.co/news/markets/2026-01-28-coinbase-prediction-markets-go-live-in-all-50-us-states-via-kalshi-387416"
+  },
+  {
+   "date": "2026-02",
+   "venue": "binance",
+   "event": "Tokenized stocks return via Ondo on Binance Alpha/Wallet (2026-02-24)",
+   "source": "https://www.theblock.co/news/business/2026-02-24-binance-brings-back-tokenized-stocks-via-ondo-finance-partnership-391030"
+  },
+  {
+   "date": "2026-02",
+   "venue": "coinbase",
+   "event": "Stock and ETF trading opened to all US users (8,000+ symbols, 24/5) (2026-02-24)",
+   "source": "https://cointelegraph.com/news/coinbase-opens-stock-and-etf-trading-to-all-us-users-in-multi-asset-push"
+  },
+  {
+   "date": "2026-02",
+   "venue": "kraken",
+   "event": "xStocks tokenized-equity perpetual futures launch for non-US clients (2026-02-24)",
+   "source": "https://www.businesswire.com/news/home/20260224817384/en/Kraken-Lists-the-Worlds-First-Regulated-Tokenized-Equity-Perpetual-Futures-Using-xStocks"
+  },
+  {
+   "date": "2026-03",
+   "venue": "coinbase",
+   "event": "Stock perps (Mag 7) and SPY/QQQ ETF perps for non-US users (2026-03-20); EU futures in 26 countries",
+   "source": "https://www.theblock.co/amp/post/394485/coinbase-launches-stock-perpetual-futures-for-magnificent-7-names-including-apple-tesla-and-nvidia-expanding-everything-exchange-push"
+  },
+  {
+   "date": "2026-03",
+   "venue": "okx",
+   "event": "Equity perpetual swaps launch (20+ contracts incl. Mag 7, 5x) (2026-03-24)",
+   "source": "https://www.theblock.co/news/business/2026-03-24-okx-equity-perpetual-swaps-394776"
+  },
+  {
+   "date": "2026-04",
+   "venue": "binance",
+   "event": "Binance Wallet prediction markets via Predict.fun broadly rolled out (2026-04-09)",
+   "source": "https://www.theblock.co/news/markets/2026-04-09-binance-wallet-rolls-out-gas-free-prediction-markets-via-predict-fun-integration-396858"
+  },
+  {
+   "date": "2026-04",
+   "venue": "bybit",
+   "event": "USDT-settled TradFi perpetuals (stocks, ETFs, commodities) begin (approx.)",
+   "source": "https://www.coinperps.com/learn/bybit-tradfi-review"
+  },
+  {
+   "date": "2026-05",
+   "venue": "hyperliquid",
+   "event": "HIP-4 outcome (prediction) markets activated on mainnet (2026-05-02)",
+   "source": "https://unchainedcrypto.com/hyperliquid-expands-into-prediction-markets-with-hip-4-protocol-upgrade/"
+  },
+  {
+   "date": "2026-05",
+   "venue": "kraken",
+   "event": "Payward completes Bitnomial acquisition (up to $550m) (2026-05-04)",
+   "source": "https://www.theblock.co/news/business/2026-05-04-kraken-parent-payward-completes-bitnomial-acquisition-399851"
+  },
+  {
+   "date": "2026-05",
+   "venue": "coinbase",
+   "event": "GOLD-PERP and SILVER-PERP for eligible non-US traders (2026-05-06)",
+   "source": "https://www.kitco.com/news/article/2026-05-07/coinbase-launches-gold-perp-and-silver-perp-futures-offering-247365-metals"
+  },
+  {
+   "date": "2026-05",
+   "venue": "binance",
+   "event": "Pre-IPO perps debut: SPCXUSDT (2026-05-21), OPENAIUSDT (2026-05-26)",
+   "source": "https://www.aap.com.au/aapreleases/cision20260521ae65073/"
+  },
+  {
+   "date": "2026-05",
+   "venue": "okx",
+   "event": "ICE strategic investment and ICE-benchmarked Brent/WTI perps announced (~2026-05-22)",
+   "source": "https://cointelegraph.com/news/nyse-owner-ice-oil-perpetual-futures-okx"
+  },
+  {
+   "date": "2026-05",
+   "venue": "coinbase",
+   "event": "CFTC opens door to US perpetual contracts (Kalshi BTC perp, Coinbase relief) (2026-05-28/29)",
+   "source": "https://www.theblock.co/news/regulation/2026-05-29-cftc-opens-door-for-crypto-perpetual-future-contracts-in-us-as-coinbase-kalshi-move-forward-403040"
+  },
+  {
+   "date": "2026-06",
+   "venue": "binance",
+   "event": "7,000+ US stocks and ETFs for non-US users via Alpaca; bStocks previewed (2026-06-01)",
+   "source": "https://www.theblock.co/news/markets/2026-06-01-binance-adds-us-stocks-etfs-traders-outside-united-states-super-app-push-403155"
+  },
+  {
+   "date": "2026-06",
+   "venue": "coinbase",
+   "event": "Perpetual-style equity index futures (AI, China, defense, Nasdaq) scheduled to launch in US (2026-06-08)",
+   "source": "https://seekingalpha.com/news/4596088-coinbase-to-launch-perpetual-style-equity-index-futures-in-june"
+  },
+  {
+   "date": "2026-06",
+   "venue": "okx",
+   "event": "EU 'X-Perps' on Mag 7, gold, silver, WTI, Brent, SPY, QQQ (2026-06-08/09)",
+   "source": "https://cointelegraph.com/news/okx-targets-eu-retail-mica-mag-7-stock-perps"
+  },
+  {
+   "date": "2026-06",
+   "venue": "kraken",
+   "event": "US crypto perps launch on Kraken Pro via Bitnomial (2026-06-15)",
+   "source": "https://www.theblock.co/news/markets/2026-06-15-kraken-launches-crypto-perps-trading-in-us-on-kraken-pro-404751"
+  },
+  {
+   "date": "2026-06",
+   "venue": "hyperliquid",
+   "event": "Felix (2026-06-19/20) and Ventuals shut their HIP-3 markets; trade[XYZ] ~96% share",
+   "source": "https://www.kucoin.com/news/flash/felix-first-hip-3-platform-on-hyperliquid-announces-shutdown"
+  },
+  {
+   "date": "2026-07",
+   "venue": "robinhood",
+   "event": "Robinhood Chain mainnet; 24/7 on-chain Stock Tokens; Wallet perps via Lighter; EU commodity/ETF/FX perps (2026-07-01)",
+   "source": "https://robinhood.com/us/en/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/"
+  },
+  {
+   "date": "2026-07",
+   "venue": "okx",
+   "event": "Unified Tokenized Stocks (40+ xStocks-backed US stocks/ETFs) (2026-07-15/16)",
+   "source": "https://www.okx.com/help/unified-tokenized-stocks"
+  },
+  {
+   "date": "2026-07",
+   "venue": "kraken",
+   "event": "BTC/ETH options launch for professional/institutional clients (2026-07-16)",
+   "source": "https://www.businesswire.com/news/home/20260716785548/en/Kraken-Brings-Crypto-Options-to-a-Wider-Trader-Base-as-the-Market-Scales"
+  },
+  {
+   "date": "2026-08",
+   "venue": "bybit",
+   "event": "TradFi perpetuals reach 200+ listings incl. HK/Korean equities and pre-IPO names (2026-08-14)",
+   "source": "https://www.webull.com/news/15401789796017152"
+  },
+  {
+   "date": "2026-08",
+   "venue": "kraken",
+   "event": "US-listed stock trading (7,000+) for EEA clients under MiFID II (2026-08-18)",
+   "source": "https://theblock.co/news/business/2026-08-18-kraken-us-stock-trading-europe-economic-area-412027"
+  },
+  {
+   "date": "2026-09",
+   "venue": "binance",
+   "event": "Options on 1,000+ US stocks and ETFs for non-US users (2026-09-01)",
+   "source": "https://theblock.co/news/business/2026-09-01-binance-adds-options-1000-us-stocks-etfs-monthly-tradfi-perpetual-volume-surge-413213"
+  },
+  {
+   "date": "2026-09",
+   "venue": "robinhood",
+   "event": "HOOD Summit 2026: 24/7 equities (pending review), crypto perpetual futures, AI agents announced; Crypto.com stake/routing (2026-09-08)",
+   "source": "https://robinhood.com/us/en/support/articles/hood-summit-2026-product-announcements/"
+  },
+  {
+   "date": "2026-09",
+   "venue": "deribit",
+   "event": "90+ USDC-settled perps across equities, ETFs, commodities, pre-IPO and COIN50 announced (2026-09-16)",
+   "source": "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/"
+  },
+  {
+   "date": "2026-09",
+   "venue": "bybit",
+   "event": "'Perp Options' on stock perps go live with SpaceX and NVIDIA (2026-09-17)",
+   "source": "https://theblock.co/news/markets/2026-08-28-bybit-launches-24-7-options-on-stock-perpetuals-starting-with-spacex-and-nvidia-413032"
+  },
+  {
+   "date": "2026-10",
+   "venue": "bybit",
+   "event": "Real US stock/ETF trading (1,000+) for eligible global users via Alpaca (2026-10-12)",
+   "source": "https://www.bybit.com/press/post/bybit-supports-stocks-trading-giving-eligible-global-users-access-to-1000-us-stocks-and-etfs-bb3b97094fedfd41d7b"
+  },
+  {
+   "date": "2026-10",
+   "venue": "kraken",
+   "event": "xStocks line-up tops 1,000 instruments (2026-10-22); BTC/ETH options reach EEA",
+   "source": "https://cryptobriefing.com/kraken-xstocks-lineup-tops-1000-instruments/"
+  },
+  {
+   "date": "2026-11",
+   "venue": "coinbase",
+   "event": "CFTC approves single-stock perpetual futures for US venues (2026-11-03); Coinbase Derivatives contracts certified (2026-11-05)",
+   "source": "https://www.theblock.co/news/regulation/2026-11-03-cftc-approves-individual-stock-perpetual-futures-trading-in-us-for-first-time-432422"
+  },
+  {
+   "date": "2026-11",
+   "venue": "kraken",
+   "event": "200+ tokenized UK and EU equities added to xStocks; total offering passes 1,500 assets (2026-11-11)",
+   "source": "https://theblock.co/news/business/2026-11-11-kraken-parent-payward-adds-200-tokenized-uk-and-european-equities-to-xstocks-offering-437837"
+  },
+  {
+   "date": "2026-11",
+   "venue": "coinbase",
+   "event": "Deribit USDC options on Coinbase Advanced for non-US users (date reported between 2026-09 and 2026-11-19)",
+   "source": "https://cryptobriefing.com/coinbase-launches-crypto-options-non-us-users/"
+  }
+ ],
+ "headline_facts": [
+  {
+   "fact": "Robinhood EU offers 2,000+ 'Classic' Stock Tokens (from 200+ at the 2025-06 launch); a separate range of 90+ Stock Tokens trades 24/7 on Robinhood Chain in 120+ countries.",
+   "as_of": "2026-07",
+   "source": "https://www.financemagnates.com/fintech/robinhood-puts-stock-token-trading-at-15-billion-as-its-blockchain-turns-100-days/"
+  },
+  {
+   "fact": "Robinhood launched commodity (gold, silver, WTI, Brent), ETF (QQQ, EWY) and FX (EUR/USD) perpetual futures in the EU with up to 10x leverage.",
+   "as_of": "2026-07",
+   "source": "https://www.thestar.com.my/tech/tech-news/2026/07/02/robinhood-expands-perpetual-futures-offering-in-europe-plans-crypto-launch-in-uk"
+  },
+  {
+   "fact": "Robinhood US lists roughly 50 cryptocurrencies.",
+   "as_of": "2026-01",
+   "source": "https://finviz.com/news/279585/here-are-all-50-cryptocurrencies-that-us-investors-can-buy-on-robinhood-these-3-are-the-best-of-the-bunch"
+  },
+  {
+   "fact": "Coinbase offers 8,000+ US stocks and ETFs to all US users, 24/5, via Coinbase Capital Markets.",
+   "as_of": "2026-02",
+   "source": "https://cointelegraph.com/news/coinbase-opens-stock-and-etf-trading-to-all-us-users-in-multi-asset-push"
+  },
+  {
+   "fact": "Coinbase stock perps (Mag 7 + SPY/QQQ) are non-US only; US single-stock perps were CFTC-approved on 2026-11-03 but a first-trade date was not confirmed.",
+   "as_of": "2026-11",
+   "source": "https://www.theblock.co/news/regulation/2026-11-03-cftc-approves-individual-stock-perpetual-futures-trading-in-us-for-first-time-432422"
+  },
+  {
+   "fact": "Coinbase said it had 30+ futures and perp contracts live in the US across crypto, commodities and equity indices.",
+   "as_of": "2026-03",
+   "source": "https://cointelegraph.com/news/coinbase-expands-24-7-stock-derivatives-venue"
+  },
+  {
+   "fact": "Deribit (Coinbase) is adding 90+ USDC-settled perps on equities, ETFs, commodities and pre-IPO companies under its Dubai VARA licence.",
+   "as_of": "2026-09",
+   "source": "https://www.financemagnates.com/cryptocurrency/exchange/deribit-moves-beyond-crypto-with-90-usdc-settled-perpetuals/"
+  },
+  {
+   "fact": "Kraken/Payward's tokenized offering exceeds 1,500 assets after adding 200+ UK/EU equities to xStocks (UK investors still excluded).",
+   "as_of": "2026-11",
+   "source": "https://theblock.co/news/business/2026-11-11-kraken-parent-payward-adds-200-tokenized-uk-and-european-equities-to-xstocks-offering-437837"
+  },
+  {
+   "fact": "xStocks market cap ~$1.1bn, about 22% of the $4.9bn in tokenized stocks tracked by Token Terminal.",
+   "as_of": "2026-11",
+   "source": "https://cointelegraph.com/news/kraken-xstocks-200-tokenized-uk-eu-equities"
+  },
+  {
+   "fact": "Kraken launched CFTC-regulated crypto perps in the US on 2026-06-15 after buying Bitnomial for up to $550m.",
+   "as_of": "2026-06",
+   "source": "https://www.theblock.co/news/markets/2026-06-15-kraken-launches-crypto-perps-trading-in-us-on-kraken-pro-404751"
+  },
+  {
+   "fact": "Binance TradFi perpetual volume reached ~$433.4bn in August 2026, about 15x the $29.5bn of January 2026.",
+   "as_of": "2026-08",
+   "source": "https://theblock.co/news/business/2026-09-01-binance-adds-options-1000-us-stocks-etfs-monthly-tradfi-perpetual-volume-surge-413213"
+  },
+  {
+   "fact": "TradFi perps were ~37% of Binance's perpetual volume in August 2026; by mid-August 10 of its 15 highest-volume perps were TradFi-linked.",
+   "as_of": "2026-08",
+   "source": "https://cryptobriefing.com/tradfi-perps-double-binance-btcusdt-volume/"
+  },
+  {
+   "fact": "Binance offers 7,000+ real US stocks/ETFs and options on 1,000+ of them to non-US users via Alpaca and its ADGM entity Nest Trading Ltd.",
+   "as_of": "2026-09",
+   "source": "https://theblock.co/news/business/2026-09-01-binance-adds-options-1000-us-stocks-etfs-monthly-tradfi-perpetual-volume-surge-413213"
+  },
+  {
+   "fact": "OKX runs three equity-linked products: USDT equity perps (since 2026-03), EU 'X-Perps' (2026-06) and xStocks-backed Unified Tokenized Stocks (2026-07, 40+ names, not US/EU).",
+   "as_of": "2026-07",
+   "source": "https://www.okx.com/help/unified-tokenized-stocks"
+  },
+  {
+   "fact": "Bybit TradFi perpetuals list 200+ TradFi contracts (US/HK/Korean equities, ETFs, commodities, pre-IPO); Bybit also added 1,000+ real US stocks/ETFs via Alpaca on 2026-10-12.",
+   "as_of": "2026-10",
+   "source": "https://www.bybit.com/press/post/bybit-supports-stocks-trading-giving-eligible-global-users-access-to-1000-us-stocks-and-etfs-bb3b97094fedfd41d7b"
+  },
+  {
+   "fact": "HIP-3 on Hyperliquid: ~$1.98bn 24h volume across 7 tracked deployers, ~97% from trade[XYZ]; 6 of 10 registered deployer DEXs have delisted all markets (Felix and Ventuals closed 2026-06).",
+   "as_of": "2026-11",
+   "source": "https://defillama.com/protocols/hyperliquid-hip3-deployer"
+  },
+  {
+   "fact": "170 stock/index/commodity/FX perps traded on Hyperliquid HIP-3 DEXs in a 7-day window: trade[XYZ] 125, Paragon 27, EntropyIO 18.",
+   "as_of": "2026-11",
+   "source": "https://hyperdash.com/learn/hyperliquid-stocks-and-commodities"
+  },
+  {
+   "fact": "Hyperliquid has 717 markets (359 spot, 358 USD perps); Lighter has 219 (11 spot, 208 USD perps).",
+   "as_of": "2026-12-01",
+   "source": "https://defillama.com/exchange/hyperliquid/execution"
+  },
+  {
+   "fact": "Hyperliquid has no native options; HIP-4 outcome (prediction) markets went live on mainnet 2026-05-02.",
+   "as_of": "2026-05",
+   "source": "https://unchainedcrypto.com/hyperliquid-expands-into-prediction-markets-with-hip-4-protocol-upgrade/"
+  },
+  {
+   "fact": "Lighter powers perps inside Robinhood Wallet on Robinhood Chain (71 markets, ~$446m 24h volume on that instance).",
+   "as_of": "2026-11-30",
+   "source": "https://defillama.com/exchange/lighter-robinhood/information"
+  }
+ ]
+}
