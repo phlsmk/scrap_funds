@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listing Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a desk terminal. Desktop = fixed rail + dense tables; phone = bottom tab bar, card rows, bottom sheets. */
+:root{
+  --bg:#f2f4f7; --panel:#ffffff; --panel-2:#f7f8fa; --ink:#131a26; --ink-2:#4a5568; --ink-3:#768094; --line:#dde2ea; --line-2:#c7cedb;
+  --accent:#1757ac; --accent-soft:#e3eefc; --bar:#257de0; --bar-hi:#0f4a96; --bar-bg:#e9edf3;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --good-ink:#006c10; --crit-ink:#b3261e;
+  --c-crypto:#257de0; --c-stock:#f47230; --c-commodity:#00b894; --c-fx:#f2a600; --c-stable:#ee7fac;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --rail:232px; --tabs:58px; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --panel:#181d26; --panel-2:#1e2430; --ink:#e9edf3; --ink-2:#a7b1c1; --ink-3:#7b8698; --line:#2a323f; --line-2:#3a4454;
+  --accent:#6aabf1; --accent-soft:#1b2c44; --bar:#338ced; --bar-hi:#9dc8f7; --bar-bg:#252d3a;
+  --good-ink:#3fd45a; --crit-ink:#ff8a84;
+  --c-crypto:#338ced; --c-stock:#e76624; --c-commodity:#00a888; --c-fx:#d28e05; --c-stable:#e24d8b; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --panel:#181d26; --panel-2:#1e2430; --ink:#e9edf3; --ink-2:#a7b1c1; --ink-3:#7b8698; --line:#2a323f; --line-2:#3a4454;
+  --accent:#6aabf1; --accent-soft:#1b2c44; --bar:#338ced; --bar-hi:#9dc8f7; --bar-bg:#252d3a;
+  --good-ink:#3fd45a; --crit-ink:#ff8a84;
+  --c-crypto:#338ced; --c-stock:#e76624; --c-commodity:#00a888; --c-fx:#d28e05; --c-stable:#e24d8b; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.num,.tk{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:22px;line-height:1.2} h2{font-size:16px} h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.muted{color:var(--ink-3)} .small{font-size:12px}
+
+/* ---------- shell */
+#app{min-height:100%;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;padding:18px 14px;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:600;font-size:17px}
+.brand svg{flex:none}
+.rail nav{display:flex;flex-direction:column;gap:2px}
+.rail nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.rail nav a:hover{background:var(--panel-2);color:var(--ink)}
+.rail nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.rail nav a .badge{margin-left:auto}
+.rail .field{display:flex;flex-direction:column;gap:5px}
+.rail label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:600}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line-2);border-radius:8px;padding:7px 9px;min-height:36px;width:100%}
+.rail .fresh{margin-top:auto;font-size:12px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+.topbar,.tabs{display:none}
+main{padding:22px 26px 60px;min-width:0;max-width:1320px}
+.viewhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-bottom:14px}
+.viewhead p{margin:4px 0 0;color:var(--ink-2);max-width:70ch}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--critical);color:#fff;font-size:11px;font-weight:600;font-family:var(--f-mono)}
+
+/* ---------- controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;background:var(--bar-bg);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;color:var(--ink-2);font-weight:500;min-height:32px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:5px 11px;min-height:32px;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.dot.crypto{background:var(--c-crypto)}.dot.stock{background:var(--c-stock)}.dot.commodity{background:var(--c-commodity)}.dot.fx{background:var(--c-fx)}.dot.stable{background:var(--c-stable)}
+.controls input[type=search]{width:200px}
+.controls .grow{flex:1}
+
+/* ---------- panels, tiles */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.panel>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.panel>header a,.linkbtn{font-size:12px;color:var(--accent);background:none;border:0;padding:4px 0;text-decoration:none;font-weight:500}
+.lede{font-family:var(--f-display);font-size:19px;line-height:1.35;font-weight:500;margin:0 0 14px;max-width:62ch;text-wrap:balance}
+.lede b{font-weight:600;font-family:var(--f-mono);font-size:.92em}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+button.tile:hover{border-color:var(--line-2)}
+.tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:600}
+.tile .v{font-family:var(--f-mono);font-size:22px;font-weight:600;line-height:1.2}
+.tile .s{font-size:12px;color:var(--ink-2)}
+.meter{height:5px;border-radius:3px;background:var(--bar-bg);overflow:hidden;margin:5px 0 3px}
+.meter i{display:block;height:100%;background:var(--bar);border-radius:3px}
+
+/* ---------- ranked bars */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 108px;gap:10px;align-items:center;font-size:13px}
+.bar .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.bar .track{height:14px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bar .val{text-align:right;font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.bar.hi .lab{color:var(--ink);font-weight:600}.bar.hi .track i{background:var(--bar-hi)}
+.stack{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;background:var(--panel)}
+.stack i{display:block;height:100%}
+.o3{background:var(--good)}.o2{background:var(--bar)}.o1{background:var(--warning)}.o0{background:var(--critical)}.on{background:var(--line-2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* ---------- rows: table on desktop, cards on phone */
+.rows{display:flex;flex-direction:column}
+.row,.rowhead{display:grid;gap:4px 12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.rowhead{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;position:sticky;top:0;background:var(--panel);z-index:1}
+.rowhead button{all:unset;cursor:pointer}
+.rowhead button[aria-sort]::after{content:" ↓"}
+.row{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+button.row:hover{background:var(--panel-2)}
+.row:last-child{border-bottom:0}
+.r{text-align:right}
+.asset{display:flex;align-items:center;gap:8px;min-width:0}
+.asset .tk{font-weight:600;font-size:13.5px}
+.asset .nm{color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cls{font-size:11px;color:var(--ink-2);display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.lbl{display:none;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.vdots{display:inline-flex;gap:3px}
+.vd{width:26px;height:18px;border-radius:4px;border:1px solid var(--line-2);font:600 8.5px/16px var(--f-mono);text-align:center;color:var(--ink-3);letter-spacing:-.02em}
+.vd.on{background:var(--bar);border-color:var(--bar);color:#fff}
+.vd.me{border:1.5px dashed var(--crit-ink);color:var(--crit-ink)}
+.vd.me.on{border-style:solid;border-color:var(--bar-hi);background:var(--bar-hi);color:var(--panel)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 7px;border-radius:5px;background:var(--bar-bg);color:var(--ink-2);white-space:nowrap}
+.out{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;white-space:nowrap}
+.out i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.age{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.age small{color:var(--ink-3);font-family:var(--f-body)}
+.more{margin:12px auto 0;display:block;border:1px solid var(--line-2);background:var(--panel);border-radius:8px;padding:8px 16px;min-height:40px}
+.empty{padding:26px 10px;text-align:center;color:var(--ink-3)}
+
+/* per-view column templates (desktop) */
+.gaps .row,.gaps .rowhead{grid-template-columns:minmax(150px,1.5fr) 96px 110px 290px 120px minmax(90px,1fr)}
+.news .row,.news .rowhead{grid-template-columns:88px 96px minmax(140px,1.4fr) 70px 100px 90px 110px minmax(80px,1fr)}
+.mx .row,.mx .rowhead{grid-template-columns:minmax(130px,1.2fr) repeat(9,minmax(44px,1fr)) 96px}
+.wr .row,.wr .rowhead{grid-template-columns:minmax(110px,1fr) 120px 130px 90px 110px 100px 100px}
+.lev .row,.lev .rowhead{grid-template-columns:80px minmax(120px,1.2fr) 90px 90px 110px 100px 90px}
+.cfd .row,.cfd .rowhead{grid-template-columns:minmax(130px,1.2fr) 80px 80px 90px 90px minmax(160px,2fr)}
+.idx .row,.idx .rowhead{grid-template-columns:minmax(120px,1fr) 110px 290px}
+.pm{display:grid;grid-template-columns:repeat(2,9px);gap:2px;justify-content:start}
+.pm i{width:9px;height:9px;border-radius:2px;border:1px solid var(--line-2);display:block}
+.pm i.on{background:var(--bar);border-color:var(--bar)}
+.pm.me i{border-color:var(--ink-3)}
+.pm.me i.on{background:var(--bar-hi);border-color:var(--bar-hi)}
+.mx .rowhead span{text-align:left}
+
+/* count grid */
+.cgrid{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:3px;font-size:12.5px}
+.cgrid .h{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;padding:4px 6px}
+.cgrid .v{padding:6px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cgrid .c{padding:6px 8px;border-radius:6px;font-family:var(--f-mono);text-align:right;background:var(--panel-2)}
+.cgrid .c.z{color:var(--ink-3)}
+.cgrid .v.hi{color:var(--ink);font-weight:600}
+
+/* ---------- sheet (drawer on desktop, bottom sheet on phone) */
+.scrim{position:fixed;inset:0;background:rgba(10,14,20,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s ease;z-index:50;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.sheet header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet header h2{flex:1;min-width:0}
+.sheet .body{padding:14px 16px 30px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.x{border:1px solid var(--line-2);background:var(--panel);border-radius:8px;width:36px;height:36px;font-size:18px;line-height:1}
+.grab{display:none}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{background:var(--panel-2);border-radius:8px;padding:8px 10px}
+.kv .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.kv .v{font-family:var(--f-mono);font-weight:600}
+.vtable{display:grid;grid-template-columns:86px 62px minmax(0,1fr) 74px 84px;gap:0;font-size:12.5px}
+.vtable>*{padding:6px 4px;border-bottom:1px solid var(--line)}
+.vtable .h{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+.pick{display:flex;flex-direction:column;gap:6px}
+.pick button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--panel);border-radius:10px;padding:11px 12px;min-height:46px;text-align:left}
+.pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.note{font-size:12px;color:var(--ink-2);background:var(--panel-2);border-radius:8px;padding:9px 11px;line-height:1.5}
+.note a{word-break:break-all}
+.facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:13px}
+.card{border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+.card h4{margin:0;font:600 14px var(--f-display)}
+.wrap{display:flex;flex-wrap:wrap;gap:4px}
+.subtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.subtabs::-webkit-scrollbar{display:none}
+.tl{display:grid;grid-template-columns:74px minmax(0,1fr);gap:6px 12px;font-size:13px}
+.tl .d{font-family:var(--f-mono);color:var(--ink-3)}
+svg.spark{display:block;width:100%;height:64px}
+
+/* ---------- phone: its own navigation, not a squeezed desktop */
+@media (max-width:820px){
+  #app{display:block;padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom))}
+  .rail{display:none}
+  .topbar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+  .topbar .brand{font-size:15px;flex:none}
+  .topbar .persp{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line-2);background:var(--panel-2);border-radius:999px;padding:7px 12px;min-height:38px;font-weight:600;white-space:nowrap;overflow:hidden}
+  .topbar .persp span{overflow:hidden;text-overflow:ellipsis}
+  .topbar .bell{position:relative;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);display:grid;place-items:center}
+  .topbar .bell .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;font-size:10px;padding:0 4px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);height:calc(var(--tabs) + env(safe-area-inset-bottom))}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink-3);font-size:10.5px;font-weight:600;letter-spacing:.02em}
+  .tabs a[aria-current="page"]{color:var(--accent)}
+  .tabs a[aria-current="page"] svg{stroke-width:2.4}
+  main{padding:14px 14px 28px}
+  h1{font-size:19px}
+  .viewhead p{font-size:13px}
+  .lede{font-size:16.5px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile .v{font-size:18px}
+  .controls{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .controls::-webkit-scrollbar{display:none}
+  .controls>*{flex:none}
+  .chips{flex-wrap:nowrap}
+  .controls input[type=search]{width:170px}
+  .seg button{min-height:38px;padding:6px 13px}.chip{min-height:38px}
+  .panel{padding:12px;border-radius:12px}
+  .bar{grid-template-columns:92px minmax(0,1fr) 92px;gap:8px}
+  .rowhead{display:none}
+  .lbl{display:block}
+  .row{padding:11px 2px;gap:6px 10px;min-height:56px}
+  .gaps .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a v" "w w" "g o"}
+  .gaps .row>:nth-child(1){grid-area:a}.gaps .row>:nth-child(2){display:none}.gaps .row>:nth-child(3){grid-area:v}
+  .gaps .row>:nth-child(4){grid-area:w}.gaps .row>:nth-child(5){grid-area:g}.gaps .row>:nth-child(6){grid-area:o;justify-self:end}
+  .news .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a o" "m v" "x x"}
+  .news .row>:nth-child(1){grid-area:m;order:2}.news .row>:nth-child(2){display:none}.news .row>:nth-child(3){grid-area:a}
+  .news .row>:nth-child(4){display:none}.news .row>:nth-child(5){grid-area:v;justify-self:end}.news .row>:nth-child(6){display:none}
+  .news .row>:nth-child(7){grid-area:o;justify-self:end}.news .row>:nth-child(8){grid-area:x}
+  .mx .row{grid-template-columns:minmax(0,1fr) repeat(9,22px);gap:4px}
+  .mx .rowhead{display:grid;grid-template-columns:minmax(0,1fr) repeat(9,22px);gap:4px;font-size:8.5px;letter-spacing:0;padding:6px 2px;top:calc(54px + env(safe-area-inset-top))}
+  .mx .row>:last-child,.mx .rowhead>:last-child{display:none}
+  .mx .asset .nm{display:none}
+  .wr .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"a e c" "l u s" "p p p"}
+  .wr .row>:nth-child(1){grid-area:a}.wr .row>:nth-child(2){grid-area:e}.wr .row>:nth-child(3){grid-area:l}.wr .row>:nth-child(4){grid-area:u}
+  .wr .row>:nth-child(5){grid-area:c}.wr .row>:nth-child(6){grid-area:s}.wr .row>:nth-child(7){grid-area:p}
+  .lev .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t s a" "i u l"}
+  .lev .row>:nth-child(1){grid-area:t}.lev .row>:nth-child(2){grid-area:i}.lev .row>:nth-child(3){grid-area:u}.lev .row>:nth-child(4){grid-area:s}
+  .lev .row>:nth-child(5){grid-area:l}.lev .row>:nth-child(6){grid-area:a;justify-self:end}.lev .row>:nth-child(7){display:none}
+  .cfd .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n c i" "s b b" "r r r"}
+  .cfd .row>:nth-child(1){grid-area:n}.cfd .row>:nth-child(2){grid-area:c}.cfd .row>:nth-child(3){grid-area:i}.cfd .row>:nth-child(4){grid-area:s}
+  .cfd .row>:nth-child(5){grid-area:b}.cfd .row>:nth-child(6){grid-area:r}
+  .idx .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a c" "w w"}
+  .idx .row>:nth-child(1){grid-area:a}.idx .row>:nth-child(2){grid-area:c}.idx .row>:nth-child(3){grid-area:w}
+  .vd{width:auto;flex:1;min-width:0;height:22px;line-height:20px;font-size:9px}
+  .vdots{display:flex;width:100%}
+  .cgrid{grid-template-columns:84px repeat(4,minmax(0,1fr))}
+  .sheet{top:auto;left:0;right:0;width:auto;max-height:90dvh;height:auto;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(104%);padding-bottom:env(safe-area-inset-bottom)}
+  .grab{display:block;width:38px;height:4px;border-radius:2px;background:var(--line-2);margin:8px auto 0}
+  .sheet header{padding:8px 14px 12px}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="rail" aria-label="Sections">
+    <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 6.5" stroke-linecap="round"/><circle cx="17" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Listing Radar</div>
+    <div class="field"><label for="persp-sel">Compare from the seat of</label><select id="persp-sel"></select></div>
+    <nav id="railnav"></nav>
+    <div class="fresh" id="fresh"></div>
+  </aside>
+  <header class="topbar">
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 6.5" stroke-linecap="round"/></svg></div>
+    <button class="persp" id="persp-btn" aria-haspopup="dialog"><span id="persp-lab"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="bell" id="bell" aria-label="Alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="bell-n" hidden></span></button>
+  </header>
+  <main id="main" tabindex="-1"><p class="muted">Loading listings…</p></main>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab" aria-hidden="true"></div>
+    <header><h2 id="sheet-title"></h2><button class="x" id="sheet-x" aria-label="Close">×</button></header>
+    <div class="body" id="sheet-body"></div>
+  </section>
+</div>
+<script>
+"use strict";
+/* ---------- tiny DOM helper: text always goes in as text, never as markup */
+function h(tag, attrs, ...kids){
+  const [name, ...cls] = tag.split(".");
+  const el = document.createElement(name || "div");
+  if (cls.length) el.className = cls.join(" ");
+  for (const [k, v] of Object.entries(attrs || {})){
+    if (v == null || v === false) continue;
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) el.addEventListener(ev, fn);
+    else if (k === "style") el.style.cssText = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(3)){ if (k == null || k === false) continue; el.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return el;
+}
+const $ = id => document.getElementById(id);
+const PN = {s:"Spot", p:"Perps", f:"Futures", o:"Options"}, PL = {s:"spot", p:"perpetual", f:"dated futures", o:"options"};
+const CN = {crypto:"Crypto", stock:"Stocks & indices", commodity:"Commodities", fx:"FX", stable:"Stable & fiat"};
+const VA = {coinbase:"CB", deribit:"DRB", kraken:"KRK", okx:"OKX", binance:"BIN", bybit:"BYB", robinhood:"RH", hyperliquid:"HL", lighter:"LIT"};
+const OUT = {3:["Hit","o3","▲"], 2:["Solid","o2","●"], 1:["Slow","o1","▼"], 0:["Flop","o0","✕"], "-1":["No volume data","on","–"]};
+const VIEWS = [["overview","Summary","M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"],["gaps","Gaps","M3 6h18M3 12h10M3 18h6M17 14v6m-3-3h6"],["new","New","M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"],["matrix","Matrix","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"],["tradfi","ETFs & CFDs","M4 20V9l8-5 8 5v11M9 20v-6h6v6"],["alerts","Alerts","M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9ZM10 20a2 2 0 0 0 4 0"]];
+let D = null, VL = {}, VO = [];
+const S = {persp:"coinbase+deribit", prod:"p", cls:"all", q:"", win:30, minVol:0, nv:"all", sub:"wrap", limit:{}, sort:"vol"};
+try{ Object.assign(S, JSON.parse(localStorage.getItem("lr-state") || "{}")); S.limit = {}; S.q = ""; }catch(e){}
+const save = () => { try{ localStorage.setItem("lr-state", JSON.stringify({persp:S.persp, prod:S.prod, cls:S.cls, win:S.win})); }catch(e){} };
+
+/* ---------- formatting */
+const usd = x => x == null ? "—" : x >= 1e9 ? "$" + (x/1e9).toFixed(x >= 1e10 ? 0 : 1) + "bn" : x >= 1e6 ? "$" + (x/1e6).toFixed(x >= 1e8 ? 0 : 1) + "m" : x >= 1e3 ? "$" + Math.round(x/1e3) + "k" : "$" + Math.round(x);
+const pct = (x, d=1) => x == null ? "—" : (x*100).toFixed(x*100 >= 10 ? 0 : d) + "%";
+const dayStr = d => d == null ? "—" : new Date(d*864e5).toISOString().slice(0,10);
+const ageStr = n => n < 1 ? "today" : n < 90 ? n + "d" : n < 730 ? Math.round(n/30.4) + "mo" : (n/365.25).toFixed(1) + "y";
+const vsetOf = p => D.groups[p] || [p];
+const perspLabel = p => D.groups[p] ? D.groups[p].map(v => VL[v]).join(" + ") : VL[p];
+const clsOk = a => S.cls === "all" || a.c === S.cls;
+const qOk = a => !S.q || a.t.toLowerCase().includes(S.q) || (a.n || "").toLowerCase().includes(S.q);
+
+/* ---------- core computations (same definitions as collector/analyze.py) */
+function gapRows(vset, pc){
+  const rows = [];
+  for (const a of D.assets){
+    if (!clsOk(a) || !qOk(a)) continue;
+    if (vset.some(v => a.L[v] && a.L[v][pc])) continue;
+    let vol = 0, since = null, fs = null; const who = [];
+    for (const v of VO){ if (vset.includes(v)) continue; const c = a.L[v] && a.L[v][pc]; if (!c) continue;
+      who.push(v); vol += c[0] || 0; if (c[2] && (since == null || c[2] < since)) since = c[2]; if (fs == null || c[3] < fs) fs = c[3]; }
+    if (!who.length) continue;
+    const other = "spfo".split("").filter(p => p !== pc && vset.some(v => a.L[v] && a.L[v][p]));
+    rows.push({a, vol, who, since, fs, other});
+  }
+  return rows;
+}
+function totals(pc){ let t = 0; for (const a of D.assets){ if (!clsOk(a)) continue; for (const v of VO){ const c = a.L[v] && a.L[v][pc]; if (c) t += c[0] || 0; } } return t; }
+function ownStats(vset, pc){ let n = 0, vol = 0; for (const a of D.assets){ if (!clsOk(a)) continue; let has = false; for (const v of vset){ const c = a.L[v] && a.L[v][pc]; if (c){ has = true; vol += c[0] || 0; } } if (has) n++; } return {n, vol}; }
+function missed(persp, pc){ const q = S.q; S.q = ""; const rows = gapRows(vsetOf(persp), pc); S.q = q; const vol = rows.reduce((s, r) => s + r.vol, 0); const tot = totals(pc); return {n:rows.length, vol, share: tot ? vol/tot : null, rows}; }
+function newRows(){
+  const out = [];
+  for (const a of D.assets){
+    if (!clsOk(a) || !qOk(a)) continue;
+    for (const v of VO){ const l = a.L[v]; if (!l) continue; if (S.nv !== "all" && !(S.nv === "persp" ? vsetOf(S.persp).includes(v) : S.nv === v)) continue;
+      for (const pc in l){ const c = l[pc]; const day = c[2] || (c[8] ? null : c[3]); if (day == null) continue; const age = D.today - day; if (age < 0 || age > S.win) continue;
+        if (S.prod !== "all" && S.newAll !== true && pc !== S.prod) continue;
+        let others = 0, earlier = 0, undated = 0; for (const o of VO){ if (o === v) continue; const oc = a.L[o] && a.L[o][pc]; if (!oc) continue; others++; if (oc[2] && oc[2] < day) earlier++; else if (!oc[2]) undated++; }
+        out.push({a, v, pc, day, basis: c[2] ? "venue" : "observed", vol:c[0], sh:c[5], lab:c[7], first: !earlier && !undated, others, age});
+      } }
+  }
+  out.sort((x, y) => y.day - x.day || (y.vol || 0) - (x.vol || 0));
+  return out;
+}
+
+/* ---------- small components */
+const clsTag = c => h("span.cls", null, h("i.dot." + c), CN[c]);
+const assetCell = a => h("div.asset", null, h("i.dot." + a.c, {title: CN[a.c]}), h("span.tk", null, a.t), a.n ? h("span.nm", null, a.n) : null);
+function vdots(a, pc, vset){ return h("span.vdots", {role:"img", "aria-label": "Listed on " + VO.filter(v => a.L[v] && a.L[v][pc]).map(v => VL[v]).join(", ")}, VO.map(v => h("span.vd" + (a.L[v] && a.L[v][pc] ? ".on" : "") + (vset.includes(v) ? ".me" : ""), {title: VL[v] + (a.L[v] && a.L[v][pc] ? ": " + usd(a.L[v][pc][0]) + " / 24h" : ": not listed")}, VA[v]))); }
+const outChip = lab => { const o = OUT[lab == null ? -1 : lab]; return h("span.out", null, h("i." + o[1]), o[2] + " " + o[0]); };
+function seg(opts, cur, on){ return h("div.seg", {role:"group"}, opts.map(([k, lab]) => h("button", {"aria-pressed": String(k === cur), on:{click: () => on(k)}}, lab))); }
+function classChips(){ return h("div.chips", {role:"group", "aria-label":"Asset class"}, [["all","All classes"], ...Object.entries(CN)].map(([k, lab]) => h("button.chip", {"aria-pressed": String(S.cls === k), on:{click: () => { S.cls = k; save(); render(); }}}, k !== "all" ? h("i.dot." + k) : null, lab))); }
+function search(ph){ const i = h("input", {type:"search", id:"q", placeholder: ph || "Search ticker or name", value:S.q, "aria-label":"Search"}); let t; i.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { S.q = i.value.trim().toLowerCase(); render(true); }, 180); }); return i; }
+function prodSeg(withAll){ return seg((withAll ? [["all","All"]] : []).concat(Object.entries(PN)), S.prod, k => { S.prod = k; save(); render(); }); }
+function head(title, sub){ return h("div.viewhead", null, h("div", null, h("h1", null, title), sub ? h("p", null, sub) : null)); }
+function panel(title, right, ...body){ return h("section.panel", null, h("header", null, h("h3", null, title), right || null), body); }
+function more(key, total, shown){ return shown < total ? h("button.more", {on:{click: () => { S.limit[key] = shown + 120; render(true); }}}, "Show more (" + (total - shown) + " left)") : null; }
+function bars(items, fmt){ const max = Math.max(1e-9, ...items.map(i => i.v || 0)); return h("div.bars", null, items.map(i => h("div.bar" + (i.hi ? ".hi" : ""), {title:i.title || ""}, h("span.lab", null, i.label), h("span.track", null, h("i", {style:"width:" + ((i.v || 0)/max*100).toFixed(1) + "%"})), h("span.val", null, fmt(i))))); }
+
+/* ---------- views */
+function viewOverview(){
+  const vset = vsetOf(S.persp), pl = perspLabel(S.persp), pc = S.prod === "all" ? "p" : S.prod;
+  const m = Object.fromEntries("spfo".split("").map(p => [p, missed(S.persp, p)]));
+  const cur = m[pc], own = ownStats(vset, pc), bench = Math.max(0, ...vset.map(v => (D.stats[v] && D.stats[v][pc] && D.stats[v][pc].bench) || 0));
+  const top = cur.rows.slice().sort((a, b) => b.vol - a.vol).slice(0, 8);
+  const wrap = h("div.grid");
+  wrap.append(head("Summary", null));
+  wrap.append(h("div.controls", null, prodSeg(false), classChips()));
+  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")));
+  wrap.append(h("div.grid.g4", null, "spfo".split("").map(p => h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
+    h("span.k", null, PN[p] + " missed"), h("span.v", null, usd(m[p].vol)), h("span.meter", null, h("i", {style:"width:" + Math.min(100, (m[p].share || 0)*100).toFixed(1) + "%"})),
+    h("span.s", null, pct(m[p].share) + " of tracked volume · " + m[p].n + " underlyings")))));
+  const g = h("div.grid.g2");
+  g.append(panel("Biggest " + PN[pc].toLowerCase() + " gaps", h("a", {href:"#gaps"}, "All gaps →"),
+    top.length ? h("div.rows", null, top.map(r => h("button.row", {style:"grid-template-columns:minmax(0,1fr) auto auto", on:{click: () => openAsset(r.a.k)}}, assetCell(r.a), h("span.age", null, gapAge(r)), h("span.num.r", null, usd(r.vol))))) : h("div.empty", null, "No gaps for this filter.")));
+  const byVenue = [S.persp, ...VO.filter(v => v !== S.persp)].filter((v, i, arr) => arr.indexOf(v) === i).map(v => { const x = missed(v, pc); return {label: perspLabel(v), v: x.share || 0, vol: x.vol, n: x.n, hi: v === S.persp, own: ownStats(vsetOf(v), pc).n}; }).sort((a, b) => b.v - a.v);
+  const absent = byVenue.filter(x => !x.own && !x.hi).map(x => x.label);
+  g.append(panel("Share of tracked " + PN[pc].toLowerCase() + " volume each venue misses", null, bars(byVenue.filter(x => x.own || x.hi), i => pct(i.v) + " · " + usd(i.vol)),
+    h("p.small.muted", {style:"margin:10px 0 0"}, "Volume on underlyings a venue does not offer in this product, as a share of the 24h volume of all nine venues." + (absent.length ? " Not shown, no " + PN[pc].toLowerCase() + " in its API: " + absent.join(", ") + "." : "") + (pc === "s" || pc === "o" ? " Robinhood publishes no volumes, so its markets add nothing to the total." : ""), globalLine(pc))));
+  wrap.append(g);
+  const g2 = h("div.grid.g2");
+  const keep = S.win, keepNv = S.nv; S.win = 30; S.nv = "all"; S.newAll = true;
+  const nr = newRows().filter(r => r.first || vset.includes(r.v) || !vset.some(v => r.a.L[v] && r.a.L[v][r.pc])).sort((a, b) => (b.vol || 0) - (a.vol || 0)).slice(0, 8);
+  S.win = D.window; const all = newRows(); S.win = keep; S.nv = keepNv; S.newAll = false;
+  g2.append(panel("New in the last 30 days worth a look", h("a", {href:"#new"}, "All new listings →"),
+    nr.length ? h("div.rows", null, nr.map(r => h("button.row", {style:"grid-template-columns:minmax(0,1fr) auto auto", on:{click: () => openAsset(r.a.k)}}, h("div", null, assetCell(r.a), h("div.small.muted", null, VL[r.v] + " · " + PN[r.pc] + " · " + dayStr(r.day) + (r.first ? " · first tracked venue" : ""))), outChip(r.lab), h("span.num.r", null, usd(r.vol))))) : h("div.empty", null, "No dated listings in the last 30 days for this filter.")));
+  const oc = VO.map(v => { const c = {3:0, 2:0, 1:0, 0:0}; let n = 0; for (const r of all) if (r.v === v && r.lab >= 0){ c[r.lab]++; n++; } return {v, c, n}; }).filter(x => x.n);
+  g2.append(panel("How listings from the last " + D.window + " days are doing", null,
+    oc.length ? h("div.bars", null, oc.map(x => h("div.bar" + (vset.includes(x.v) ? ".hi" : ""), {title: VL[x.v] + ": " + x.c[3] + " hit, " + x.c[2] + " solid, " + x.c[1] + " slow, " + x.c[0] + " flop"}, h("span.lab", null, VL[x.v]), h("span.stack", null, [3,2,1,0].map(k => x.c[k] ? h("i.o" + k, {style:"width:" + (x.c[k]/x.n*100).toFixed(1) + "%"}) : null)), h("span.val", null, Math.round((x.c[3] + x.c[2])/x.n*100) + "% ok · " + x.n)))) : h("div.empty", null, "No dated listings yet."),
+    h("div.legend", null, [3,2,1,0].map(k => h("span", null, h("i.sw." + OUT[k][1]), OUT[k][2] + " " + OUT[k][0]))),
+    h("p.small.muted", {style:"margin:8px 0 0"}, "Hit: at least 1.5× the venue's usual share of that market, or top quartile of its own markets by volume. Solid: 0.75× or top half. Slow: 0.25× or top three quarters. Flop: below that, or under $10k a day.")));
+  wrap.append(g2);
+  wrap.append(panel("Underlyings listed, by venue and product", h("a", {href:"#matrix"}, "Open matrix →"), countGrid(vset)));
+  wrap.append(trendPanel(pc));
+  return wrap;
+}
+function globalLine(pc){ const g = D.glob; if (!g) return null; const t = D.total[pc];
+  if (pc === "s" && g.spot) return h("span", null, " The nine venues carry " + pct(t/g.spot) + " of the " + usd(g.spot) + " global spot volume CoinGecko reports.");
+  if (pc !== "s" && g.deriv) return h("span", null, " CoinGecko reports " + usd(g.deriv) + " of derivatives volume across " + g.deriv_n + " venues worldwide; the nine tracked here account for " + usd(D.total.p + D.total.f + D.total.o) + " of it.");
+  return null; }
+function offGrid(){ const rows = (D.offgrid || []).filter(r => !S.q || (r.s + r.n).toLowerCase().includes(S.q)); if (!rows.length) return null;
+  return h("section.panel", {style:"margin-top:14px"}, h("header", null, h("h3", null, "Trading elsewhere in the world, listed by none of the nine"), h("span.small.muted", null, "CoinGecko global spot volume")),
+    h("div.rows", null, rows.slice(0, 20).map(r => h("div.row", {style:"grid-template-columns:minmax(0,1fr) auto auto"}, h("div.asset", null, h("i.dot.crypto"), h("span.tk", null, r.s), h("span.nm", null, r.n)), h("span.num.small.muted", null, r.mc ? "mcap " + usd(r.mc) : ""), h("span.num.r", null, usd(r.v))))),
+    h("p.small.muted", {style:"margin:8px 0 0"}, "Matched by ticker against CoinGecko's most-traded coins, so a coin that trades under a different ticker on a venue can appear here by mistake.")); }
+function gapAge(r){ if (r.since) return [ageStr(D.today - r.since), h("small", null, " open")]; return [h("small", null, "date n/a")]; }
+function countGrid(vset){
+  const g = h("div.cgrid", null, h("span.h", null, "Venue"), "spfo".split("").map(p => h("span.h", {style:"text-align:right"}, PN[p])));
+  for (const v of VO){ g.append(h("span.v" + (vset.includes(v) ? ".hi" : ""), null, VL[v]));
+    for (const p of "spfo"){ let n = 0; for (const a of D.assets) if (clsOk(a) && a.L[v] && a.L[v][p]) n++; g.append(h("span.c" + (n ? "" : ".z"), null, n ? n.toLocaleString() : "–")); } }
+  return g;
+}
+function trendPanel(pc){
+  const pts = D.history.map(x => ({d:x.d, v:(x.s[S.persp] && x.s[S.persp][pc]) ? x.s[S.persp][pc][4] : null})).filter(p => p.v != null);
+  if (pts.length < 2) return panel("Trend", null, h("p.muted", {style:"margin:0"}, "The missed-share trend line starts once a second daily run has been recorded. First run: " + (pts[0] ? pts[0].d : D.date) + "."));
+  const W = 600, H = 64, max = Math.max(...pts.map(p => p.v))*1.15 || 1, x = i => 4 + i*(W - 8)/(pts.length - 1), y = v => H - 6 - v/max*(H - 14);
+  const line = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1)).join(" ");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "spark"); svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = '<path d="' + line + " L" + x(pts.length - 1).toFixed(1) + " " + (H - 2) + " L4 " + (H - 2) + ' Z" fill="var(--accent-soft)"/><path d="' + line + '" fill="none" stroke="var(--bar)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="' + x(pts.length - 1).toFixed(1) + '" cy="' + y(pts[pts.length - 1].v).toFixed(1) + '" r="3.5" fill="var(--bar-hi)"/>';
+  return panel("Missed share of " + PN[pc].toLowerCase() + " volume, " + pts[0].d + " to " + pts[pts.length - 1].d, h("span.num.small", null, pct(pts[0].v) + " → " + pct(pts[pts.length - 1].v)), svg);
+}
+
+function viewGaps(){
+  const vset = vsetOf(S.persp), pc = S.prod === "all" ? "p" : S.prod;
+  let rows = gapRows(vset, pc);
+  if (S.sort === "age") rows.sort((a, b) => (a.since || 1e9) - (b.since || 1e9) || b.vol - a.vol); else if (S.sort === "who") rows.sort((a, b) => b.who.length - a.who.length || b.vol - a.vol); else rows.sort((a, b) => b.vol - a.vol);
+  const tot = totals(pc), vol = rows.reduce((s, r) => s + r.vol, 0), lim = S.limit.gaps || 80;
+  const sortBtn = (k, lab) => h("button", {"aria-sort": S.sort === k ? "descending" : null, on:{click: () => { S.sort = k; render(true); }}}, lab);
+  return h("div", null,
+    head("Gaps", PN[pc] + " underlyings other tracked venues list and " + perspLabel(S.persp) + " does not, with how long the gap has been open."),
+    h("div.controls", null, prodSeg(false), classChips(), search()),
+    h("div.grid.g4", {style:"margin-bottom:14px"},
+      h("div.tile", null, h("span.k", null, "Missing underlyings"), h("span.v", null, rows.length.toLocaleString())),
+      h("div.tile", null, h("span.k", null, "Traded elsewhere, 24h"), h("span.v", null, usd(vol))),
+      h("div.tile", null, h("span.k", null, "Share of tracked volume"), h("span.v", null, pct(tot ? vol/tot : null))),
+      h("div.tile", null, h("span.k", null, "Open over a year"), h("span.v", null, rows.filter(r => r.since && D.today - r.since > 365).length.toLocaleString()))),
+    h("section.panel.gaps", null,
+      h("div.controls", {style:"margin-bottom:6px"}, h("span.small.muted", null, "Sort"), seg([["vol","Volume"],["age","Oldest gap"],["who","Most venues"]], S.sort, k => { S.sort = k; render(true); })),
+      h("div.rows", null,
+        h("div.rowhead", null, h("span", null, "Underlying"), h("span", null, "Class"), h("span.r", null, sortBtn("vol", "24h elsewhere")), h("span", null, sortBtn("who", "Listed by")), h("span", null, sortBtn("age", "Gap open")), h("span", null, "Already at " + (vset.length > 1 ? "home" : VA[vset[0]]))),
+        rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
+          assetCell(r.a), clsTag(r.a.c), h("span.num.r", null, usd(r.vol)), vdots(r.a, pc, vset),
+          h("span.age", null, r.since ? [ageStr(D.today - r.since), h("small", null, " · since " + dayStr(r.since))] : h("small", null, "listing date not published")),
+          h("span.wrap", null, r.other.length ? r.other.map(p => h("span.tag", null, "has " + PN[p].toLowerCase())) : h("span.tag", null, "no market at all"), wrapTags(r.a)))) : h("div.empty", null, "Nothing missing for this filter.")),
+      more("gaps", rows.length, lim)),
+    pc === "s" && (S.cls === "all" || S.cls === "crypto") ? offGrid() : null,
+    h("p.small.muted", {style:"margin-top:10px;max-width:80ch"}, "Gap age runs from the earliest listing date another venue publishes for the same product. Binance futures, Bybit and Robinhood publish none here, so where only they list a market the date is left blank rather than guessed. Dashed boxes mark " + perspLabel(S.persp) + "."));
+}
+function wrapTags(a){ const x = a.x; if (!x) return null; return [x.e ? h("span.tag", {title:"US spot ETF exists"}, "ETF") : null, x.l ? h("span.tag", {title:"Leveraged or inverse ETF exists"}, "Lev ETF") : null, x.c ? h("span.tag", {title:"CFD providers quoting it"}, x.c + " CFD") : null]; }
+
+function viewNew(){
+  const vset = vsetOf(S.persp), rows = newRows(), lim = S.limit.news || 80;
+  const dated = rows.filter(r => r.lab >= 0), ok = dated.filter(r => r.lab >= 2).length;
+  return h("div", null,
+    head("New listings", "Markets that opened in the window, how they trade now, and whether the venue got there first. Dates come from the venue where it publishes one, otherwise from the first run that saw the market."),
+    h("div.controls", null, seg([[7,"7 d"],[30,"30 d"],[90,"90 d"],[D.window, D.window + " d"]], S.win, k => { S.win = k; save(); render(); }), prodSeg(true),
+      h("select", {id:"nv", "aria-label":"Venue", style:"width:auto", on:{change: e => { S.nv = e.target.value; render(); }}}, [["all","All venues"],["persp", perspLabel(S.persp) + " only"], ...VO.map(v => [v, VL[v]])].map(([k, lab]) => h("option", {value:k, selected: S.nv === k}, lab))), classChips(), search()),
+    h("div.grid.g4", {style:"margin-bottom:14px"},
+      h("div.tile", null, h("span.k", null, "New markets"), h("span.v", null, rows.length.toLocaleString())),
+      h("div.tile", null, h("span.k", null, "First among tracked venues"), h("span.v", null, rows.filter(r => r.first).length.toLocaleString())),
+      h("div.tile", null, h("span.k", null, "Hit or solid"), h("span.v", null, dated.length ? Math.round(ok/dated.length*100) + "%" : "—"), h("span.s", null, ok + " of " + dated.length + " with volume data")),
+      h("div.tile", null, h("span.k", null, "Their 24h volume"), h("span.v", null, usd(rows.reduce((s, r) => s + (r.vol || 0), 0))))),
+    h("section.panel.news", null, h("div.rows", null,
+      h("div.rowhead", null, h("span", null, "Listed"), h("span", null, "Venue"), h("span", null, "Underlying"), h("span", null, "Product"), h("span.r", null, "24h volume"), h("span.r", null, "Share of market"), h("span", null, "Outcome"), h("span", null, "Context")),
+      rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
+        h("span.num.small", null, h("span.lbl", null, VL[r.v] + " · " + PN[r.pc]), dayStr(r.day)), h("span", null, VL[r.v]), assetCell(r.a), h("span", null, PN[r.pc]), h("span.num.r", null, usd(r.vol)), h("span.num.r", null, pct(r.sh)), outChip(r.lab),
+        h("span.wrap", null, r.first ? h("span.tag", null, "first tracked venue") : h("span.tag", null, r.others + " others list it"), r.basis === "observed" ? h("span.tag", null, "date observed") : null, !vset.includes(r.v) && !vset.some(v => r.a.L[v] && r.a.L[v][r.pc]) ? h("span.tag", {style:"color:var(--crit-ink)"}, "gap for " + (vset.length > 1 ? "home" : VA[vset[0]])) : null))) : h("div.empty", null, "No new listings match. Widen the window or clear a filter.")),
+      more("news", rows.length, lim)));
+}
+
+function viewMatrix(){
+  const vset = vsetOf(S.persp);
+  let rows = D.assets.filter(a => clsOk(a) && qOk(a));
+  const lim = S.limit.mx || 100;
+  const vol = a => { let t = 0; for (const v in a.L) for (const p in a.L[v]) t += a.L[v][p][0] || 0; return t; };
+  return h("div", null,
+    head("Coverage matrix", "Every underlying against every venue. Each venue cell holds four marks: spot and perps on top, futures and options below."),
+    h("div.controls", null, classChips(), search()),
+    h("section.panel", {style:"margin-bottom:14px"}, h("header", null, h("h3", null, "Underlyings listed, by venue and product")), countGrid(vset)),
+    h("section.panel.mx", null,
+      h("div.legend", {style:"margin:0 0 8px"}, h("span", null, h("span.pm", null, h("i.on"), h("i"), h("i"), h("i")), "S · P / F · O"), h("span", null, h("i.sw", {style:"background:var(--bar)"}), "listed"), h("span", null, h("i.sw", {style:"background:var(--bar-hi)"}), perspLabel(S.persp))),
+      h("div.rows", null,
+        h("div.rowhead", null, h("span", null, "Underlying"), VO.map(v => h("span", {title:VL[v]}, VA[v])), h("span.r", null, "24h tracked")),
+        rows.length ? rows.slice(0, lim).map(a => h("button.row", {on:{click: () => openAsset(a.k)}}, assetCell(a),
+          VO.map(v => h("span.pm" + (vset.includes(v) ? ".me" : ""), {title: VL[v] + ": " + ("spfo".split("").filter(p => a.L[v] && a.L[v][p]).map(p => PN[p]).join(", ") || "not listed")}, "spfo".split("").map(p => h("i" + (a.L[v] && a.L[v][p] ? ".on" : ""))))),
+          h("span.num.r", null, usd(vol(a))))) : h("div.empty", null, "No underlyings match.")),
+      more("mx", rows.length, lim)));
+}
+
+const IDX = [["SP500","S&P 500",/us ?500|s&p|spx/i],["NAS100","Nasdaq 100",/tech ?100|nasdaq|ndx|us ?100/i],["DJ30","Dow 30 (Wall Street)",/wall street|dow|us ?30/i],["RUT2000","Russell 2000",/russell|us ?2000/i],["DAX","DAX 40 (Germany)",/germany|dax/i],["FTSE100","FTSE 100 (UK)",/ftse|uk ?100/i],["JP225","Nikkei 225 (Japan)",/japan|nikkei/i],["HSI50","Hang Seng",/hong kong|hang seng|hs50/i],["KR200","KOSPI 200",/kospi|korea/i],["NIFTY","Nifty 50 (India)",/india|nifty/i],["VIX","VIX",/\bvix\b|volatility/i]];
+function viewTradfi(){
+  const T = D.tradfi, vset = vsetOf(S.persp), by = Object.fromEntries(D.assets.map(a => [a.k, a]));
+  const tabs = [["wrap","Wrappers vs listings"],["lev","Leveraged ETFs"],["brokers","Broker access"],["cfd","CFD providers"],["idx","Index markets"],["matrix","Venue products"],["rules","Rules & deals"]];
+  const body = h("div");
+  const cnt = (a, p) => a ? VO.filter(v => a.L[v] && a.L[v][p]).length : 0;
+  if (S.sub === "wrap"){
+    const spot = Object.fromEntries(T.etf.spot.map(x => [x.u, x])), eu = new Set(T.etf.eu.map(x => x.u)), levs = {};
+    for (const x of T.etf.lev) if (x.ut === "crypto") (levs[x.u] = levs[x.u] || []).push(x.tk);
+    const cfdn = {}; for (const p of T.cfd.providers) for (const c of p.coins) cfdn[c] = (cfdn[c] || 0) + 1;
+    const set = new Set([...Object.keys(spot), ...eu, ...Object.keys(levs), ...Object.keys(cfdn)].filter(u => by["crypto:" + u]));
+    for (const a of D.assets.filter(a => a.c === "crypto").slice(0, 40)) set.add(a.t);
+    let rows = [...set].map(u => ({u, a: by["crypto:" + u], s: spot[u], lev: levs[u] || [], eu: eu.has(u), cfd: cfdn[u] || 0})).filter(r => r.a && qOk(r.a));
+    rows.sort((x, y) => ((y.s && y.s.aum) || 0) - ((x.s && x.s.aum) || 0) || (y.a.gv || 0) - (x.a.gv || 0));
+    const noWrap = rows.filter(r => !(r.s && r.s.tickers.length) && !r.eu && !r.cfd).length, wrapMiss = rows.filter(r => ((r.s && r.s.tickers.length) || r.eu || r.cfd) && !vset.some(v => r.a.L[v] && r.a.L[v].s)).length;
+    body.append(h("div.grid.g4", {style:"margin-bottom:14px"},
+      h("div.tile", null, h("span.k", null, "Coins with a US spot ETF"), h("span.v", null, T.etf.spot.filter(x => x.tickers.length && !["MULTI","STAKING"].includes(x.u)).length)),
+      h("div.tile", null, h("span.k", null, "Coins with a European ETP"), h("span.v", null, T.etf.eu.filter(x => /^[A-Z0-9]+$/.test(x.u) && x.u !== "MULTI").length)),
+      h("div.tile", null, h("span.k", null, "Wrapped, no spot at " + (vset.length > 1 ? "home" : VA[vset[0]])), h("span.v", null, wrapMiss)),
+      h("div.tile", null, h("span.k", null, "Top coins with no wrapper"), h("span.v", null, noWrap))));
+    body.append(h("div.controls", null, search("Search coin")));
+    body.append(h("section.panel.wr", null, h("div.rows", null,
+      h("div.rowhead", null, h("span", null, "Coin"), h("span.r", null, "US spot ETF AUM"), h("span", null, "Leveraged / inverse"), h("span", null, "EU ETP"), h("span.r", null, "CFD providers"), h("span.r", null, "Spot venues"), h("span.r", null, "Perp venues")),
+      rows.map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}}, assetCell(r.a),
+        h("span.num.r", null, h("span.lbl", null, "US ETF AUM"), r.s && r.s.tickers.length ? (r.s.aum ? usd(r.s.aum) : r.s.tickers.length + " funds") : "none"),
+        h("span.wrap", null, r.lev.length ? r.lev.slice(0, 3).map(t => h("span.tag.tk", null, t)) : h("span.muted.small", null, "no leveraged ETF"), r.lev.length > 3 ? h("span.small.muted", null, "+" + (r.lev.length - 3)) : null),
+        h("span", null, h("span.lbl", null, "EU ETP"), r.eu ? "yes" : "none"),
+        h("span.num.r", null, h("span.lbl", null, "CFD providers"), r.cfd ? r.cfd + " of " + T.cfd.providers.length : "–"),
+        h("span.num.r", null, h("span.lbl", null, "Spot venues"), cnt(r.a, "s") + " / 9"), h("span.num.r", null, h("span.lbl", null, "Perp venues"), cnt(r.a, "p") + " / 9"))))));
+    body.append(factList(T.etf.facts));
+  } else if (S.sub === "lev"){
+    const rows = T.etf.lev.filter(x => !S.q || (x.tk + x.u + x.issuer).toLowerCase().includes(S.q)).sort((a, b) => (b.aum || 0) - (a.aum || 0));
+    body.append(h("div.controls", null, search("Search ticker or underlying")));
+    body.append(h("section.panel.lev", null, h("div.rows", null,
+      h("div.rowhead", null, h("span", null, "Ticker"), h("span", null, "Issuer"), h("span", null, "Underlying"), h("span", null, "Exposure"), h("span", null, "Launched"), h("span.r", null, "AUM"), h("span", null, "Region")),
+      rows.map(x => h("div.row", {title:x.note || ""}, h("span.tk", {style:"font-weight:600"}, x.tk), h("span.small", null, x.issuer || "—"), h("span", null, h("span.tk", null, x.u), x.ut === "crypto_equity" ? h("span.small.muted", null, " stock") : null), h("span", null, x.st === "covered_call" ? "Covered call" : (x.lev > 0 ? "+" : "") + x.lev + "×"), h("span.num.small", null, x.launch || "—"), h("span.num.r", null, usd(x.aum)), h("span.small", null, x.region || "—"))))));
+    body.append(h("p.small.muted", null, "AUM figures are approximate snapshots from the research date; blanks could not be verified."));
+  } else if (S.sub === "brokers"){
+    const mark = v => h("span.out", null, h("i." + (v === "yes" ? "o3" : v === "partial" ? "o1" : v === "no" ? "o0" : "on")), v === "yes" ? "Yes" : v === "partial" ? "Partly" : v === "no" ? "No" : "Unverified");
+    body.append(h("div.grid.g2", null, T.etf.brokers.map(b => h("div.card", null, h("h4", null, b.b),
+      h("div.kv", {style:"grid-template-columns:repeat(2,minmax(0,1fr))"}, [["US spot crypto ETFs", b.us_spot],["US leveraged crypto ETFs", b.us_lev],["Single-stock leveraged", b.single],["European ETPs / ETNs", b.eu]].map(([k, v]) => h("div", null, h("div.k", null, k), mark(v)))),
+      h("p.small", {style:"margin:0;color:var(--ink-2)"}, b.note), srcLinks(b.src)))));
+  } else if (S.sub === "cfd"){
+    body.append(h("section.panel.cfd", null, h("div.rows", null,
+      h("div.rowhead", null, h("span", null, "Provider"), h("span.r", null, "Crypto CFDs"), h("span.r", null, "Index CFDs"), h("span", null, "Spot crypto"), h("span", null, "Spread bets"), h("span", null, "Latest reported")),
+      T.cfd.providers.map(p => h("button.row", {on:{click: () => openProvider(p)}}, h("div", null, h("b", null, p.name), h("div.small.muted", null, [p.hq, p.listed].filter(Boolean).join(" · "))),
+        h("span.num.r", null, h("span.lbl", null, "Crypto CFDs"), p.crypto_n == null ? "—" : p.crypto_n), h("span.num.r", null, h("span.lbl", null, "Index CFDs"), p.index_n == null ? "—" : p.index_n),
+        h("span", null, h("span.lbl", null, "Spot crypto"), p.spot || "—"), h("span", null, h("span.lbl", null, "Spread bets"), p.sb == null ? "—" : p.sb ? "Yes" : "No"), h("span.small", {style:"color:var(--ink-2)"}, p.revenue || "No figures found"))))));
+    body.append(factList(T.cfd.facts));
+  } else if (S.sub === "idx"){
+    const rows = IDX.map(([k, name, re]) => ({k, name, a: by["stock:" + k], prov: T.cfd.providers.filter(p => p.indices.some(i => re.test(i))).map(p => p.name)}));
+    body.append(h("section.panel.idx", null, h("header", null, h("h3", null, "Stock-index exposure: CFD brokers named vs crypto-venue perps")), h("div.rows", null,
+      h("div.rowhead", null, h("span", null, "Index"), h("span.r", null, "CFD brokers naming it"), h("span", null, "Perps on tracked venues")),
+      rows.map(r => h("div.row", {title: r.prov.join(", ")}, h("b", null, r.name), h("span.num.r", null, h("span.lbl", null, "CFD brokers"), r.prov.length + " of " + T.cfd.providers.length), r.a ? vdots(r.a, "p", vset) : h("span.small.muted", null, "no tracked venue lists a perp"))))));
+    const com = D.assets.filter(a => a.c === "commodity" || a.c === "fx").slice(0, 16);
+    body.append(h("section.panel.idx", {style:"margin-top:14px"}, h("header", null, h("h3", null, "Commodities and FX perps on tracked venues")), h("div.rows", null, com.map(a => h("button.row", {on:{click: () => openAsset(a.k)}}, assetCell(a), h("span.num.r", null, usd(Object.values(a.L).reduce((s, l) => s + ((l.p && l.p[0]) || 0), 0))), vdots(a, "p", vset))))));
+    body.append(h("p.small.muted", null, "Broker counts only include index names the research found on provider pages, so a low count can mean an unverified list rather than a missing market."));
+  } else if (S.sub === "matrix"){
+    const acs = [["crypto","Crypto"],["stocks","Stocks"],["indices","Indices"],["commodities","Commodities"],["fx","FX"],["fiat_stable","Stable & fiat"],["prediction","Prediction"]];
+    for (const v of VO){ const cells = T.matrix.cells.filter(c => c.v === v && c.st && c.st !== "none"); if (!cells.length) continue;
+      body.append(h("section.panel", {style:"margin-bottom:12px"}, h("header", null, h("h3", null, VL[v])), h("div.tl", null, acs.flatMap(([k, lab]) => { const cs = cells.filter(c => c.ac === k); return cs.length ? [h("span.d", null, lab), h("div.wrap", null, cs.map(c => h("span.tag", {title: [c.mech, c.regions, c.note].filter(Boolean).join(" — ")}, c.p + (c.st === "regional" ? " (regional)" : c.st === "announced" ? " (announced)" : "") + (c.launch ? " · " + c.launch : "") + (c.n ? " · " + c.n : ""))))] : []; })))); }
+    body.append(h("p.small.muted", null, "From dated desk research, to cover products the venue APIs do not expose (Robinhood futures and EU perps, Coinbase equities, Bybit TradFi). Hover a tag for mechanism and eligibility."));
+  } else {
+    body.append(panel("Rules that decide who can trade what", null, h("div.tl", null, T.cfd.regulatory.flatMap(r => [h("span.d", null, r.effective || "—"), h("div", null, h("b", null, r.jurisdiction + ". "), r.rule, " ", r.source ? h("a", {href:r.source, target:"_blank", rel:"noopener"}, "source") : null)]))));
+    const ev = [...T.cfd.events.map(e => ({d:e.date, t:e.event, s:e.source})), ...T.matrix.timeline.map(e => ({d:e.date, t:VL[e.venue] ? VL[e.venue] + ": " + e.event : e.event, s:e.source}))].sort((a, b) => String(b.d).localeCompare(String(a.d)));
+    body.append(h("div", {style:"height:14px"}));
+    body.append(panel("Brokers and exchanges converging", null, h("div.tl", null, ev.slice(0, S.limit.ev || 40).flatMap(e => [h("span.d", null, e.d), h("div", null, e.t, " ", e.s ? h("a", {href:e.s, target:"_blank", rel:"noopener"}, "source") : null)])), more("ev", ev.length, S.limit.ev || 40)));
+  }
+  return h("div", null, head("ETFs & CFDs", "How the same underlyings reach traditional brokerage and CFD accounts, next to what the exchanges list."),
+    h("div.subtabs", null, seg(tabs, S.sub, k => { S.sub = k; S.q = ""; render(); })), h("div.note", {style:"margin-bottom:14px"}, T.method), body);
+}
+function factList(f){ return f && f.length ? h("section.panel", {style:"margin-top:14px"}, h("header", null, h("h3", null, "From the research")), h("ul.facts", null, f.map(x => h("li", null, x.fact, x.as_of ? h("span.muted", null, " (" + x.as_of + ") ") : " ", x.source ? h("a", {href:x.source, target:"_blank", rel:"noopener"}, "source") : null)))) : h("span"); }
+function srcLinks(src){ return src && src.length ? h("div.small", null, "Sources: ", src.map((u, i) => [i ? ", " : "", h("a", {href:u, target:"_blank", rel:"noopener"}, (() => { try{ return new URL(u).hostname.replace(/^www\./, ""); }catch(e){ return "link"; } })())])) : null; }
+
+function viewAlerts(){
+  const log = D.alerts.slice().reverse();
+  return h("div", null, head("Alerts", "What changed between collector runs. The same summary goes out as a push notification and an email after each scheduled run."),
+    panel("Data status", null, h("div.cgrid", {style:"grid-template-columns:110px minmax(0,1fr) 90px"}, D.venues.flatMap(v => [h("span.v", null, v.label), h("span.v", null, v.ok ? "Fetched " + (v.n || 0).toLocaleString() + " instruments" : "Fetch failed; showing data from " + (v.stale_from || "an earlier run")), h("span.out", null, h("i." + (v.ok ? "o3" : "o0")), v.ok ? "Live" : "Stale")])),
+      h("p.small.muted", {style:"margin:10px 0 0"}, "Generated " + D.generated.replace("T", " ").slice(0, 16) + " UTC. " + Object.values(D.sources).join(" "))),
+    h("div", {style:"height:14px"}),
+    log.length ? log.map(a => panel(a.date + (a.bootstrap ? " · baseline run" : ""), h("span.small.muted", null, a.new.length + " new · " + a.gone.length + " removed"),
+      a.bootstrap ? h("p.muted", {style:"margin:0"}, "First run recorded every listing as the baseline. Changes appear from the next run.") : null,
+      a.failed && a.failed.length ? h("p", {style:"margin:0 0 8px;color:var(--crit-ink)"}, "Could not fetch: " + a.failed.map(v => VL[v]).join(", ")) : null,
+      a.new.length ? h("div.rows", null, a.new.filter(r => r.relevant).slice(0, 40).map(r => h("button.row", {style:"grid-template-columns:minmax(0,1fr) auto", on:{click: () => openAsset(r.k)}}, h("div", null, h("div.asset", null, h("i.dot." + r.c), h("span.tk", null, r.t), h("span.nm", null, VL[r.v] + " · " + r.p)), h("div.small.muted", null, r.why.join(" · "))), h("span.num.r", null, usd(r.vol))))) : (!a.bootstrap ? h("p.muted", {style:"margin:0"}, "No new listings.") : null),
+      a.gone.length ? h("p.small", {style:"margin:8px 0 0;color:var(--ink-2)"}, "Removed: " + a.gone.slice(0, 40).map(g => VL[g.v] + " " + g.p + " " + g.t).join(", ")) : null)).flatMap(p => [p, h("div", {style:"height:12px"})]) : h("div.empty", null, "No runs logged yet."));
+}
+
+/* ---------- sheets */
+let lastFocus = null;
+function openSheet(title, body){ lastFocus = document.activeElement; $("sheet-title").textContent = title; $("sheet-body").replaceChildren(...[].concat(body)); $("app").classList.add("open"); $("sheet-x").focus(); }
+function closeSheet(){ $("app").classList.remove("open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function openAsset(k){
+  const a = D.assets.find(x => x.k === k); if (!a) return;
+  const vset = vsetOf(S.persp), body = [];
+  let tot = 0; for (const v in a.L) for (const p in a.L[v]) tot += a.L[v][p][0] || 0;
+  body.push(h("div.wrap", null, clsTag(a.c), a.n ? h("span.muted", null, a.n) : null));
+  body.push(h("div.kv", null, h("div", null, h("div.k", null, "Tracked 24h volume"), h("div.v", null, usd(tot))), a.gv ? h("div", null, h("div.k", null, "Global spot (CoinGecko)"), h("div.v", null, usd(a.gv))) : null, a.mc ? h("div", null, h("div.k", null, "Market cap"), h("div.v", null, usd(a.mc))) : null, h("div", null, h("div.k", null, "Venues listing it"), h("div.v", null, Object.keys(a.L).length + " / 9"))));
+  const miss = "spfo".split("").filter(p => !vset.some(v => a.L[v] && a.L[v][p]) && VO.some(v => a.L[v] && a.L[v][p]));
+  if (miss.length) body.push(h("div.note", null, perspLabel(S.persp) + " has no " + miss.map(p => PN[p].toLowerCase()).join(", ") + " market for " + a.t + ". Others traded " + usd(miss.reduce((s, p) => s + VO.reduce((t, v) => t + ((a.L[v] && a.L[v][p] && a.L[v][p][0]) || 0), 0), 0)) + " there in 24h."));
+  const t = h("div.vtable", null, ["Venue","Product","24h volume","Share","Listed"].map(x => h("span.h", null, x)));
+  for (const v of VO){ const l = a.L[v]; if (!l) continue; for (const p of "spfo"){ const c = l[p]; if (!c) continue;
+    t.append(h("span", {style: vset.includes(v) ? "font-weight:600" : ""}, VL[v]), h("span", null, PN[p]), h("span.num", null, usd(c[0]), c[7] >= 0 ? [" ", outChip(c[7])] : null), h("span.num", null, pct(c[5])), h("span.num.small", null, c[2] ? dayStr(c[2]) : c[4] === 2 ? "research" : "n/a")); } }
+  body.push(t);
+  if (a.x){ const T = D.tradfi, sp = T.etf.spot.find(x => x.u === a.t), lv = T.etf.lev.filter(x => x.u === a.t && x.ut === "crypto"), eu = T.etf.eu.find(x => x.u === a.t), cf = T.cfd.providers.filter(p => p.coins.includes(a.t));
+    body.push(h("div.card", null, h("h4", null, "Through traditional brokers"),
+      sp && sp.tickers.length ? h("div.small", null, h("b", null, "US spot ETFs: "), sp.tickers.join(", "), sp.aum ? " · " + usd(sp.aum) + " AUM" : "", sp.launch ? " · first " + sp.launch : "") : h("div.small.muted", null, "No US spot ETF found."),
+      lv.length ? h("div.small", null, h("b", null, "Leveraged / inverse: "), lv.map(x => x.tk + " (" + (x.st === "covered_call" ? "covered call" : (x.lev > 0 ? "+" : "") + x.lev + "×") + ")").join(", ")) : null,
+      eu ? h("div.small", null, h("b", null, "European ETPs: "), eu.issuers.join(", ")) : null,
+      cf.length ? h("div.small", null, h("b", null, "CFD providers: "), cf.map(p => p.name).join(", ")) : null)); }
+  body.push(h("p.small.muted", {style:"margin:0"}, "Share is the venue's part of the 24h volume across all tracked venues for that product. Listing dates come from venue APIs; n/a means the venue does not publish one."));
+  openSheet(a.t, body);
+}
+function openProvider(p){
+  openSheet(p.name, [
+    h("div.kv", null, h("div", null, h("div.k", null, "Crypto CFDs"), h("div.v", null, p.crypto_n == null ? "—" : p.crypto_n)), h("div", null, h("div.k", null, "Index CFDs"), h("div.v", null, p.index_n == null ? "—" : p.index_n)), h("div", null, h("div.k", null, "Spread betting"), h("div.v", null, p.sb == null ? "—" : p.sb ? "Yes" : "No"))),
+    p.coins.length ? h("div", null, h("h3", {style:"margin-bottom:6px"}, "Crypto underlyings named"), h("div.wrap", null, p.coins.map(c => h("span.tag.tk", null, c)), p.crypto_idx.map(c => h("span.tag", null, c)))) : null,
+    p.indices.length ? h("div", null, h("h3", {style:"margin-bottom:6px"}, "Index markets named"), h("div.wrap", null, p.indices.map(c => h("span.tag", null, c)))) : null,
+    p.weekend.length ? h("div", null, h("h3", {style:"margin-bottom:6px"}, "Weekend / 24h"), h("div.wrap", null, p.weekend.map(c => h("span.tag", null, c)))) : null,
+    p.regions ? h("div.note", null, h("b", null, "Who can trade crypto CFDs: "), p.regions, p.lev ? " Max retail leverage " + p.lev + "." : "") : null,
+    p.spot_note ? h("div.note", null, h("b", null, "Spot crypto: "), p.spot_note) : null,
+    p.revenue ? h("div.card", null, h("h4", null, "Latest reported" + (p.period ? " · " + p.period : "")), h("div.small", null, p.revenue), Object.keys(p.split).length ? h("div.small", null, h("b", null, "Revenue mix: "), Object.entries(p.split).map(([k, v]) => k + " " + v + "%").join(", "), p.split_basis ? " (" + p.split_basis + ")" : "") : null, p.crypto_note ? h("div.small", {style:"color:var(--ink-2)"}, p.crypto_note) : null) : null,
+    srcLinks(p.src)]);
+}
+function openPersp(){
+  const opts = [...Object.keys(D.groups), ...VO];
+  openSheet("Compare from the seat of", h("div.pick", null, opts.map(p => h("button", {"aria-pressed": String(S.persp === p), on:{click: () => { S.persp = p; save(); closeSheet(); render(); }}}, h("span", null, perspLabel(p)), h("span.num.small.muted", null, usd(D.summary[p] ? D.summary[p].p.missed : null) + " perps missed")))));
+}
+
+/* ---------- shell + routing */
+const ROUTES = {overview:viewOverview, gaps:viewGaps, new:viewNew, matrix:viewMatrix, tradfi:viewTradfi, alerts:viewAlerts};
+function route(){ const r = location.hash.replace("#", ""); return ROUTES[r] ? r : "overview"; }
+function icon(d){ const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "20"); s.setAttribute("height", "20"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "1.8"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true"); const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); s.append(p); return s; }
+function shell(){
+  const r = route(), last = D.alerts[D.alerts.length - 1], n = last && !last.bootstrap ? last.new.filter(x => x.relevant).length : 0;
+  $("railnav").replaceChildren(...VIEWS.map(([k, lab, d]) => h("a", {href:"#" + k, "aria-current": k === r ? "page" : null}, icon(d), lab, k === "alerts" && n ? h("span.badge", null, n) : null)));
+  $("tabs").replaceChildren(...VIEWS.slice(0, 5).map(([k, lab, d]) => h("a", {href:"#" + k, "aria-current": k === r ? "page" : null}, icon(d), lab === "ETFs & CFDs" ? "TradFi" : lab)));
+  $("persp-lab").textContent = perspLabel(S.persp);
+  const bn = $("bell-n"); bn.hidden = !n; bn.textContent = n;
+  const sel = $("persp-sel"); sel.replaceChildren(...[...Object.keys(D.groups), ...VO].map(p => h("option", {value:p, selected: p === S.persp}, perspLabel(p))));
+  const bad = D.venues.filter(v => !v.ok);
+  $("fresh").replaceChildren(h("span", null, "Data as of " + D.generated.replace("T", " ").slice(0, 16) + " UTC"), h("span", null, D.assets.length.toLocaleString() + " underlyings · 9 venues"), bad.length ? h("span", {style:"color:var(--crit-ink)"}, "Stale: " + bad.map(v => v.label).join(", ")) : h("span", null, "All venues fetched"));
+}
+function render(keepScroll){
+  if (!D) return;
+  const y = window.scrollY, r = route(), hadQ = document.activeElement && document.activeElement.id === "q", pos = hadQ ? document.activeElement.selectionStart : 0;
+  shell();
+  $("main").replaceChildren(ROUTES[r]());
+  if (hadQ){ const q = $("q"); if (q){ q.focus(); try{ q.setSelectionRange(pos, pos); }catch(e){} } }
+  if (keepScroll) window.scrollTo(0, y);
+}
+window.addEventListener("hashchange", () => { S.limit = {}; S.q = ""; closeSheet(); render(); window.scrollTo(0, 0); });
+$("persp-sel").addEventListener("change", e => { S.persp = e.target.value; save(); render(); });
+$("persp-btn").addEventListener("click", openPersp);
+$("bell").addEventListener("click", () => { location.hash = "alerts"; });
+$("sheet-x").addEventListener("click", closeSheet); $("scrim").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+(function swipeToClose(){ const sh = $("sheet"); let y0 = null; sh.addEventListener("touchstart", e => { y0 = $("sheet-body").scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive:true}); sh.addEventListener("touchend", e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90 && matchMedia("(max-width:820px)").matches) closeSheet(); y0 = null; }, {passive:true}); })();
+
+fetch("data.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(d => {
+  D = d; VO = d.venues.map(v => v.id); VL = Object.fromEntries(d.venues.map(v => [v.id, v.label]));
+  if (!d.groups[S.persp] && !VO.includes(S.persp)) S.persp = Object.keys(d.groups)[0] || VO[0];
+  if (![7, 30, 90, d.window].includes(S.win)) S.win = 30;
+  render();
+}).catch(e => { $("main").replaceChildren(h("div.panel", null, h("h2", null, "Could not load the listings data"), h("p", null, "data.json did not load (" + e.message + "). Run the collector (python3 -m collector.run) and reload."))); });
+</script>
+</body>
+</html>

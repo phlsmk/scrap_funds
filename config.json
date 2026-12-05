@@ -1,0 +1,6 @@
+{
+  "home": ["coinbase", "deribit"],
+  "home_perspectives": ["coinbase+deribit"],
+  "alert_min_volume_usd": 250000,
+  "new_listing_window_days": 120
+}
