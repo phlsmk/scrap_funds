@@ -17,7 +17,10 @@ def _binance(a):
 
 def _kraken(a):
     pair = _pick_raw(a, ("USD", "EUR", "USDT"))
-    r = get_json(f"https://api.kraken.com/0/public/Trades?pair={pair}&since=0&count=1", min_gap=1.15)
+    url = f"https://api.kraken.com/0/public/Trades?pair={pair}&since=0&count=1"
+    r = get_json(url, min_gap=1.15)
+    if r.get("error"):  # tokenized stocks live in their own asset class
+        r = get_json(url + "&asset_class=tokenized_asset", min_gap=1.15)
     rows = next(iter(v for k, v in (r.get("result") or {}).items() if k != "last"), [])
     return int(float(rows[0][2]) * 1000) if rows else 0
 
