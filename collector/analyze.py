@@ -182,23 +182,3 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         ledger.get("seen", {}).pop(sk, None)
     new.sort(key=lambda r: -r["score"])
     return dict(new=new, gone=gone, bootstrap=False)
-
-
-def recent_listings(assets, today, window):
-    """Listings whose venue-published date (or our first observation after the baseline run) falls inside the window."""
-    out = []
-    for a in assets.values():
-        for v, l in a["L"].items():
-            for pc, c in l.items():
-                day, basis = (c["ld"], "venue") if c["ld"] else (c["fs"], "observed")
-                if day is None or today - day > window or today - day < 0:
-                    continue
-                if basis == "observed" and c.get("boot"):
-                    continue
-                others = [o for o in a["L"] if o != v and pc in a["L"][o]]
-                earlier = [o for o in others if a["L"][o][pc]["ld"] and a["L"][o][pc]["ld"] < day]
-                undated = [o for o in others if not a["L"][o][pc]["ld"]]
-                out.append(dict(k=a["k"], v=v, p=pc, day=day, basis=basis, vol=c["vol"], sh=c.get("sh"), lab=c.get("lab", -1),
-                                first=not earlier and not undated, others=len(others)))
-    out.sort(key=lambda r: (-r["day"], -(r["vol"] or 0)))
-    return out

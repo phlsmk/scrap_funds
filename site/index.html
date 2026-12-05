@@ -318,12 +318,12 @@ function gapRows(vset, pc){
   for (const a of D.assets){
     if (!clsOk(a) || !qOk(a)) continue;
     if (vset.some(v => a.L[v] && a.L[v][pc])) continue;
-    let vol = 0, since = null, fs = null; const who = [];
+    let vol = 0, since = null, fs = null, undated = 0; const who = [];
     for (const v of VO){ if (vset.includes(v)) continue; const c = a.L[v] && a.L[v][pc]; if (!c) continue;
-      who.push(v); vol += c[0] || 0; if (c[2] && (since == null || c[2] < since)) since = c[2]; if (fs == null || c[3] < fs) fs = c[3]; }
+      who.push(v); vol += c[0] || 0; if (!c[2]) undated++; if (c[2] && (since == null || c[2] < since)) since = c[2]; if (fs == null || c[3] < fs) fs = c[3]; }
     if (!who.length) continue;
     const other = "spfo".split("").filter(p => p !== pc && vset.some(v => a.L[v] && a.L[v][p]));
-    rows.push({a, vol, who, since, fs, other});
+    rows.push({a, vol, who, since, fs, other, undated});
   }
   return rows;
 }
@@ -368,10 +368,10 @@ function viewOverview(){
   const wrap = h("div.grid");
   wrap.append(head("Summary", null));
   wrap.append(h("div.controls", null, prodSeg(false), classChips()));
-  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")));
+  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. ", ...(cur.vol || !cur.n ? ["Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")] : ["The venues that list them publish no volume for these markets, so the gap is counted but not sized."])));
   wrap.append(h("div.grid.g4", null, "spfo".split("").map(p => h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
-    h("span.k", null, PN[p] + " missed"), h("span.v", null, usd(m[p].vol)), h("span.meter", null, h("i", {style:"width:" + Math.min(100, (m[p].share || 0)*100).toFixed(1) + "%"})),
-    h("span.s", null, pct(m[p].share) + " of tracked volume · " + m[p].n + " underlyings")))));
+    h("span.k", null, PN[p] + (m[p].vol || !m[p].n ? " missed" : " gaps")), h("span.v", null, m[p].vol || !m[p].n ? usd(m[p].vol) : m[p].n.toLocaleString()), h("span.meter", null, h("i", {style:"width:" + Math.min(100, (m[p].share || 0)*100).toFixed(1) + "%"})),
+    h("span.s", null, m[p].vol || !m[p].n ? pct(m[p].share) + " of tracked volume · " + m[p].n + " underlyings" : "underlyings · no volume published for them")))));
   const g = h("div.grid.g2");
   g.append(panel("Biggest " + PN[pc].toLowerCase() + " gaps", h("a", {href:"#gaps"}, "All gaps →"),
     top.length ? h("div.rows", null, top.map(r => h("button.row", {style:"grid-template-columns:minmax(0,1fr) auto auto", on:{click: () => openAsset(r.a.k)}}, assetCell(r.a), h("span.age", null, gapAge(r)), h("span.num.r", null, usd(r.vol))))) : h("div.empty", null, "No gaps for this filter.")));
@@ -404,7 +404,7 @@ function offGrid(){ const rows = (D.offgrid || []).filter(r => !S.q || (r.s + r.
   return h("section.panel", {style:"margin-top:14px"}, h("header", null, h("h3", null, "Trading elsewhere in the world, listed by none of the nine"), h("span.small.muted", null, "CoinGecko global spot volume")),
     h("div.rows", null, rows.slice(0, 20).map(r => h("div.row", {style:"grid-template-columns:minmax(0,1fr) auto auto"}, h("div.asset", null, h("i.dot.crypto"), h("span.tk", null, r.s), h("span.nm", null, r.n)), h("span.num.small.muted", null, r.mc ? "mcap " + usd(r.mc) : ""), h("span.num.r", null, usd(r.v))))),
     h("p.small.muted", {style:"margin:8px 0 0"}, "Matched by ticker against CoinGecko's most-traded coins, so a coin that trades under a different ticker on a venue can appear here by mistake.")); }
-function gapAge(r){ if (r.since) return [ageStr(D.today - r.since), h("small", null, " open")]; return [h("small", null, "date n/a")]; }
+function gapAge(r){ if (r.since) return [(r.undated ? "≥ " : "") + ageStr(D.today - r.since), h("small", null, " open")]; return [h("small", null, "date n/a")]; }
 function countGrid(vset){
   const g = h("div.cgrid", null, h("span.h", null, "Venue"), "spfo".split("").map(p => h("span.h", {style:"text-align:right"}, PN[p])));
   for (const v of VO){ g.append(h("span.v" + (vset.includes(v) ? ".hi" : ""), null, VL[v]));
@@ -441,11 +441,11 @@ function viewGaps(){
         h("div.rowhead", null, h("span", null, "Underlying"), h("span", null, "Class"), h("span.r", null, sortBtn("vol", "24h elsewhere")), h("span", null, sortBtn("who", "Listed by")), h("span", null, sortBtn("age", "Gap open")), h("span", null, "Already at " + (vset.length > 1 ? "home" : VA[vset[0]]))),
         rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
           assetCell(r.a), clsTag(r.a.c), h("span.num.r", null, usd(r.vol)), vdots(r.a, pc, vset),
-          h("span.age", null, r.since ? [ageStr(D.today - r.since), h("small", null, " · since " + dayStr(r.since))] : h("small", null, "listing date not published")),
+          h("span.age", null, r.since ? [(r.undated ? "≥ " : "") + ageStr(D.today - r.since), h("small", null, (r.undated ? " · at least since " : " · since ") + dayStr(r.since))] : h("small", null, "listing date not published")),
           h("span.wrap", null, r.other.length ? r.other.map(p => h("span.tag", null, "has " + PN[p].toLowerCase())) : h("span.tag", null, "no market at all"), wrapTags(r.a)))) : h("div.empty", null, "Nothing missing for this filter.")),
       more("gaps", rows.length, lim)),
     pc === "s" && (S.cls === "all" || S.cls === "crypto") ? offGrid() : null,
-    h("p.small.muted", {style:"margin-top:10px;max-width:80ch"}, "Gap age runs from the earliest listing date another venue publishes for the same product. Binance futures, Bybit and Robinhood publish none here, so where only they list a market the date is left blank rather than guessed. Dashed boxes mark " + perspLabel(S.persp) + "."));
+    h("p.small.muted", {style:"margin-top:10px;max-width:80ch"}, "Gap age runs from the earliest listing date another venue publishes for the same product. Binance futures, Bybit and Robinhood publish none here, so where only they list a market the date is left blank rather than guessed, and where they list it alongside a dated venue the age is a minimum, shown with ≥. Dashed boxes mark " + perspLabel(S.persp) + "."));
 }
 function wrapTags(a){ const x = a.x; if (!x) return null; return [x.e ? h("span.tag", {title:"US spot ETF exists"}, "ETF") : null, x.l ? h("span.tag", {title:"Leveraged or inverse ETF exists"}, "Lev ETF") : null, x.c ? h("span.tag", {title:"CFD providers quoting it"}, x.c + " CFD") : null]; }
 
@@ -566,7 +566,7 @@ function viewAlerts(){
   const log = D.alerts.slice().reverse();
   return h("div", null, head("Alerts", "What changed between collector runs. The same summary goes out as a push notification and an email after each scheduled run."),
     panel("Data status", null, h("div.cgrid", {style:"grid-template-columns:110px minmax(0,1fr) 90px"}, D.venues.flatMap(v => [h("span.v", null, v.label), h("span.v", null, v.ok ? "Fetched " + (v.n || 0).toLocaleString() + " instruments" : "Fetch failed; showing data from " + (v.stale_from || "an earlier run")), h("span.out", null, h("i." + (v.ok ? "o3" : "o0")), v.ok ? "Live" : "Stale")])),
-      h("p.small.muted", {style:"margin:10px 0 0"}, "Generated " + D.generated.replace("T", " ").slice(0, 16) + " UTC. " + Object.values(D.sources).join(" "))),
+      h("p.small.muted", {style:"margin:10px 0 0"}, "Generated " + D.generated.replace("T", " ").slice(0, 16) + " UTC. " + Object.values(D.sources).map(x => x.replace(/\.?$/, ".")).join(" "))),
     h("div", {style:"height:14px"}),
     log.length ? log.map(a => panel(a.date + (a.bootstrap ? " · baseline run" : ""), h("span.small.muted", null, a.new.length + " new · " + a.gone.length + " removed"),
       a.bootstrap ? h("p.muted", {style:"margin:0"}, "First run recorded every listing as the baseline. Changes appear from the next run.") : null,

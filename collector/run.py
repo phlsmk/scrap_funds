@@ -119,7 +119,6 @@ def main():
     summary, total = analyze.summarize(assets, stats)
     changes = analyze.detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg)
     window = cfg.get("new_listing_window_days", 120)
-    recent = analyze.recent_listings(assets, today, window)
 
     tf, flags = tradfi.build()
     date = now.strftime("%Y-%m-%d")
@@ -208,6 +207,10 @@ def main():
             x = s[pc]
             share = f"{x['missed_share']*100:.1f}%" if x["missed_share"] is not None else "n/a"
             tops = ", ".join(f"{t['k'].split(':')[1]} {fmt(t['vol'])}" for t in x["top"][:5])
+            if not x["missed"]:
+                names = ", ".join(t["k"].split(":")[1] for t in x["top"][:5])
+                lines.append(f"- {pname}: {x['missed_n']} underlyings missing (no volume published for them). Includes: {names}")
+                continue
             lines.append(f"- {pname}: {x['missed_n']} underlyings missing, {fmt(x['missed'])}/24h traded elsewhere ({share} of tracked {pname} volume). Top: {tops}")
     if alert["failed"]:
         lines.append("\nFETCH FAILURES: " + ", ".join(alert["failed"]) + " (previous data reused)")
