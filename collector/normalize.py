@@ -50,6 +50,11 @@ FORCE = {"FOXCONN": "stock", "HK1888": "stock", "ASE": "stock", "SENSETIME": "st
          "NIULAI": "stock", "ANTA": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
          "BTCDOM": "crypto", "COIN50": "crypto"}
 CLASSES = ["crypto", "stock", "commodity", "fx", "stable"]
+USD_LIKE = {"USDT", "USDC"}
+# currencies that only ever appear as the quote side of a pair; wider than FIAT, whose members can also be base tickers
+QUOTE_FIAT = FIAT | {"ARS", "IDR", "THB", "AED", "UAH", "COP", "CZK", "RON", "NOK", "SEK", "DKK", "HUF", "VND", "PHP",
+                     "NGN", "KZT", "BHD", "SAR", "ILS", "CLP", "PEN", "BGN", "GEL", "QAR", "KWD", "EGP", "PKR", "TWD",
+                     "MYR"}
 
 
 def crypto_ticker(t):
@@ -184,29 +189,67 @@ def build(raw, cg_coins):
     stock_set = set(stock_px) | {stock_ticker(r["t"]) for r in raw if r["hint"] == "stock"}
 
     listings = {}
-    for r in raw:
-        cls, tk = classify(r, crypto_px, stock_px, stock_set)
-        if not tk:
-            continue
+
+    def get(r, cls, tk):
         key = (r["v"], r["p"], cls, tk)
         a = listings.get(key)
         if not a:
             a = listings[key] = dict(v=r["v"], p=r["p"], cls=cls, t=tk, vol=None, oi=None, listed=None, n=0, px=None,
-                                     raw=[], src=r["src"], name=None, thin=True)
-        a["n"] += 1
+                                     raw=[], src=r["src"], name=None, thin=True, bd={})
         a["thin"] = a["thin"] and bool(r.get("thin"))
-        if r["vol"] is not None:
-            a["vol"] = (a["vol"] or 0) + r["vol"]
-        if r["oi"] is not None:
-            a["oi"] = (a["oi"] or 0) + r["oi"]
-        if r["listed"] and (a["listed"] is None or r["listed"] < a["listed"]):
-            a["listed"] = r["listed"]
-        if r["px"] and a["px"] is None and r["p"] != "option":
-            a["px"] = r["px"]
-        a["raw"].append((r["vol"] or 0, r["raw"]))
-        if r.get("name") and not a["name"] and r["src"] == "coingecko":
-            a["name"] = r["name"]
+        return a
+
+    def bucket(a, label, kind, vol):
+        b = a["bd"].setdefault((label, kind), [None, 0])
+        b[1] += 1
+        if vol is not None:
+            b[0] = (b[0] or 0) + vol
+
+    for r in raw:
+        q = (r.get("q") or "").upper()
+        spot = r["p"] == "spot"
+        # USDC/EUR or USDT/GBP is a euro or sterling market written the other way round
+        inverted = spot and r["hint"] is None and r["t"].upper() in USD_LIKE and q in QUOTE_FIAT and q != "USD"
+        cls, tk = ("fx", q) if inverted else classify(r, crypto_px, stock_px, stock_set)
+        if tk:
+            a = get(r, cls, tk)
+            a["n"] += 1
+            if r["vol"] is not None:
+                a["vol"] = (a["vol"] or 0) + r["vol"]
+            if r["oi"] is not None:
+                a["oi"] = (a["oi"] or 0) + r["oi"]
+            if r["listed"] and (a["listed"] is None or r["listed"] < a["listed"]):
+                a["listed"] = r["listed"]
+            if not r["listed"]:
+                a["undated"] = True
+            if r["px"] and a["px"] is None and r["p"] != "option" and not inverted:
+                a["px"] = r["px"]
+            a["raw"].append((r["vol"] or 0, r["raw"]))
+            if r.get("name") and not a["name"] and r["src"] == "coingecko":
+                a["name"] = r["name"]
+            if spot:
+                # kind 0: this asset quoted in `label`; kind 2: `label` quoted in this asset (inverted pair);
+                # kind 3: quoted in `label` on an order book shared with another quote, volume counted there
+                bucket(a, r["t"].upper() if inverted else (q or "?"), 2 if inverted else 3 if r.get("alias") else 0, r["vol"])
+            elif r.get("settle"):
+                bucket(a, r["settle"].upper(), 0, r["vol"])
+        # A currency a venue only offers as the other side of its pairs (EUR against USDC, USDC against BTC) is still
+        # on that venue. Record it as listed, without volume, so it does not read as a gap.
+        if spot:
+            other = [q] if not inverted else [r["t"].upper()]
+            for o in other:
+                if o == tk or o == "USD":
+                    continue
+                ocls = "stable" if o in STABLES else "fx" if o in QUOTE_FIAT else None
+                if ocls:
+                    bucket(get(r, ocls, o), "", 1, None)
     for a in listings.values():
         # most-traded market first: date lookups and deep links use it
         a["raw"] = [x[1] for x in sorted(a["raw"], key=lambda x: -x[0])[:3]]
+        if a.pop("undated", False):
+            # one undated market (Coinbase's BTC-USD carries a placeholder) means the earliest dated one is not the
+            # listing date; leave it blank so the first-trade lookup in enrich.py can fill it
+            a["listed"] = None
+        bd = sorted(a["bd"].items(), key=lambda kv: (kv[0][1] == 1, -(kv[1][0] or 0), kv[0][0]))
+        a["bd"] = [[lab, kind, vol, n] for (lab, kind), (vol, n) in bd]
     return listings, cg_by_sym

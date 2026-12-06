@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--date-budget", type=int, default=150)
     ap.add_argument("--max-minutes", type=float, default=12)
     ap.add_argument("--skip-dates", action="store_true")
+    ap.add_argument("--rebaseline", action="store_true",
+                    help="after a change in how listings are counted: record today's listings without reporting them as new")
     args = ap.parse_args()
     t0 = time.time()
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -113,6 +115,13 @@ def main():
     names = enrich.robinhood_equities(listings, ledger, today) if "robinhood" in ok_venues else {}
 
     prev_keys = {"|".join(k) for k in prev_listings} if prev_listings else None
+    if args.rebaseline and prev_keys is not None:
+        seen = ledger.setdefault("seen", {})
+        for k in listings:
+            sk = "|".join(k)
+            if sk not in prev_keys:
+                seen.setdefault(sk, [ledger.get("baseline", today), today])
+        prev_keys = {"|".join(k) for k in listings}
     assets = analyze.build_assets(listings, cg_by_sym, names, ledger, today, ok_venues)
     base = ledger["baseline"]
     for a in assets.values():
@@ -150,7 +159,9 @@ def main():
         L = {}
         for v, l in a["L"].items():
             L[v] = {pc: [r3(c["vol"]), r3(c["oi"]), c["ld"], c["fs"], c["src"], r3(c.get("sh")), r3(c.get("rk")), c.get("lab", -1),
-                         1 if c.get("boot") else 0] for pc, c in l.items()}
+                         1 if c.get("boot") else 0,
+                         # pair / settlement breakdown: [label, kind, 24h volume, markets]; see normalize.build
+                         [[b[0], b[1], r3(b[2]), b[3]] for b in c.get("bd", [])[:8]]] for pc, c in l.items()}
         row = dict(k=a["k"], c=a["c"], t=a["t"], L=L)
         if a["n"]:
             row["n"] = a["n"]

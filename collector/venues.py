@@ -52,8 +52,10 @@ class Rates:
         return self.usd.get(c)
 
 
-def rec(v, p, raw, t, q=None, vol=None, oi=None, listed=None, px=None, hint=None, ctx=False, name=None, src="api"):
-    return dict(v=v, p=p, raw=raw, t=t, q=q, vol=vol, oi=oi, listed=listed, px=px, hint=hint, ctx=ctx, name=name, src=src)
+def rec(v, p, raw, t, q=None, vol=None, oi=None, listed=None, px=None, hint=None, ctx=False, name=None, src="api", settle=None):
+    """q is the quote currency of a spot pair; settle is the currency a derivative is margined and settled in."""
+    return dict(v=v, p=p, raw=raw, t=t, q=q, vol=vol, oi=oi, listed=listed, px=px, hint=hint, ctx=ctx, name=name, src=src,
+                settle=settle)
 
 
 # ---------------------------------------------------------------- Binance
@@ -89,7 +91,8 @@ def _cg_derivs(venue, cg_id):
         cl = x.get("converted_last") or {}
         out.append(rec(venue, "perp" if x.get("contract_type") == "perpetual" else "future", x["symbol"], x["base"],
                        x.get("target"), f(cv.get("usd"), None), f(x.get("open_interest_usd"), None), px=f(cl.get("usd"), None),
-                       hint=hint, name=(rwa or x.get("coin_id")), src="coingecko"))
+                       hint=hint, name=(rwa or x.get("coin_id")), src="coingecko",
+                       settle=(x.get("target") if x.get("target") not in (None, "", "USD") else x["base"])))
     return out
 
 
@@ -144,7 +147,7 @@ def okx(rates):
             if hint == "stock" and it == "SPOT" and b.startswith("X") and len(b) > 2:
                 b = b[1:]  # tokenized-stock spot tickers carry an X prefix
             out.append(rec("okx", prod, s["instId"], b, q, vol, listed=int(s["listTime"]) if s.get("listTime") else None,
-                           px=px, hint=hint))
+                           px=px, hint=hint, settle=None if it == "SPOT" else q))
     try:
         ulys = get_json(f"{base}/public/underlying?instType=OPTION")["data"][0]
     except Exception:
@@ -162,7 +165,7 @@ def okx(rates):
         vol = sum(f(x.get("volCcy24h")) for x in tk) * px if px else None
         hint = "commodity" if b in ("XAU", "XAG") else None
         out.append(rec("okx", "option", u, b, "USD", vol, px=px, hint=hint,
-                       listed=None))
+                       listed=None, settle=b))
     return out
 
 
@@ -221,7 +224,8 @@ def kraken(rates):
             listed = int(time.mktime(time.strptime(s["openingDate"][:19], "%Y-%m-%dT%H:%M:%S")) * 1000)
         mark = f(tk.get("markPrice"))
         out.append(rec("kraken", prod, sym, b, s.get("quote") or "USD", f(tk.get("volumeQuote"), None),
-                       f(tk.get("openInterest")) * mark if mark else None, listed, mark or None, hint, name=cat))
+                       f(tk.get("openInterest")) * mark if mark else None, listed, mark or None, hint, name=cat,
+                       settle=b if sym.startswith(("PI_", "FI_")) else "USD"))
     return out
 
 
@@ -251,10 +255,13 @@ def coinbase(rates):
             continue
         q = s["quote_currency_id"]
         r = rates(q)
+        # BTC-USDC is the BTC-USD order book under another name and reports the same volume; count it once
+        alias = bool(s.get("alias"))
         out.append(rec("coinbase", "spot", s["product_id"], s["base_currency_id"], q,
-                       f(s.get("approximate_quote_24h_volume")) * r if r else None,
+                       None if alias else (f(s.get("approximate_quote_24h_volume")) * r if r else None),
                        listed=_iso_ms(s["new_at"]) if s.get("new_at") else None,
                        px=f(s.get("price")) * r if r else None, name=s.get("base_name")))
+        out[-1]["alias"] = alias
     return out
 
 
@@ -272,7 +279,7 @@ def cde(rates):
         out.append(rec("cde", "perp" if perp else "future", s["product_id"], t, "USD",
                        f(s.get("approximate_quote_24h_volume"), None),
                        listed=_iso_ms(s["new_at"]) if s.get("new_at") else None, px=None, hint=hint,
-                       name=d.get("group_description")))
+                       name=d.get("group_description"), settle="USD"))
     return out
 
 
@@ -321,7 +328,8 @@ def deribit(rates):
             if prod == "spot":
                 oi = None
         out.append(rec("deribit", prod, name, b, i.get("quote_currency") or i.get("settlement_currency"), vol, oi,
-                       i.get("creation_timestamp"), px, hint, name=i.get("underlying_type")))
+                       i.get("creation_timestamp"), px, hint, name=i.get("underlying_type"),
+                       settle=None if prod == "spot" else (i.get("settlement_currency") or i.get("quote_currency"))))
     return out
 
 
@@ -331,6 +339,8 @@ HL = "https://api.hyperliquid.xyz/info"
 
 def hyperliquid(rates):
     out = []
+    spot_meta, spot_ctxs = get_json(HL, {"type": "spotMetaAndAssetCtxs"})
+    tok_name = {t["index"]: t["name"] for t in spot_meta["tokens"]}
     dexs = [None] + [d["name"] for d in get_json(HL, {"type": "perpDexs"}) if d]
     for dx in dexs:
         body = {"type": "metaAndAssetCtxs"}
@@ -347,8 +357,8 @@ def hyperliquid(rates):
             px = f(c.get("markPx")) or None
             out.append(rec("hyperliquid", "perp", a["name"], t, "USD", f(c.get("dayNtlVlm"), None),
                            f(c.get("openInterest")) * px if px else None, px=px, ctx=bool(dx),
-                           name=("HIP-3 " + dx) if dx else "core"))
-    meta, ctxs = get_json(HL, {"type": "spotMetaAndAssetCtxs"})
+                           name=("HIP-3 " + dx) if dx else "core", settle=tok_name.get(meta.get("collateralToken", 0), "USDC")))
+    meta, ctxs = spot_meta, spot_ctxs
     tok = {t["index"]: t for t in meta["tokens"]}
     cx = {c.get("coin"): c for c in ctxs}
     for u in meta["universe"]:
@@ -382,7 +392,7 @@ def lighter(rates):
         px = f(s.get("mark_price") or s.get("last_trade_price")) or None
         out.append(rec("lighter", "perp", s["symbol"], s["symbol"], "USDC", f(s.get("daily_quote_token_volume"), None),
                        f(s.get("open_interest_usd"), None), int(s["created_at"]) if s.get("created_at") else None, px,
-                       name="si%s" % s.get("strategy_index")))
+                       name="si%s" % s.get("strategy_index"), settle="USDC"))
     for s in d.get("spot_order_book_details", []):
         if s.get("status") != "active":
             continue

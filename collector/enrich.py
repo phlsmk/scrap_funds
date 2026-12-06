@@ -52,7 +52,7 @@ def listing_dates(listings, ledger, budget=250, deadline=None, log=print):
             continue
         if cache.get(k):
             a["listed"] = cache[k]
-        elif k not in cache and (a["v"], a["p"]) in LOOKUPS and a["src"] == "api":
+        elif k not in cache and (a["v"], a["p"]) in LOOKUPS and a["src"] == "api" and a["raw"]:
             todo.setdefault((a["v"], a["p"]), []).append((k, a))
     for vp, items in todo.items():
         items.sort(key=lambda x: -(x[1]["vol"] or 0))

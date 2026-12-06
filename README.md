@@ -15,7 +15,8 @@ cd site && python3 -m http.server   # open http://localhost:8000
 ```
 
 Python 3.10+ standard library only. A run takes about three minutes; the first run spends longer filling the
-listing-date cache (`--date-budget N` caps lookups per venue per run, `--skip-dates` skips them).
+listing-date cache (`--date-budget N` caps lookups per venue per run, `--skip-dates` skips them). After changing
+how listings are counted, run once with `--rebaseline` so the recount is not reported as new listings.
 
 The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`, `api.kraken.com`,
 `futures.kraken.com`, `api.coinbase.com`, `api.exchange.coinbase.com`, `www.deribit.com`, `api.hyperliquid.xyz`,
@@ -44,6 +45,8 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 - **Binance futures, Bybit spot and derivatives**: CoinGecko's mirror of those venues' tickers. Both venues refuse
   API calls from US-hosted machines, which is where the collector runs. No listing dates are available this way.
 - **Binance and Bybit option underlyings**: the research matrix (their option APIs are blocked for the same reason).
+- **Coinbase spot volume**: a USDC pair that is an alias of the USD order book reports the same volume as the USD
+  pair; it is counted once, under USD.
 - **Robinhood equities**: every stock, ETF or index ticker another venue trades is checked against Robinhood's
   instrument endpoint for tradability and an options chain. Robinhood publishes no volumes.
 - **Coinbase is three venues**, each compared on its own: Coinbase Spot (`coinbase`, spot), Deribit (`deribit`,
@@ -52,6 +55,13 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 - **Global spot volume and market cap**: CoinGecko, top 1,500 coins by volume.
 
 ## Definitions
+
+- **Listed**: a venue lists an underlying in spot if it trades it as the base of a pair, or offers it as the other
+  side of its pairs (EUR against USDC, USDC against BTC). The second kind counts as listed without volume, so a
+  quote currency never reads as a gap. USDC/EUR and USDT/GBP count as EUR and GBP markets written the other way round.
+- **Pair and settlement breakdown**: each listing keeps its spot volume by quote currency and its derivatives volume by
+  the currency contracts are margined and settled in (USDT, USDC, the coin itself for inverse contracts, USD on Kraken
+  multi-collateral and CDE, the dex's collateral token on Hyperliquid).
 
 - **Gap**: an underlying at least one other tracked venue lists in a product and the chosen venue does not.
 - **Gap age**: days since the earliest listing date another venue publishes for that product. Blank when no venue

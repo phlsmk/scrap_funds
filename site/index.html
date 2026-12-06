@@ -71,6 +71,8 @@ main{padding:22px 26px 60px;min-width:0;max-width:1320px}
 .dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
 .dot.crypto{background:var(--c-crypto)}.dot.stock{background:var(--c-stock)}.dot.commodity{background:var(--c-commodity)}.dot.fx{background:var(--c-fx)}.dot.stable{background:var(--c-stable)}
 .controls input[type=search]{width:200px}
+.classrow{margin:-6px 0 14px}
+.chip .sm{display:none}
 .controls .grow{flex:1}
 
 /* ---------- panels, tiles */
@@ -184,6 +186,10 @@ button.row:hover{background:var(--panel-2)}
 .kv .v{font-family:var(--f-mono);font-weight:600}
 .vtable{display:grid;grid-template-columns:86px 62px minmax(0,1fr) 74px 84px;gap:0;font-size:12.5px}
 .vtable>*{padding:6px 4px;border-bottom:1px solid var(--line)}
+.vtable .bd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;padding:5px 4px 9px;font-size:11.5px;background:var(--panel-2)}
+.vtable .bdk{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;margin-right:2px}
+.vtable .bdi{font-family:var(--f-mono);white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--panel)}
+.vtable .bdi b{font-weight:600}
 .vtable .h{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
 .pick{display:flex;flex-direction:column;gap:6px}
 .pick button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--panel);border-radius:10px;padding:11px 12px;min-height:46px;text-align:left}
@@ -221,11 +227,13 @@ svg.spark{display:block;width:100%;height:64px}
   .g2{grid-template-columns:minmax(0,1fr)}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile .v{font-size:18px}
-  .controls{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .controls{gap:8px;margin:0 0 12px}
   .controls::-webkit-scrollbar{display:none}
-  .controls>*{flex:none}
-  .chips{flex-wrap:nowrap}
-  .controls input[type=search]{width:170px}
+  .controls .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .classrow{margin:-4px 0 12px}
+  .chip .lg{display:none}.chip .sm{display:inline}
+  .classrow .chip{min-height:34px;padding:4px 10px}
+  .controls input[type=search]{width:auto;flex:1;min-width:140px}
   .seg button{min-height:38px;padding:6px 13px}.chip{min-height:38px}
   .panel{padding:12px;border-radius:12px}
   .bar{grid-template-columns:92px minmax(0,1fr) 92px;gap:8px}
@@ -324,7 +332,10 @@ const perspLabel = p => D.groups[p] ? ((D.glabels || {})[p] || D.groups[p].map(v
 const persps = () => [...D.home, ...Object.keys(D.groups), ...VO.filter(v => !D.home.includes(v))];
 const ownN = (p, pc) => (D.summary[p] && D.summary[p][pc] ? D.summary[p][pc].n : 0);
 /* a spot-only venue has no perps to compare: land on a product the venue actually lists */
-function fixProd(){ const pc = S.prod === "all" ? "p" : S.prod; if (ownN(S.persp, pc)) return; const pick = [...((D.home_scope || {})[S.persp] || []), ..."spfo"].find(x => ownN(S.persp, x)); if (pick) S.prod = pick; }
+function allowedProds(){ const sc = (D.home_scope || {})[S.persp]; const al = (sc || "spfo".split("")).filter(x => ownN(S.persp, x)); return al.length ? al : "spfo".split(""); }
+/* the product the perspective views use: never one the venue is not in business to list */
+function pprod(){ const al = allowedProds(); return al.includes(S.prod) ? S.prod : al[0]; }
+function fixProd(){ if (S.prod !== "all") S.prod = pprod(); }
 function setPersp(p){ S.persp = p; fixProd(); save(); }
 const clsOk = a => S.cls === "all" || a.c === S.cls;
 const qOk = a => !S.q || a.t.toLowerCase().includes(S.q) || (a.n || "").toLowerCase().includes(S.q);
@@ -368,9 +379,11 @@ const assetCell = a => h("div.asset", null, h("i.dot." + a.c, {title: CN[a.c]}),
 function vdots(a, pc, vset){ return h("span.vdots", {role:"img", "aria-label": "Listed on " + VO.filter(v => a.L[v] && a.L[v][pc]).map(v => VL[v]).join(", ")}, VO.map(v => h("span.vd" + (a.L[v] && a.L[v][pc] ? ".on" : "") + (vset.includes(v) ? ".me" : ""), {title: VL[v] + (a.L[v] && a.L[v][pc] ? ": " + usd(a.L[v][pc][0]) + " / 24h" : ": not listed")}, VA[v]))); }
 const outChip = lab => { const o = OUT[lab == null ? -1 : lab]; return h("span.out", null, h("i." + o[1]), o[2] + " " + o[0]); };
 function seg(opts, cur, on){ return h("div.seg", {role:"group"}, opts.map(([k, lab]) => h("button", {"aria-pressed": String(k === cur), on:{click: () => on(k)}}, lab))); }
-function classChips(){ return h("div.chips", {role:"group", "aria-label":"Asset class"}, [["all","All classes"], ...Object.entries(CN)].map(([k, lab]) => h("button.chip", {"aria-pressed": String(S.cls === k), on:{click: () => { S.cls = k; save(); render(); }}}, k !== "all" ? h("i.dot." + k) : null, lab))); }
+const CNS = {all:"All", crypto:"Crypto", stock:"Stocks", commodity:"Commodities", fx:"FX", stable:"Stable"};
+function classChips(){ return h("div.chips", {role:"group", "aria-label":"Asset class"}, [["all","All classes"], ...Object.entries(CN)].map(([k, lab]) => h("button.chip", {"aria-pressed": String(S.cls === k), "aria-label": lab, on:{click: () => { S.cls = k; save(); render(); }}}, k !== "all" ? h("i.dot." + k) : null, h("span.lg", null, lab), h("span.sm", null, CNS[k])))); }
+function classRow(){ return h("div.classrow", null, classChips()); }
 function search(ph){ const i = h("input", {type:"search", id:"q", placeholder: ph || "Search ticker or name", value:S.q, "aria-label":"Search"}); let t; i.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { S.q = i.value.trim().toLowerCase(); render(true); }, 180); }); return i; }
-function prodSeg(withAll){ return seg((withAll ? [["all","All"]] : []).concat(Object.entries(PN)), S.prod, k => { S.prod = k; save(); render(); }); }
+function prodSeg(withAll){ const al = withAll ? "spfo".split("") : allowedProds(); return seg((withAll ? [["all","All"]] : []).concat(al.map(k => [k, PN[k]])), withAll ? S.prod : pprod(), k => { S.prod = k; save(); render(); }); }
 function head(title, sub){ return h("div.viewhead", null, h("div", null, h("h1", null, title), sub ? h("p", null, sub) : null)); }
 function panel(title, right, ...body){ return h("section.panel", null, h("header", null, h("h3", null, title), right || null), body); }
 function more(key, total, shown){ return shown < total ? h("button.more", {on:{click: () => { S.limit[key] = shown + 120; render(true); }}}, "Show more (" + (total - shown) + " left)") : null; }
@@ -378,16 +391,17 @@ function bars(items, fmt){ const max = Math.max(1e-9, ...items.map(i => i.v || 0
 
 /* ---------- views */
 function viewOverview(){
-  const vset = vsetOf(S.persp), pl = perspLabel(S.persp), pc = S.prod === "all" ? "p" : S.prod;
+  const vset = vsetOf(S.persp), pl = perspLabel(S.persp), pc = pprod();
   const m = Object.fromEntries("spfo".split("").map(p => [p, missed(S.persp, p)]));
   const cur = m[pc], own = ownStats(vset, pc), bench = Math.max(0, ...vset.map(v => (D.stats[v] && D.stats[v][pc] && D.stats[v][pc].bench) || 0));
   const top = cur.rows.slice().sort((a, b) => b.vol - a.vol).slice(0, 8);
   const wrap = h("div.grid");
   wrap.append(head("Summary", null));
   wrap.append(homePanel());
-  wrap.append(h("div.controls", null, prodSeg(false), classChips()));
-  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. ", own.n ? "" : pl + " lists no " + PL[pc] + " markets at all, so every one counts as missing. ", ...(cur.vol || !cur.n ? ["Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")] : ["The venues that list them publish no volume for these markets, so the gap is counted but not sized."])));
-  wrap.append(h("div.grid.g4", null, "spfo".split("").map(p => !ownN(S.persp, p) ? h("div.tile", {style:"opacity:.75"}, h("span.k", null, PN[p]), h("span.v", {style:"color:var(--ink-3)"}, "—"), h("span.s", null, pl + " lists no " + PL[p] + " markets")) : h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
+  wrap.append(h("div.controls", null, prodSeg(false)));
+  wrap.append(classRow());
+  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. ", ...(cur.vol || !cur.n ? ["Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")] : ["The venues that list them publish no volume for these markets, so the gap is counted but not sized."])));
+  wrap.append(h("div.grid.g4", null, allowedProds().map(p => h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
     h("span.k", null, PN[p] + (m[p].vol || !m[p].n ? " missed" : " gaps")), h("span.v", null, m[p].vol || !m[p].n ? usd(m[p].vol) : m[p].n.toLocaleString()), h("span.meter", null, h("i", {style:"width:" + Math.min(100, (m[p].share || 0)*100).toFixed(1) + "%"})),
     h("span.s", null, m[p].vol || !m[p].n ? pct(m[p].share) + " of tracked volume · " + m[p].n + " underlyings" : "underlyings · no volume published for them")))));
   const g = h("div.grid.g2");
@@ -454,14 +468,14 @@ function trendPanel(pc){
 }
 
 function viewGaps(){
-  const vset = vsetOf(S.persp), pc = S.prod === "all" ? "p" : S.prod;
+  const vset = vsetOf(S.persp), pc = pprod();
   let rows = gapRows(vset, pc);
   if (S.sort === "age") rows.sort((a, b) => (a.since || 1e9) - (b.since || 1e9) || b.vol - a.vol); else if (S.sort === "who") rows.sort((a, b) => b.who.length - a.who.length || b.vol - a.vol); else rows.sort((a, b) => b.vol - a.vol);
   const tot = totals(pc), vol = rows.reduce((s, r) => s + r.vol, 0), lim = S.limit.gaps || 80;
   const sortBtn = (k, lab) => h("button", {"aria-sort": S.sort === k ? "descending" : null, on:{click: () => { S.sort = k; render(true); }}}, lab);
   return h("div", null,
     head("Gaps", PN[pc] + " underlyings other tracked venues list and " + perspLabel(S.persp) + " does not, with how long the gap has been open."),
-    h("div.controls", null, prodSeg(false), classChips(), search()),
+    h("div.controls", null, prodSeg(false), search()), classRow(),
     h("div.grid.g4", {style:"margin-bottom:14px"},
       h("div.tile", null, h("span.k", null, "Missing underlyings"), h("span.v", null, rows.length.toLocaleString())),
       h("div.tile", null, h("span.k", null, "Traded elsewhere, 24h"), h("span.v", null, usd(vol))),
@@ -487,7 +501,7 @@ function viewNew(){
   return h("div", null,
     head("New listings", "Markets that opened in the window, how they trade now, and whether the venue got there first. Dates come from the venue where it publishes one, otherwise from the first run that saw the market."),
     h("div.controls", null, seg([[7,"7 d"],[30,"30 d"],[90,"90 d"],[D.window, D.window + " d"]], S.win, k => { S.win = k; save(); render(); }), prodSeg(true),
-      h("select", {id:"nv", "aria-label":"Venue", style:"width:auto", on:{change: e => { S.nv = e.target.value; render(); }}}, [["all","All venues"],["persp", perspLabel(S.persp) + " only"], ...VO.map(v => [v, VL[v]])].map(([k, lab]) => h("option", {value:k, selected: S.nv === k}, lab))), classChips(), search()),
+      h("select", {id:"nv", "aria-label":"Venue", style:"width:auto", on:{change: e => { S.nv = e.target.value; render(); }}}, [["all","All venues"],["persp", perspLabel(S.persp) + " only"], ...VO.map(v => [v, VL[v]])].map(([k, lab]) => h("option", {value:k, selected: S.nv === k}, lab))), search()), classRow(),
     h("div.grid.g4", {style:"margin-bottom:14px"},
       h("div.tile", null, h("span.k", null, "New markets"), h("span.v", null, rows.length.toLocaleString())),
       h("div.tile", null, h("span.k", null, "First among tracked venues"), h("span.v", null, rows.filter(r => r.first).length.toLocaleString())),
@@ -497,7 +511,7 @@ function viewNew(){
       h("div.rowhead", null, h("span", null, "Listed"), h("span", null, "Venue"), h("span", null, "Underlying"), h("span", null, "Product"), h("span.r", null, "24h volume"), h("span.r", null, "Share of market"), h("span", null, "Outcome"), h("span", null, "Context")),
       rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
         h("span.num.small", null, h("span.lbl", null, VL[r.v] + " · " + PN[r.pc]), dayStr(r.day)), h("span", null, VL[r.v]), assetCell(r.a), h("span", null, PN[r.pc]), h("span.num.r", null, usd(r.vol)), h("span.num.r", null, pct(r.sh)), outChip(r.lab),
-        h("span.wrap", null, r.first ? h("span.tag", null, "first tracked venue") : h("span.tag", null, r.others + " others list it"), r.basis === "observed" ? h("span.tag", null, "date observed") : null, !vset.includes(r.v) && !vset.some(v => r.a.L[v] && r.a.L[v][r.pc]) ? h("span.tag", {style:"color:var(--crit-ink)"}, "gap for " + (vset.length > 1 ? "Coinbase" : VA[vset[0]])) : null))) : h("div.empty", null, "No new listings match. Widen the window or clear a filter.")),
+        h("span.wrap", null, r.first ? h("span.tag", null, "first tracked venue") : h("span.tag", null, r.others + " others list it"), r.basis === "observed" ? h("span.tag", null, "date observed") : null, !vset.includes(r.v) && allowedProds().includes(r.pc) && !vset.some(v => r.a.L[v] && r.a.L[v][r.pc]) ? h("span.tag", {style:"color:var(--crit-ink)"}, "gap for " + (vset.length > 1 ? "Coinbase" : VA[vset[0]])) : null))) : h("div.empty", null, "No new listings match. Widen the window or clear a filter.")),
       more("news", rows.length, lim)));
 }
 
@@ -508,7 +522,7 @@ function viewMatrix(){
   const vol = a => { let t = 0; for (const v in a.L) for (const p in a.L[v]) t += a.L[v][p][0] || 0; return t; };
   return h("div", null,
     head("Coverage matrix", "Every underlying against every venue. Each venue cell holds four marks: spot and perps on top, futures and options below."),
-    h("div.controls", null, classChips(), search()),
+    h("div.controls", null, search()), classRow(),
     h("section.panel", {style:"margin-bottom:14px"}, h("header", null, h("h3", null, "Underlyings listed, by venue and product")), countGrid(vset)),
     h("section.panel.mx", null,
       h("div.legend", {style:"margin:0 0 8px"}, h("span", null, h("span.pm", null, h("i.on"), h("i"), h("i"), h("i")), "S · P / F · O"), h("span", null, h("i.sw", {style:"background:var(--bar)"}), "listed"), h("span", null, h("i.sw", {style:"background:var(--bar-hi)"}), perspLabel(S.persp))),
@@ -616,12 +630,13 @@ function openAsset(k){
   const vset = vsetOf(S.persp), body = [];
   let tot = 0; for (const v in a.L) for (const p in a.L[v]) tot += a.L[v][p][0] || 0;
   body.push(h("div.wrap", null, clsTag(a.c), a.n ? h("span.muted", null, a.n) : null));
-  body.push(h("div.kv", null, h("div", null, h("div.k", null, "Tracked 24h volume"), h("div.v", null, usd(tot))), a.gv ? h("div", null, h("div.k", null, "Global spot (CoinGecko)"), h("div.v", null, usd(a.gv))) : null, a.mc ? h("div", null, h("div.k", null, "Market cap"), h("div.v", null, usd(a.mc))) : null, h("div", null, h("div.k", null, "Venues listing it"), h("div.v", null, Object.keys(a.L).length + " / 9"))));
-  const miss = "spfo".split("").filter(p => !vset.some(v => a.L[v] && a.L[v][p]) && VO.some(v => a.L[v] && a.L[v][p]));
+  body.push(h("div.kv", null, h("div", null, h("div.k", null, "Tracked 24h volume"), h("div.v", null, usd(tot))), a.gv ? h("div", null, h("div.k", null, "Global spot (CoinGecko)"), h("div.v", null, usd(a.gv))) : null, a.mc ? h("div", null, h("div.k", null, "Market cap"), h("div.v", null, usd(a.mc))) : null, h("div", null, h("div.k", null, "Venues listing it"), h("div.v", null, Object.keys(a.L).length + " / " + VO.length))));
+  const miss = allowedProds().filter(p => !vset.some(v => a.L[v] && a.L[v][p]) && VO.some(v => a.L[v] && a.L[v][p]));
   if (miss.length) body.push(h("div.note", null, perspLabel(S.persp) + " has no " + miss.map(p => PN[p].toLowerCase()).join(", ") + " market for " + a.t + ". Others traded " + usd(miss.reduce((s, p) => s + VO.reduce((t, v) => t + ((a.L[v] && a.L[v][p] && a.L[v][p][0]) || 0), 0), 0)) + " there in 24h."));
   const t = h("div.vtable", null, ["Venue","Product","24h volume","Share","Listed"].map(x => h("span.h", null, x)));
   for (const v of VO){ const l = a.L[v]; if (!l) continue; for (const p of "spfo"){ const c = l[p]; if (!c) continue;
-    t.append(h("span", {style: vset.includes(v) ? "font-weight:600" : ""}, VL[v]), h("span", null, PN[p]), h("span.num", null, usd(c[0]), c[7] >= 0 ? [" ", outChip(c[7])] : null), h("span.num", null, pct(c[5])), h("span.num.small", null, c[2] ? dayStr(c[2]) : c[4] === 2 ? "research" : "n/a")); } }
+    t.append(h("span", {style: vset.includes(v) ? "font-weight:600" : ""}, VL[v]), h("span", null, PN[p]), h("span.num", null, usd(c[0]), c[7] >= 0 ? [" ", outChip(c[7])] : null), h("span.num", null, pct(c[5])), h("span.num.small", null, c[2] ? dayStr(c[2]) : c[4] === 2 ? "research" : "n/a"));
+    const bd = breakdown(a, p, c); if (bd) t.append(bd); } }
   body.push(t);
   if (a.x){ const T = D.tradfi, sp = T.etf.spot.find(x => x.u === a.t), lv = T.etf.lev.filter(x => x.u === a.t && x.ut === "crypto"), eu = T.etf.eu.find(x => x.u === a.t), cf = T.cfd.providers.filter(p => p.coins.includes(a.t));
     body.push(h("div.card", null, h("h4", null, "Through traditional brokers"),
@@ -629,8 +644,18 @@ function openAsset(k){
       lv.length ? h("div.small", null, h("b", null, "Leveraged / inverse: "), lv.map(x => x.tk + " (" + (x.st === "covered_call" ? "covered call" : (x.lev > 0 ? "+" : "") + x.lev + "×") + ")").join(", ")) : null,
       eu ? h("div.small", null, h("b", null, "European ETPs: "), eu.issuers.join(", ")) : null,
       cf.length ? h("div.small", null, h("b", null, "CFD providers: "), cf.map(p => p.name).join(", ")) : null)); }
-  body.push(h("p.small.muted", {style:"margin:0"}, "Share is the venue's part of the 24h volume across all tracked venues for that product. Listing dates come from venue APIs; n/a means the venue does not publish one."));
+  body.push(h("p.small.muted", {style:"margin:0"}, "Share is the venue's part of the 24h volume across all tracked venues for that product. Listing dates come from venue APIs; n/a means the venue does not publish one. Spot is broken down by pair and derivatives by the currency they are margined and settled in. A currency a venue only offers as the other side of its pairs counts as listed there, without volume. Coinbase's USDC pairs share the USD order book, so their volume is shown once, under USD."));
   openSheet(a.t, body);
+}
+/* one line under each venue row: spot pairs by quote currency, derivatives by settlement currency */
+function breakdown(a, p, c){
+  const rows = c[9] || []; if (!rows.length) return null;
+  const items = rows.map(([lab, kind, vol, n]) => {
+    if (kind === 1) return h("span.bdi.muted", null, "other side of " + n + " pair" + (n > 1 ? "s" : ""));
+    const name = p === "s" ? (kind === 2 ? lab + "/" + a.t : a.t + "/" + lab) : lab;
+    const val = kind === 3 ? "same book as USD" : vol == null ? "no volume" : usd(vol);
+    return h("span.bdi", null, h("b", null, name), " " + val, p !== "s" && n > 1 ? h("small", null, " · " + n + (p === "o" ? " series" : " contracts")) : null); });
+  return h("div.bd", null, h("span.bdk", null, p === "s" ? "Pairs" : "Settled in"), items);
 }
 function openProvider(p){
   openSheet(p.name, [

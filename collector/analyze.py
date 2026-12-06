@@ -43,7 +43,8 @@ def build_assets(listings, cg_by_sym, names, ledger, today, ok_venues):
         elif v in ok_venues:
             s[1] = today
         row["L"].setdefault(v, {})[PCODE[p]] = dict(vol=a["vol"], oi=a["oi"], ld=(a["listed"] // DAY) if a["listed"] else None,
-                                                   fs=s[0], src=SRC.get(a["src"], 0), raw=a["raw"][0] if a["raw"] else None)
+                                                   fs=s[0], src=SRC.get(a["src"], 0), raw=a["raw"][0] if a["raw"] else None,
+                                                   bd=a.get("bd") or [])
     return assets
 
 
