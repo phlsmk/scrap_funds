@@ -348,8 +348,7 @@ def hyperliquid(rates):
         c = cx.get(u["name"], {})
         b, q = tok[u["tokens"][0]], tok[u["tokens"][1]]
         vol = f(c.get("dayNtlVlm"))
-        if vol < 1000:
-            continue  # permissionless spot deploys with no trading are not counted as listings
+        thin = vol < 1000  # permissionless spot deploys with no trading; run.py only keeps ones already on the books
         full = b.get("fullName") or ""
         t, hint = b["name"], None
         if full.startswith("Unit ") and t.startswith("U"):
@@ -362,6 +361,7 @@ def hyperliquid(rates):
             t = t[:-1]
         out.append(rec("hyperliquid", "spot", u["name"], t, q["name"], vol, px=f(c.get("markPx")) or None, hint=hint,
                        name=full or None))
+        out[-1]["thin"] = thin
     return out
 
 

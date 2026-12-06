@@ -192,8 +192,9 @@ def build(raw, cg_coins):
         a = listings.get(key)
         if not a:
             a = listings[key] = dict(v=r["v"], p=r["p"], cls=cls, t=tk, vol=None, oi=None, listed=None, n=0, px=None,
-                                     raw=[], src=r["src"], name=None)
+                                     raw=[], src=r["src"], name=None, thin=True)
         a["n"] += 1
+        a["thin"] = a["thin"] and bool(r.get("thin"))
         if r["vol"] is not None:
             a["vol"] = (a["vol"] or 0) + r["vol"]
         if r["oi"] is not None:

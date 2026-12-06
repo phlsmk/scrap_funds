@@ -156,6 +156,8 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         a = assets[f"{cls}:{t}"]
         pc = PCODE[p]
         c = a["L"][v][pc]
+        if c["ld"] and today - c["ld"] > cfg.get("new_listing_max_age_days", 14):
+            continue  # an old market that only now trades enough to count is not a new listing
         others = [o for o in a["L"] if o != v and pc in a["L"][o]]
         else_vol = sum((a["L"][o][pc]["vol"] or 0) for o in others)
         anywhere_else = [o for o in a["L"] if o != v]

@@ -98,6 +98,10 @@ def main():
                     total_volume=c.get("total_volume")) for c in cg]
 
     listings, cg_by_sym = normalize.build(raw, slim_cg)
+    # markets with no real trading are not counted as listings, but one already counted stays until the venue removes it,
+    # so a quiet day never reads as a delisting and a busy day never reads as a new listing
+    for key in [k for k, a in listings.items() if a.get("thin") and k not in prev_listings]:
+        del listings[key]
     # a venue that failed to fetch keeps yesterday's listings, flagged stale, so nothing reads as delisted
     for key, c in prev_listings.items():
         if key[0] not in ok_venues and key[0] in status and key not in listings:
