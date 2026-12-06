@@ -1,6 +1,19 @@
 {
-  "home": ["coinbase", "deribit"],
-  "home_perspectives": ["coinbase+deribit"],
+  "home_scope": {
+    "coinbase": [
+      "spot"
+    ],
+    "deribit": [
+      "perp",
+      "future",
+      "option"
+    ],
+    "cde": [
+      "perp",
+      "future"
+    ]
+  },
   "alert_min_volume_usd": 250000,
-  "new_listing_window_days": 120
+  "new_listing_window_days": 120,
+  "new_listing_max_age_days": 14
 }

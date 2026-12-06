@@ -123,6 +123,7 @@ def main():
     summary, total = analyze.summarize(assets, stats)
     changes = analyze.detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg)
     window = cfg.get("new_listing_window_days", 120)
+    scope = cfg.get("home_scope") or analyze.HOME_SCOPE
 
     tf, flags = tradfi.build()
     date = now.strftime("%Y-%m-%d")
@@ -168,7 +169,7 @@ def main():
     payload = dict(
         generated=now.isoformat(timespec="seconds"), date=date, today=today, baseline=base, window=window,
         venues=[dict(id=v, label=venues.VENUE_LABEL[v], **status.get(v, {})) for v in analyze.VENUE_ORDER],
-        groups=analyze.GROUPS, home=cfg.get("home", []),
+        groups=analyze.GROUPS, glabels=analyze.GROUP_LABEL, home=list(scope), home_scope={h: [analyze.PCODE[p] for p in ps] for h, ps in scope.items()},
         stats={v: {pc: {k: r3(x) if isinstance(x, float) else x for k, x in st.items()} for pc, st in s.items()} for v, s in stats.items()},
         total={pc: r3(x) for pc, x in total.items()},
         summary={p: {pc: dict(n=x["n"], own=r3(x["own"]), missed=r3(x["missed"]), missed_n=x["missed_n"], missed_share=r3(x["missed_share"]),
@@ -176,7 +177,7 @@ def main():
         glob={k: (r3(v) if isinstance(v, float) else v) for k, v in glob.items()}, offgrid=offgrid,
         assets=out_assets, history=hist, alerts=log[-30:], tradfi=tf,
         sources=dict(
-            api="Venue public REST APIs (OKX, Kraken, Coinbase, Deribit, Hyperliquid, Lighter, Robinhood, Binance spot)",
+            api="Venue public REST APIs (OKX, Kraken, Coinbase spot and CDE futures, Deribit, Hyperliquid, Lighter, Robinhood, Binance spot)",
             coingecko="Binance futures, Bybit spot and derivatives via CoinGecko, because those venue APIs refuse US-hosted clients",
             research="Binance and Bybit option underlyings, ETFs, CFD providers and the product matrix from dated desk research",
             volume="24h USD volume as each venue reports it; Robinhood publishes none. Global spot volume per coin from CoinGecko."),
@@ -202,12 +203,14 @@ def main():
         lines.append("\nNo relevant new listings since the previous run.")
     if alert["gone"]:
         lines.append(f"\nDELISTED / REMOVED ({len(alert['gone'])}): " + ", ".join(f"{lab[g['v']]} {g['p']} {g['t']}" for g in alert["gone"][:30]))
-    for h in cfg.get("home_perspectives", ["coinbase+deribit"]):
+    pnames = {"spot": "spot", "perp": "perps", "future": "futures", "option": "options"}
+    for h, prods in scope.items():  # each home venue on its own, only for the products it is in business to list
         s = summary.get(h)
         if not s:
             continue
-        lines.append(f"\nGAPS for {h}:")
-        for pc, pname in (("s", "spot"), ("p", "perps"), ("f", "futures"), ("o", "options")):
+        lines.append(f"\nGAPS — {lab[h]}:")
+        for p in prods:
+            pc, pname = analyze.PCODE[p], pnames[p]
             x = s[pc]
             share = f"{x['missed_share']*100:.1f}%" if x["missed_share"] is not None else "n/a"
             tops = ", ".join(f"{t['k'].split(':')[1]} {fmt(t['vol'])}" for t in x["top"][:5])

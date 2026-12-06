@@ -1,6 +1,7 @@
 # Listing Radar
 
-Compares what Coinbase (and Deribit), Kraken, OKX, Binance, Bybit, Robinhood, Hyperliquid and Lighter list, by
+Compares what Coinbase's three venues (Coinbase Spot, Deribit, Coinbase Derivatives Exchange), Kraken, OKX, Binance,
+Bybit, Robinhood, Hyperliquid and Lighter list, by
 underlying, across spot, perpetuals, dated futures and options, and across crypto, stocks and indices, commodities,
 FX and stablecoins. It shows new listings, the largest gaps and how long they have been open, how new listings are
 trading, and how much volume each venue misses on underlyings it does not offer. A research layer adds crypto ETFs,
@@ -35,7 +36,7 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 | `data/history.json` | One summary point per day, for trend lines |
 | `data/alerts_log.json`, `data/ALERT.txt` | What changed between runs; the text is what the alert sends |
 | `site/index.html`, `site/data.json` | The dashboard: one static page plus one data file |
-| `config.json` | Home venues, alert volume threshold, new-listing window |
+| `config.json` | Home venues and the products each is judged on, alert volume threshold, new-listing window |
 
 ## Where each number comes from
 
@@ -45,8 +46,9 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 - **Binance and Bybit option underlyings**: the research matrix (their option APIs are blocked for the same reason).
 - **Robinhood equities**: every stock, ETF or index ticker another venue trades is checked against Robinhood's
   instrument endpoint for tradability and an options chain. Robinhood publishes no volumes.
-- **Coinbase International** perps now live on Deribit and are counted there. Coinbase is US spot plus its
-  CFTC-regulated futures and perp-style futures.
+- **Coinbase is three venues**, each compared on its own: Coinbase Spot (`coinbase`, spot), Deribit (`deribit`,
+  perps, futures, options; it also hosts the former Coinbase International perps) and Coinbase Derivatives Exchange
+  (`cde`, CFTC-regulated futures and perp-style futures). A market on one does not close a gap on another.
 - **Global spot volume and market cap**: CoinGecko, top 1,500 coins by volume.
 
 ## Definitions
@@ -55,7 +57,7 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 - **Gap age**: days since the earliest listing date another venue publishes for that product. Blank when no venue
   listing it publishes a date.
 - **Missed volume**: 24h volume other tracked venues did on those underlyings in that product. Its share is against
-  the 24h volume of all nine venues in that product.
+  the 24h volume of all tracked venues in that product.
 - **Outcome of a listing**: compares the venue's share of tracked volume in that market with its median share across
   markets it shares with others, and its rank among its own markets. Hit: 1.5x the usual share or top quartile.
   Solid: 0.75x or top half. Slow: 0.25x or top three quarters. Flop: below that, or under $10k a day.
@@ -66,11 +68,15 @@ The collector needs outbound HTTPS to: `data-api.binance.vision`, `www.okx.com`,
 
 Each run diffs today's listings against the previous `site/data.json`. `data/ALERT.txt` holds the summary: relevant
 new listings (a home venue listed it, a competitor listed something home venues lack, a first-ever underlying, any
-non-crypto market, or volume over the threshold), removals, and the current top gaps for the home venues. A venue
+non-crypto market, or volume over the threshold), removals, and the current top gaps for each home venue in the
+products it is in business to list (Coinbase Spot: spot; Deribit: perps, futures, options; CDE: perps, futures). A venue
 that fails to fetch keeps its previous listings, flagged stale, so an outage never reads as a mass delisting.
 
-A daily Claude scheduled task runs the collector, republishes the dashboard and reports that summary; the task's
-push and email notifications deliver it.
+Two daily Claude scheduled tasks deliver it. The first runs the collector, commits the snapshot to this branch and
+republishes the dashboard. The second starts half an hour later in a fresh session, reads the committed
+`data/ALERT.txt` and reports it; that task's push and email notifications are the alert. Markets with a listing date
+older than `new_listing_max_age_days` are never reported as new, and a thinly traded market that was already counted
+stays counted until the venue removes it.
 
 ## Known limits
 

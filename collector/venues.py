@@ -255,6 +255,13 @@ def coinbase(rates):
                        f(s.get("approximate_quote_24h_volume")) * r if r else None,
                        listed=_iso_ms(s["new_at"]) if s.get("new_at") else None,
                        px=f(s.get("price")) * r if r else None, name=s.get("base_name")))
+    return out
+
+
+def cde(rates):
+    """Coinbase Derivatives Exchange (CFTC-regulated futures and perp-style futures), a separate venue from Coinbase spot."""
+    out = []
+    base = "https://api.coinbase.com/api/v3/brokerage/market/products"
     for s in get_json(base + "?product_type=FUTURE&limit=2000")["products"]:
         d = s.get("future_product_details") or {}
         if s.get("product_venue") != "FCM" or s.get("is_disabled") or s.get("trading_disabled"):
@@ -262,7 +269,7 @@ def coinbase(rates):
         root = d.get("contract_root_unit") or ""
         t, hint = CB_ROOT.get(root, (root, CB_TYPE.get(d.get("futures_asset_type"))))
         perp = "perp" in (d.get("group_description") or "").lower() or "perp" in (s.get("display_name") or "").lower()
-        out.append(rec("coinbase", "perp" if perp else "future", s["product_id"], t, "USD",
+        out.append(rec("cde", "perp" if perp else "future", s["product_id"], t, "USD",
                        f(s.get("approximate_quote_24h_volume"), None),
                        listed=_iso_ms(s["new_at"]) if s.get("new_at") else None, px=None, hint=hint,
                        name=d.get("group_description")))
@@ -406,7 +413,7 @@ def robinhood(rates):
     return out
 
 
-VENUES = {"binance": binance, "bybit": bybit, "okx": okx, "kraken": kraken, "coinbase": coinbase, "deribit": deribit,
+VENUES = {"binance": binance, "bybit": bybit, "okx": okx, "kraken": kraken, "coinbase": coinbase, "cde": cde, "deribit": deribit,
           "hyperliquid": hyperliquid, "lighter": lighter, "robinhood": robinhood}
-VENUE_LABEL = {"coinbase": "Coinbase", "deribit": "Deribit", "kraken": "Kraken", "okx": "OKX", "binance": "Binance",
+VENUE_LABEL = {"coinbase": "Coinbase Spot", "cde": "Coinbase CDE", "deribit": "Deribit", "kraken": "Kraken", "okx": "OKX", "binance": "Binance",
                "bybit": "Bybit", "robinhood": "Robinhood", "hyperliquid": "Hyperliquid", "lighter": "Lighter"}

@@ -1,11 +1,16 @@
 """Coverage table, gaps, missed volume, listing outcomes, history and alerts."""
 from statistics import median
 
-VENUE_ORDER = ["coinbase", "deribit", "kraken", "okx", "binance", "bybit", "robinhood", "hyperliquid", "lighter"]
+from .venues import VENUE_LABEL
+
+VENUE_ORDER = ["coinbase", "deribit", "cde", "kraken", "okx", "binance", "bybit", "robinhood", "hyperliquid", "lighter"]
 PRODUCTS = ["spot", "perp", "future", "option"]
 PCODE = {"spot": "s", "perp": "p", "future": "f", "option": "o"}
 SRC = {"api": 0, "coingecko": 1, "research": 2, "stale": 3}
-GROUPS = {"coinbase+deribit": ["coinbase", "deribit"]}
+GROUPS = {"coinbase-all": ["coinbase", "deribit", "cde"]}
+GROUP_LABEL = {"coinbase-all": "Coinbase, all three combined"}
+# what each home venue is in business to list; gaps and alerts are judged against this, venue by venue
+HOME_SCOPE = {"coinbase": ["spot"], "deribit": ["perp", "future", "option"], "cde": ["perp", "future"]}
 DAY = 86400000
 
 
@@ -146,7 +151,8 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
     if prev_keys is None:
         return dict(new=[], gone=[], bootstrap=True)
     cur = {"|".join(k) for k in listings}
-    home = set(cfg.get("home", []))
+    scope = cfg.get("home_scope") or HOME_SCOPE
+    home = set(scope)
     min_vol = cfg.get("alert_min_volume_usd", 250000)
     new, gone = [], []
     for sk in sorted(cur - prev_keys):
@@ -161,12 +167,13 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         others = [o for o in a["L"] if o != v and pc in a["L"][o]]
         else_vol = sum((a["L"][o][pc]["vol"] or 0) for o in others)
         anywhere_else = [o for o in a["L"] if o != v]
-        home_has = any(pc in a["L"].get(h, {}) for h in home)
+        # home venues whose remit covers this product and that do not have the market
+        gap_for = [h for h in scope if p in scope[h] and h != v and pc not in a["L"].get(h, {})]
         why = []
         if v in home:
             why.append("home venue listed it" + (" (closes a gap)" if others else " (first among tracked venues)"))
-        elif not home_has:
-            why.append("competitor listing your home venues lack")
+        if gap_for:
+            why.append("gap for " + ", ".join(VENUE_LABEL[h] for h in gap_for))
         if not others:
             why.append("first tracked venue with this product")
         if not anywhere_else:
@@ -174,7 +181,7 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         if cls != "crypto":
             why.append(f"{cls} market")
         relevant = bool(v in home or not anywhere_else or cls != "crypto" or else_vol >= min_vol or (c["vol"] or 0) >= min_vol)
-        new.append(dict(k=a["k"], t=t, c=cls, v=v, p=p, vol=c["vol"], else_vol=else_vol, others=others, why=why,
+        new.append(dict(k=a["k"], t=t, c=cls, v=v, p=p, vol=c["vol"], else_vol=else_vol, others=others, why=why, gap_for=gap_for,
                         relevant=relevant, score=(c["vol"] or 0) + else_vol + (5e7 if v in home else 0) + (1e7 if not anywhere_else else 0)))
     for sk in sorted(prev_keys - cur):
         v, p, cls, t = sk.split("|")

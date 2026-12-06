@@ -80,6 +80,18 @@ main{padding:22px 26px 60px;min-width:0;max-width:1320px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
 .panel>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .panel>header a,.linkbtn{font-size:12px;color:var(--accent);background:none;border:0;padding:4px 0;text-decoration:none;font-weight:500}
+.home{margin:0 0 16px}
+.home>h3{margin:0 0 8px}
+.homegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.hcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px;min-width:0}
+.hcard.cur{border-color:var(--accent)}
+.hname{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 8px}
+.hname b{font-family:var(--f-display);font-size:16px}
+.hrow{background:none;border:0;display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"p n v" "t t t";gap:1px 8px;width:100%;text-align:left;padding:8px 4px;border-top:1px solid var(--line);border-radius:0;min-height:44px}
+.hrow:hover{background:var(--panel-2)}
+.hrow[aria-pressed="true"] .hp{color:var(--accent)}
+.hp{grid-area:p;font-weight:600}.hn{grid-area:n}.hv{grid-area:v;text-align:right}.ht{grid-area:t;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){.homegrid{grid-template-columns:minmax(0,1fr)}}
 .lede{font-family:var(--f-display);font-size:19px;line-height:1.35;font-weight:500;margin:0 0 14px;max-width:62ch;text-wrap:balance}
 .lede b{font-weight:600;font-family:var(--f-mono);font-size:.92em}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -135,9 +147,9 @@ button.row:hover{background:var(--panel-2)}
 .empty{padding:26px 10px;text-align:center;color:var(--ink-3)}
 
 /* per-view column templates (desktop) */
-.gaps .row,.gaps .rowhead{grid-template-columns:minmax(150px,1.5fr) 96px 110px 290px 120px minmax(90px,1fr)}
+.gaps .row,.gaps .rowhead{grid-template-columns:minmax(150px,1.5fr) 96px 104px 300px 164px minmax(90px,1fr)}
 .news .row,.news .rowhead{grid-template-columns:88px 96px minmax(140px,1.4fr) 70px 100px 90px 110px minmax(80px,1fr)}
-.mx .row,.mx .rowhead{grid-template-columns:minmax(130px,1.2fr) repeat(9,minmax(44px,1fr)) 96px}
+.mx .row,.mx .rowhead{grid-template-columns:minmax(130px,1.2fr) repeat(var(--nv,10),minmax(40px,1fr)) 96px}
 .wr .row,.wr .rowhead{grid-template-columns:minmax(110px,1fr) 120px 130px 90px 110px 100px 100px}
 .lev .row,.lev .rowhead{grid-template-columns:80px minmax(120px,1.2fr) 90px 90px 110px 100px 90px}
 .cfd .row,.cfd .rowhead{grid-template-columns:minmax(130px,1.2fr) 80px 80px 90px 90px minmax(160px,2fr)}
@@ -150,7 +162,7 @@ button.row:hover{background:var(--panel-2)}
 .mx .rowhead span{text-align:left}
 
 /* count grid */
-.cgrid{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:3px;font-size:12.5px}
+.cgrid{display:grid;grid-template-columns:126px repeat(4,minmax(0,1fr));gap:3px;font-size:12.5px}
 .cgrid .h{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;padding:4px 6px}
 .cgrid .v{padding:6px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cgrid .c{padding:6px 8px;border-radius:6px;font-family:var(--f-mono);text-align:right;background:var(--panel-2)}
@@ -227,8 +239,8 @@ svg.spark{display:block;width:100%;height:64px}
   .news .row>:nth-child(1){grid-area:m;order:2}.news .row>:nth-child(2){display:none}.news .row>:nth-child(3){grid-area:a}
   .news .row>:nth-child(4){display:none}.news .row>:nth-child(5){grid-area:v;justify-self:end}.news .row>:nth-child(6){display:none}
   .news .row>:nth-child(7){grid-area:o;justify-self:end}.news .row>:nth-child(8){grid-area:x}
-  .mx .row{grid-template-columns:minmax(0,1fr) repeat(9,22px);gap:4px}
-  .mx .rowhead{display:grid;grid-template-columns:minmax(0,1fr) repeat(9,22px);gap:4px;font-size:8.5px;letter-spacing:0;padding:6px 2px;top:calc(54px + env(safe-area-inset-top))}
+  .mx .row{grid-template-columns:minmax(0,1fr) repeat(var(--nv,10),21px);gap:3px}
+  .mx .rowhead{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--nv,10),21px);gap:3px;font-size:8px;letter-spacing:0;padding:6px 2px;top:calc(54px + env(safe-area-inset-top))}
   .mx .row>:last-child,.mx .rowhead>:last-child{display:none}
   .mx .asset .nm{display:none}
   .wr .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"a e c" "l u s" "p p p"}
@@ -294,11 +306,11 @@ function h(tag, attrs, ...kids){
 const $ = id => document.getElementById(id);
 const PN = {s:"Spot", p:"Perps", f:"Futures", o:"Options"}, PL = {s:"spot", p:"perpetual", f:"dated futures", o:"options"};
 const CN = {crypto:"Crypto", stock:"Stocks & indices", commodity:"Commodities", fx:"FX", stable:"Stable & fiat"};
-const VA = {coinbase:"CB", deribit:"DRB", kraken:"KRK", okx:"OKX", binance:"BIN", bybit:"BYB", robinhood:"RH", hyperliquid:"HL", lighter:"LIT"};
+const VA = {coinbase:"CB", cde:"CDE", deribit:"DRB", kraken:"KRK", okx:"OKX", binance:"BIN", bybit:"BYB", robinhood:"RH", hyperliquid:"HL", lighter:"LIT"};
 const OUT = {3:["Hit","o3","▲"], 2:["Solid","o2","●"], 1:["Slow","o1","▼"], 0:["Flop","o0","✕"], "-1":["No volume data","on","–"]};
 const VIEWS = [["overview","Summary","M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"],["gaps","Gaps","M3 6h18M3 12h10M3 18h6M17 14v6m-3-3h6"],["new","New","M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"],["matrix","Matrix","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"],["tradfi","ETFs & CFDs","M4 20V9l8-5 8 5v11M9 20v-6h6v6"],["alerts","Alerts","M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9ZM10 20a2 2 0 0 0 4 0"]];
 let D = null, VL = {}, VO = [];
-const S = {persp:"coinbase+deribit", prod:"p", cls:"all", q:"", win:30, minVol:0, nv:"all", sub:"wrap", limit:{}, sort:"vol"};
+const S = {persp:"coinbase", prod:"s", cls:"all", q:"", win:30, minVol:0, nv:"all", sub:"wrap", limit:{}, sort:"vol"};
 try{ Object.assign(S, JSON.parse(localStorage.getItem("lr-state") || "{}")); S.limit = {}; S.q = ""; }catch(e){}
 const save = () => { try{ localStorage.setItem("lr-state", JSON.stringify({persp:S.persp, prod:S.prod, cls:S.cls, win:S.win})); }catch(e){} };
 
@@ -308,7 +320,12 @@ const pct = (x, d=1) => x == null ? "—" : (x*100).toFixed(x*100 >= 10 ? 0 : d)
 const dayStr = d => d == null ? "—" : new Date(d*864e5).toISOString().slice(0,10);
 const ageStr = n => n < 1 ? "today" : n < 90 ? n + "d" : n < 730 ? Math.round(n/30.4) + "mo" : (n/365.25).toFixed(1) + "y";
 const vsetOf = p => D.groups[p] || [p];
-const perspLabel = p => D.groups[p] ? D.groups[p].map(v => VL[v]).join(" + ") : VL[p];
+const perspLabel = p => D.groups[p] ? ((D.glabels || {})[p] || D.groups[p].map(v => VL[v]).join(" + ")) : VL[p];
+const persps = () => [...D.home, ...Object.keys(D.groups), ...VO.filter(v => !D.home.includes(v))];
+const ownN = (p, pc) => (D.summary[p] && D.summary[p][pc] ? D.summary[p][pc].n : 0);
+/* a spot-only venue has no perps to compare: land on a product the venue actually lists */
+function fixProd(){ const pc = S.prod === "all" ? "p" : S.prod; if (ownN(S.persp, pc)) return; const pick = [...((D.home_scope || {})[S.persp] || []), ..."spfo"].find(x => ownN(S.persp, x)); if (pick) S.prod = pick; }
+function setPersp(p){ S.persp = p; fixProd(); save(); }
 const clsOk = a => S.cls === "all" || a.c === S.cls;
 const qOk = a => !S.q || a.t.toLowerCase().includes(S.q) || (a.n || "").toLowerCase().includes(S.q);
 
@@ -367,9 +384,10 @@ function viewOverview(){
   const top = cur.rows.slice().sort((a, b) => b.vol - a.vol).slice(0, 8);
   const wrap = h("div.grid");
   wrap.append(head("Summary", null));
+  wrap.append(homePanel());
   wrap.append(h("div.controls", null, prodSeg(false), classChips()));
-  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. ", ...(cur.vol || !cur.n ? ["Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")] : ["The venues that list them publish no volume for these markets, so the gap is counted but not sized."])));
-  wrap.append(h("div.grid.g4", null, "spfo".split("").map(p => h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
+  wrap.append(h("p.lede", null, pl + " does not list ", h("b", null, cur.n.toLocaleString()), " underlyings that trade as " + PL[pc] + " markets on the other tracked venues. ", own.n ? "" : pl + " lists no " + PL[pc] + " markets at all, so every one counts as missing. ", ...(cur.vol || !cur.n ? ["Those markets did ", h("b", null, usd(cur.vol)), " in the last 24 hours, ", h("b", null, pct(cur.share)), " of all tracked " + PN[pc].toLowerCase() + " volume" + (bench && cur.vol ? ". At its usual " + pct(bench) + " share of a market it does list, that is roughly " + usd(cur.vol*bench) + " a day." : ".")] : ["The venues that list them publish no volume for these markets, so the gap is counted but not sized."])));
+  wrap.append(h("div.grid.g4", null, "spfo".split("").map(p => !ownN(S.persp, p) ? h("div.tile", {style:"opacity:.75"}, h("span.k", null, PN[p]), h("span.v", {style:"color:var(--ink-3)"}, "—"), h("span.s", null, pl + " lists no " + PL[p] + " markets")) : h("button.tile", {"aria-pressed": String(p === pc), on:{click: () => { S.prod = p; save(); render(); }}},
     h("span.k", null, PN[p] + (m[p].vol || !m[p].n ? " missed" : " gaps")), h("span.v", null, m[p].vol || !m[p].n ? usd(m[p].vol) : m[p].n.toLocaleString()), h("span.meter", null, h("i", {style:"width:" + Math.min(100, (m[p].share || 0)*100).toFixed(1) + "%"})),
     h("span.s", null, m[p].vol || !m[p].n ? pct(m[p].share) + " of tracked volume · " + m[p].n + " underlyings" : "underlyings · no volume published for them")))));
   const g = h("div.grid.g2");
@@ -378,7 +396,7 @@ function viewOverview(){
   const byVenue = [S.persp, ...VO.filter(v => v !== S.persp)].filter((v, i, arr) => arr.indexOf(v) === i).map(v => { const x = missed(v, pc); return {label: perspLabel(v), v: x.share || 0, vol: x.vol, n: x.n, hi: v === S.persp, own: ownStats(vsetOf(v), pc).n}; }).sort((a, b) => b.v - a.v);
   const absent = byVenue.filter(x => !x.own && !x.hi).map(x => x.label);
   g.append(panel("Share of tracked " + PN[pc].toLowerCase() + " volume each venue misses", null, bars(byVenue.filter(x => x.own || x.hi), i => pct(i.v) + " · " + usd(i.vol)),
-    h("p.small.muted", {style:"margin:10px 0 0"}, "Volume on underlyings a venue does not offer in this product, as a share of the 24h volume of all nine venues." + (absent.length ? " Not shown, no " + PN[pc].toLowerCase() + " in its API: " + absent.join(", ") + "." : "") + (pc === "s" || pc === "o" ? " Robinhood publishes no volumes, so its markets add nothing to the total." : ""), globalLine(pc))));
+    h("p.small.muted", {style:"margin:10px 0 0"}, "Volume on underlyings a venue does not offer in this product, as a share of the 24h volume of all tracked venues." + (absent.length ? " Not shown, no " + PN[pc].toLowerCase() + " in its API: " + absent.join(", ") + "." : "") + (pc === "s" || pc === "o" ? " Robinhood publishes no volumes, so its markets add nothing to the total." : ""), globalLine(pc))));
   wrap.append(g);
   const g2 = h("div.grid.g2");
   const keep = S.win, keepNv = S.nv; S.win = 30; S.nv = "all"; S.newAll = true;
@@ -396,12 +414,26 @@ function viewOverview(){
   wrap.append(trendPanel(pc));
   return wrap;
 }
+function homePanel(){
+  if (!D.home || !D.home.length) return null;
+  return h("section.home", {"aria-label":"Coinbase venues, each on its own"},
+    h("h3", null, "Coinbase venues, each on its own"),
+    h("div.homegrid", null, D.home.map(v => h("div.hcard" + (S.persp === v ? ".cur" : ""), null,
+      h("div.hname", null, h("b", null, VL[v]), h("span.small.muted", null, D.home_scope[v].map(p => PN[p].toLowerCase()).join(" · "))),
+      D.home_scope[v].map(p => { const m = missed(v, p), top = m.rows.slice().sort((a, b) => b.vol - a.vol).slice(0, 3).map(r => r.a.t);
+        return h("button.hrow", {"aria-pressed": String(S.persp === v && S.prod === p), on:{click: () => { S.persp = v; S.prod = p; save(); if (route() === "gaps") render(); else location.hash = "gaps"; }}},
+          h("span.hp", null, PN[p]),
+          h("span.hn", null, h("b", null, m.n.toLocaleString()), " missing"),
+          h("span.hv.num", null, m.vol ? usd(m.vol) + " · " + pct(m.share) : "not sized"),
+          h("span.ht.small.muted", null, top.length ? "Largest: " + top.join(", ") : "No gaps")); })))),
+    h("p.small.muted", {style:"margin:8px 0 0"}, "Each venue is compared with every other tracked venue, including the other two Coinbase venues, and only for the products it is in business to list. Volume is what the others traded in 24h on the missing underlyings, with its share of all tracked volume in that product. Tap a line for the full list."));
+}
 function globalLine(pc){ const g = D.glob; if (!g) return null; const t = D.total[pc];
-  if (pc === "s" && g.spot) return h("span", null, " The nine venues carry " + pct(t/g.spot) + " of the " + usd(g.spot) + " global spot volume CoinGecko reports.");
+  if (pc === "s" && g.spot) return h("span", null, " The tracked venues carry " + pct(t/g.spot) + " of the " + usd(g.spot) + " global spot volume CoinGecko reports.");
   if (pc !== "s" && g.deriv) return h("span", null, " CoinGecko reports " + usd(g.deriv) + " of derivatives volume across " + g.deriv_n + " venues worldwide; the nine tracked here account for " + usd(D.total.p + D.total.f + D.total.o) + " of it.");
   return null; }
 function offGrid(){ const rows = (D.offgrid || []).filter(r => !S.q || (r.s + r.n).toLowerCase().includes(S.q)); if (!rows.length) return null;
-  return h("section.panel", {style:"margin-top:14px"}, h("header", null, h("h3", null, "Trading elsewhere in the world, listed by none of the nine"), h("span.small.muted", null, "CoinGecko global spot volume")),
+  return h("section.panel", {style:"margin-top:14px"}, h("header", null, h("h3", null, "Trading elsewhere in the world, listed by none of the tracked venues"), h("span.small.muted", null, "CoinGecko global spot volume")),
     h("div.rows", null, rows.slice(0, 20).map(r => h("div.row", {style:"grid-template-columns:minmax(0,1fr) auto auto"}, h("div.asset", null, h("i.dot.crypto"), h("span.tk", null, r.s), h("span.nm", null, r.n)), h("span.num.small.muted", null, r.mc ? "mcap " + usd(r.mc) : ""), h("span.num.r", null, usd(r.v))))),
     h("p.small.muted", {style:"margin:8px 0 0"}, "Matched by ticker against CoinGecko's most-traded coins, so a coin that trades under a different ticker on a venue can appear here by mistake.")); }
 function gapAge(r){ if (r.since) return [(r.undated ? "≥ " : "") + ageStr(D.today - r.since), h("small", null, " open")]; return [h("small", null, "date n/a")]; }
@@ -441,7 +473,7 @@ function viewGaps(){
         h("div.rowhead", null, h("span", null, "Underlying"), h("span", null, "Class"), h("span.r", null, sortBtn("vol", "24h elsewhere")), h("span", null, sortBtn("who", "Listed by")), h("span", null, sortBtn("age", "Gap open")), h("span", null, "Already at " + (vset.length > 1 ? "home" : VA[vset[0]]))),
         rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
           assetCell(r.a), clsTag(r.a.c), h("span.num.r", null, usd(r.vol)), vdots(r.a, pc, vset),
-          h("span.age", null, r.since ? [(r.undated ? "≥ " : "") + ageStr(D.today - r.since), h("small", null, (r.undated ? " · at least since " : " · since ") + dayStr(r.since))] : h("small", null, "listing date not published")),
+          h("span.age", null, r.since ? [(r.undated ? "≥ " : "") + ageStr(D.today - r.since), h("small", null, " · since " + dayStr(r.since))] : h("small", null, "listing date not published")),
           h("span.wrap", null, r.other.length ? r.other.map(p => h("span.tag", null, "has " + PN[p].toLowerCase())) : h("span.tag", null, "no market at all"), wrapTags(r.a)))) : h("div.empty", null, "Nothing missing for this filter.")),
       more("gaps", rows.length, lim)),
     pc === "s" && (S.cls === "all" || S.cls === "crypto") ? offGrid() : null,
@@ -465,7 +497,7 @@ function viewNew(){
       h("div.rowhead", null, h("span", null, "Listed"), h("span", null, "Venue"), h("span", null, "Underlying"), h("span", null, "Product"), h("span.r", null, "24h volume"), h("span.r", null, "Share of market"), h("span", null, "Outcome"), h("span", null, "Context")),
       rows.length ? rows.slice(0, lim).map(r => h("button.row", {on:{click: () => openAsset(r.a.k)}},
         h("span.num.small", null, h("span.lbl", null, VL[r.v] + " · " + PN[r.pc]), dayStr(r.day)), h("span", null, VL[r.v]), assetCell(r.a), h("span", null, PN[r.pc]), h("span.num.r", null, usd(r.vol)), h("span.num.r", null, pct(r.sh)), outChip(r.lab),
-        h("span.wrap", null, r.first ? h("span.tag", null, "first tracked venue") : h("span.tag", null, r.others + " others list it"), r.basis === "observed" ? h("span.tag", null, "date observed") : null, !vset.includes(r.v) && !vset.some(v => r.a.L[v] && r.a.L[v][r.pc]) ? h("span.tag", {style:"color:var(--crit-ink)"}, "gap for " + (vset.length > 1 ? "home" : VA[vset[0]])) : null))) : h("div.empty", null, "No new listings match. Widen the window or clear a filter.")),
+        h("span.wrap", null, r.first ? h("span.tag", null, "first tracked venue") : h("span.tag", null, r.others + " others list it"), r.basis === "observed" ? h("span.tag", null, "date observed") : null, !vset.includes(r.v) && !vset.some(v => r.a.L[v] && r.a.L[v][r.pc]) ? h("span.tag", {style:"color:var(--crit-ink)"}, "gap for " + (vset.length > 1 ? "Coinbase" : VA[vset[0]])) : null))) : h("div.empty", null, "No new listings match. Widen the window or clear a filter.")),
       more("news", rows.length, lim)));
 }
 
@@ -506,7 +538,7 @@ function viewTradfi(){
     body.append(h("div.grid.g4", {style:"margin-bottom:14px"},
       h("div.tile", null, h("span.k", null, "Coins with a US spot ETF"), h("span.v", null, T.etf.spot.filter(x => x.tickers.length && !["MULTI","STAKING"].includes(x.u)).length)),
       h("div.tile", null, h("span.k", null, "Coins with a European ETP"), h("span.v", null, T.etf.eu.filter(x => /^[A-Z0-9]+$/.test(x.u) && x.u !== "MULTI").length)),
-      h("div.tile", null, h("span.k", null, "Wrapped, no spot at " + (vset.length > 1 ? "home" : VA[vset[0]])), h("span.v", null, wrapMiss)),
+      h("div.tile", null, h("span.k", null, "Wrapped, no spot at " + (vset.length > 1 ? "Coinbase" : VA[vset[0]])), h("span.v", null, wrapMiss)),
       h("div.tile", null, h("span.k", null, "Top coins with no wrapper"), h("span.v", null, noWrap))));
     body.append(h("div.controls", null, search("Search coin")));
     body.append(h("section.panel.wr", null, h("div.rows", null,
@@ -612,8 +644,9 @@ function openProvider(p){
     srcLinks(p.src)]);
 }
 function openPersp(){
-  const opts = [...Object.keys(D.groups), ...VO];
-  openSheet("Compare from the seat of", h("div.pick", null, opts.map(p => h("button", {"aria-pressed": String(S.persp === p), on:{click: () => { S.persp = p; save(); closeSheet(); render(); }}}, h("span", null, perspLabel(p)), h("span.num.small.muted", null, usd(D.summary[p] ? D.summary[p].p.missed : null) + " perps missed")))));
+  const pc = S.prod === "all" ? "p" : S.prod;
+  openSheet("Compare from the seat of", h("div.pick", null, persps().map(p => { const sc = (D.home_scope || {})[p], k = sc ? sc[0] : pc, x = D.summary[p] && D.summary[p][k];
+    return h("button", {"aria-pressed": String(S.persp === p), on:{click: () => { setPersp(p); closeSheet(); render(); }}}, h("span", null, perspLabel(p)), h("span.num.small.muted", null, x ? (x.missed ? usd(x.missed) + " " : x.missed_n + " ") + PN[k].toLowerCase() + " missed" : "")); })));
 }
 
 /* ---------- shell + routing */
@@ -626,9 +659,9 @@ function shell(){
   $("tabs").replaceChildren(...VIEWS.slice(0, 5).map(([k, lab, d]) => h("a", {href:"#" + k, "aria-current": k === r ? "page" : null}, icon(d), lab === "ETFs & CFDs" ? "TradFi" : lab)));
   $("persp-lab").textContent = perspLabel(S.persp);
   const bn = $("bell-n"); bn.hidden = !n; bn.textContent = n;
-  const sel = $("persp-sel"); sel.replaceChildren(...[...Object.keys(D.groups), ...VO].map(p => h("option", {value:p, selected: p === S.persp}, perspLabel(p))));
+  const sel = $("persp-sel"); sel.replaceChildren(...persps().map(p => h("option", {value:p, selected: p === S.persp}, perspLabel(p))));
   const bad = D.venues.filter(v => !v.ok);
-  $("fresh").replaceChildren(h("span", null, "Data as of " + D.generated.replace("T", " ").slice(0, 16) + " UTC"), h("span", null, D.assets.length.toLocaleString() + " underlyings · 9 venues"), bad.length ? h("span", {style:"color:var(--crit-ink)"}, "Stale: " + bad.map(v => v.label).join(", ")) : h("span", null, "All venues fetched"));
+  $("fresh").replaceChildren(h("span", null, "Data as of " + D.generated.replace("T", " ").slice(0, 16) + " UTC"), h("span", null, D.assets.length.toLocaleString() + " underlyings · " + VO.length + " venues"), bad.length ? h("span", {style:"color:var(--crit-ink)"}, "Stale: " + bad.map(v => v.label).join(", ")) : h("span", null, "All venues fetched"));
 }
 function render(keepScroll){
   if (!D) return;
@@ -639,7 +672,7 @@ function render(keepScroll){
   if (keepScroll) window.scrollTo(0, y);
 }
 window.addEventListener("hashchange", () => { S.limit = {}; S.q = ""; closeSheet(); render(); window.scrollTo(0, 0); });
-$("persp-sel").addEventListener("change", e => { S.persp = e.target.value; save(); render(); });
+$("persp-sel").addEventListener("change", e => { setPersp(e.target.value); render(); });
 $("persp-btn").addEventListener("click", openPersp);
 $("bell").addEventListener("click", () => { location.hash = "alerts"; });
 $("sheet-x").addEventListener("click", closeSheet); $("scrim").addEventListener("click", closeSheet);
@@ -648,7 +681,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(d => {
   D = d; VO = d.venues.map(v => v.id); VL = Object.fromEntries(d.venues.map(v => [v.id, v.label]));
-  if (!d.groups[S.persp] && !VO.includes(S.persp)) S.persp = Object.keys(d.groups)[0] || VO[0];
+  d.home = (d.home || []).filter(v => VO.includes(v)); d.home_scope = d.home_scope || {};
+  if (!d.groups[S.persp] && !VO.includes(S.persp)){ S.persp = d.home[0] || VO[0]; S.prod = (d.home_scope[S.persp] || ["p"])[0]; }
+  fixProd();
+  document.documentElement.style.setProperty("--nv", VO.length);
   if (![7, 30, 90, d.window].includes(S.win)) S.win = 30;
   render();
 }).catch(e => { $("main").replaceChildren(h("div.panel", null, h("h2", null, "Could not load the listings data"), h("p", null, "data.json did not load (" + e.message + "). Run the collector (python3 -m collector.run) and reload."))); });
