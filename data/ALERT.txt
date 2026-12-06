@@ -1,8 +1,9 @@
-Listing Radar — 2026-12-05
-Baseline run: nothing to compare against yet.
+Listing Radar — 2026-12-06
+
+No relevant new listings since the previous run.
 
 GAPS for coinbase+deribit:
-- spot: 951 underlyings missing, $3.2bn/24h traded elsewhere (5.5% of tracked spot volume). Top: MNT $430.3m, RLUSD $298.9m, WBTC $241.2m, EUR $199.9m, TRX $120.4m
-- perps: 841 underlyings missing, $10.7bn/24h traded elsewhere (4.0% of tracked perps volume). Top: EVAA $1.4bn, MNT $786.9m, BTW $647.8m, MEME $272.4m, XMR $254.1m
-- futures: 245 underlyings missing, $217.2m/24h traded elsewhere (6.9% of tracked futures volume). Top: ZEC $61.7m, NEAR $30.6m, BTW $12.8m, TAO $10.8m, ANTHROPIC $10.0m
+- spot: 955 underlyings missing, $1.8bn/24h traded elsewhere (5.4% of tracked spot volume). Top: MNT $386.4m, WBTC $119.7m, RWUSD $109.1m, EUR $105.9m, TRX $82.7m
+- perps: 841 underlyings missing, $7.0bn/24h traded elsewhere (4.4% of tracked perps volume). Top: EVAA $678.6m, MNT $588.0m, CKB $561.8m, BTW $382.6m, MEME $293.3m
+- futures: 245 underlyings missing, $149.9m/24h traded elsewhere (8.4% of tracked futures volume). Top: ZEC $49.6m, NEAR $20.0m, STRK $19.9m, BTW $5.6m, TAO $5.1m
 - options: 361 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
