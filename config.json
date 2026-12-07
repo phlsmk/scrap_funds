@@ -15,5 +15,6 @@
   },
   "alert_min_volume_usd": 250000,
   "new_listing_window_days": 120,
-  "new_listing_max_age_days": 14
+  "new_listing_max_age_days": 14,
+  "alert_floor_usd": 50000
 }

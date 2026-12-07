@@ -181,7 +181,10 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
             why.append("new underlying across all tracked venues")
         if cls != "crypto":
             why.append(f"{cls} market")
-        relevant = bool(v in home or not anywhere_else or cls != "crypto" or else_vol >= min_vol or (c["vol"] or 0) >= min_vol)
+        # a market that trades next to nothing (permissionless spot deploys, mostly) is logged but not worth an alert
+        tiny = c["vol"] is not None and c["vol"] < cfg.get("alert_floor_usd", 50000)
+        relevant = bool(v in home or ((not anywhere_else or cls != "crypto") and not tiny) or else_vol >= min_vol
+                        or (c["vol"] or 0) >= min_vol)
         new.append(dict(k=a["k"], t=t, c=cls, v=v, p=p, vol=c["vol"], else_vol=else_vol, others=others, why=why, gap_for=gap_for,
                         relevant=relevant, score=(c["vol"] or 0) + else_vol + (5e7 if v in home else 0) + (1e7 if not anywhere_else else 0)))
     for sk in sorted(prev_keys - cur):
