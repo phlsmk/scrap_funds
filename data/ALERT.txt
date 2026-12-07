@@ -1,15 +1,15 @@
-Listing Radar — 2026-12-06
+Listing Radar — 2026-12-07
 
 No relevant new listings since the previous run.
 
 GAPS — Coinbase Spot:
-- spot: 966 underlyings missing, $1.8bn/24h traded elsewhere (6.0% of tracked spot volume). Top: MNT $386.4m, WBTC $119.7m, RWUSD $109.1m, TRX $82.7m, BBSOL $79.8m
+- spot: 968 underlyings missing, $1.1bn/24h traded elsewhere (5.9% of tracked spot volume). Top: RLUSD $77.2m, NVDA $65.1m, RWUSD $55.6m, TRX $51.5m, WBTC $40.3m
 
 GAPS — Deribit:
-- perps: 846 underlyings missing, $7.3bn/24h traded elsewhere (4.6% of tracked perps volume). Top: EVAA $678.6m, MNT $588.0m, CKB $561.8m, BTW $382.6m, MEME $293.3m
-- futures: 263 underlyings missing, $191.3m/24h traded elsewhere (10.7% of tracked futures volume). Top: ZEC $49.6m, NEAR $20.0m, STRK $19.9m, XAU $12.0m, DOGE $9.0m
+- perps: 846 underlyings missing, $6.8bn/24h traded elsewhere (5.9% of tracked perps volume). Top: POWER $774.0m, NAS100 $340.0m, EVAA $323.8m, AVAAI $307.6m, BTW $251.0m
+- futures: 263 underlyings missing, $249.4m/24h traded elsewhere (18.1% of tracked futures volume). Top: XAU $64.5m, ZEC $27.9m, STRK $22.0m, MNT $20.6m, XAG $19.0m
 - options: 361 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 968 underlyings missing, $20.7bn/24h traded elsewhere (13.0% of tracked perps volume). Top: STRK $1.9bn, SOXL $1.1bn, SNDK $706.9m, EVAA $678.6m, NVDA $669.4m
-- futures: 247 underlyings missing, $150.2m/24h traded elsewhere (8.4% of tracked futures volume). Top: ZEC $49.6m, NEAR $20.0m, STRK $19.9m, BTW $5.6m, TAO $5.1m
+- perps: 968 underlyings missing, $25.9bn/24h traded elsewhere (22.4% of tracked perps volume). Top: SOXL $2.2bn, STRK $2.2bn, XAU $2.1bn, SKHYNIX $1.7bn, NVDA $1.5bn
+- futures: 247 underlyings missing, $134.2m/24h traded elsewhere (9.7% of tracked futures volume). Top: ZEC $27.9m, STRK $22.0m, MNT $20.6m, NEAR $9.9m, JCT $5.6m

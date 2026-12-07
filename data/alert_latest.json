@@ -1,1 +1,1 @@
-{"date":"2026-12-06","generated":"2026-12-06T08:52:11+00:00","bootstrap":false,"new":[],"gone":[],"failed":[]}
+{"date":"2026-12-07","generated":"2026-12-07T06:20:45+00:00","bootstrap":false,"new":[{"k":"crypto:XBTC","t":"XBTC","c":"crypto","v":"hyperliquid","p":"spot","vol":2300.0,"else_vol":0,"others":[],"why":["gap for Coinbase Spot","first tracked venue with this product","new underlying across all tracked venues"],"gap_for":["coinbase"],"relevant":false}],"gone":[],"failed":[]}
