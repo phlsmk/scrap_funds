@@ -156,10 +156,15 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
     home = set(scope)
     min_vol = cfg.get("alert_min_volume_usd", 250000)
     new, gone = [], []
+    # the same market filed under another asset class since the last run is a reclassification, not a listing event
+    vpt = lambda sk: tuple(sk.split("|")[i] for i in (0, 1, 3))
+    prev_vpt, cur_vpt = {vpt(sk) for sk in prev_keys}, {vpt(sk) for sk in cur}
     for sk in sorted(cur - prev_keys):
         v, p, cls, t = sk.split("|")
-        if v not in ok_venues:
+        if v not in ok_venues or vpt(sk) in prev_vpt:
             continue
+        if v == "robinhood" and cls == "stock":
+            continue  # Robinhood equities are looked up when another venue lists the ticker; that is not a Robinhood listing
         a = assets[f"{cls}:{t}"]
         pc = PCODE[p]
         c = a["L"][v][pc]
@@ -191,6 +196,9 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         v, p, cls, t = sk.split("|")
         if v not in ok_venues:
             continue  # venue failed to fetch; absence means nothing
+        if vpt(sk) in cur_vpt:
+            ledger.get("seen", {}).pop(sk, None)
+            continue
         gone.append(dict(k=f"{cls}:{t}", t=t, c=cls, v=v, p=p))
         ledger.get("seen", {}).pop(sk, None)
     new.sort(key=lambda r: -r["score"])

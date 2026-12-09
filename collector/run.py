@@ -112,6 +112,8 @@ def main():
     print(f"normalized {len(raw)} instruments into {len(listings)} venue/product/asset listings")
     if not args.skip_dates:
         enrich.listing_dates(listings, ledger, budget=args.date_budget, deadline=t0 + args.max_minutes * 60)
+    if "robinhood" in ok_venues:
+        enrich.reclassify_equities(listings, cg_by_sym, ledger, today)
     names = enrich.robinhood_equities(listings, ledger, today) if "robinhood" in ok_venues else {}
 
     prev_keys = {"|".join(k) for k in prev_listings} if prev_listings else None
