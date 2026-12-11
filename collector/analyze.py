@@ -180,6 +180,9 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
             why.append("home venue listed it" + (" (closes a gap)" if others else " (first among tracked venues)"))
         if gap_for:
             why.append("gap for " + ", ".join(VENUE_LABEL[h] for h in gap_for))
+        have = [h for h in scope if p in scope[h] and h != v and pc in a["L"].get(h, {})]
+        if have:
+            why.append("already on " + ", ".join(VENUE_LABEL[h] for h in have))
         if not others:
             why.append("first tracked venue with this product")
         if not anywhere_else:
