@@ -1,19 +1,15 @@
-Listing Radar — 2026-12-12
+Listing Radar — 2026-12-13
 
-NEW LISTINGS (2 relevant of 2):
-- Binance spot PREDICT [crypto] vol $60.5m; elsewhere $0k on 0 venues; gap for Coinbase Spot; first tracked venue with this product
-- Lighter perp PFG [crypto] vol $176k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues
-
-DELISTED / REMOVED (1): Bybit spot XUSD
+No relevant new listings since the previous run.
 
 GAPS — Coinbase Spot:
-- spot: 968 underlyings missing, $1.2bn/24h traded elsewhere (10.4% of tracked spot volume). Top: AT $81.2m, SOXL $77.1m, PREDICT $60.5m, NVDA $57.4m, TRX $52.9m
+- spot: 968 underlyings missing, $677.6m/24h traded elsewhere (10.9% of tracked spot volume). Top: EDEN $50.1m, U $32.3m, TRX $29.2m, TRY $29.0m, MNT $20.7m
 
 GAPS — Deribit:
-- perps: 849 underlyings missing, $11.1bn/24h traded elsewhere (11.8% of tracked perps volume). Top: AT $1.3bn, BTW $1.2bn, NAS100 $666.8m, EDEN $563.7m, EVAA $531.5m
-- futures: 269 underlyings missing, $249.4m/24h traded elsewhere (29.4% of tracked futures volume). Top: XAU $86.1m, XAG $29.9m, ZEC $22.8m, BTW $16.5m, WTI $11.6m
+- perps: 849 underlyings missing, $6.9bn/24h traded elsewhere (15.8% of tracked perps volume). Top: BTW $1.1bn, RIVER $793.3m, EDEN $506.1m, AT $397.4m, POWER $297.3m
+- futures: 269 underlyings missing, $82.0m/24h traded elsewhere (22.7% of tracked futures volume). Top: BTW $16.6m, ZEC $15.4m, XAU $10.3m, NEAR $4.7m, MNT $3.6m
 - options: 365 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 971 underlyings missing, $39.0bn/24h traded elsewhere (41.5% of tracked perps volume). Top: SOXL $6.6bn, XAU $2.7bn, SNDK $2.2bn, NVDA $2.0bn, SOXS $1.5bn
-- futures: 253 underlyings missing, $102.5m/24h traded elsewhere (12.1% of tracked futures volume). Top: ZEC $22.8m, BTW $16.5m, NVDA $6.5m, SOXL $6.4m, NEAR $5.9m
+- perps: 971 underlyings missing, $11.3bn/24h traded elsewhere (25.6% of tracked perps volume). Top: BTW $1.1bn, RIVER $793.3m, EDEN $506.1m, SOXL $487.9m, AT $397.4m
+- futures: 253 underlyings missing, $65.2m/24h traded elsewhere (18.1% of tracked futures volume). Top: BTW $16.6m, ZEC $15.4m, NEAR $4.7m, MNT $3.6m, STRK $2.3m
