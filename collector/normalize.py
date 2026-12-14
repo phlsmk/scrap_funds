@@ -135,6 +135,9 @@ def classify(r, crypto_px, stock_px, stock_set):
         return "stable", up
     if up in STABLES:
         return "stable", up
+    # a derivative its venue has not categorised yet, on a ticker other venues trade as a stock and no coin uses
+    if r.get("uncat") and stock_ticker(up) in stock_set and crypto_ticker(up) not in crypto_px:
+        return "stock", stock_ticker(up)
     if up in FIAT:
         if up == "USD":  # USD/CHF style pairs: the exposure is the other currency
             q = (r.get("q") or "").upper()

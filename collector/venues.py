@@ -148,6 +148,8 @@ def okx(rates):
                 b = b[1:]  # tokenized-stock spot tickers carry an X prefix
             out.append(rec("okx", prod, s["instId"], b, q, vol, listed=int(s["listTime"]) if s.get("listTime") else None,
                            px=px, hint=hint, settle=None if it == "SPOT" else q))
+            if it != "SPOT" and not s.get("instCategory"):
+                out[-1]["uncat"] = True  # pre-open contracts are published before OKX fills in their category
     try:
         ulys = get_json(f"{base}/public/underlying?instType=OPTION")["data"][0]
     except Exception:
