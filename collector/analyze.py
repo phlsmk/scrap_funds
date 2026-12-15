@@ -156,6 +156,9 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
     home = set(scope)
     min_vol = cfg.get("alert_min_volume_usd", 250000)
     new, gone = [], []
+    recent_gone = ledger.setdefault("gone", {})
+    for sk in [sk for sk, d in recent_gone.items() if today - d > 30]:
+        del recent_gone[sk]
     # the same market filed under another asset class since the last run is a reclassification, not a listing event
     vpt = lambda sk: tuple(sk.split("|")[i] for i in (0, 1, 3))
     prev_vpt, cur_vpt = {vpt(sk) for sk in prev_keys}, {vpt(sk) for sk in cur}
@@ -168,6 +171,8 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         a = assets[f"{cls}:{t}"]
         pc = PCODE[p]
         c = a["L"][v][pc]
+        if p == "spot" and c["src"] == 1 and today - recent_gone.get(sk, -99) <= 14:
+            continue  # back within two weeks of a removal the CoinGecko mirror reported: it was never gone
         if c["ld"] and today - c["ld"] > cfg.get("new_listing_max_age_days", 14):
             continue  # an old market that only now trades enough to count is not a new listing
         others = [o for o in a["L"] if o != v and pc in a["L"][o]]
@@ -203,6 +208,7 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
             ledger.get("seen", {}).pop(sk, None)
             continue
         gone.append(dict(k=f"{cls}:{t}", t=t, c=cls, v=v, p=p))
+        recent_gone[sk] = today
         ledger.get("seen", {}).pop(sk, None)
     new.sort(key=lambda r: -r["score"])
     return dict(new=new, gone=gone, bootstrap=False)

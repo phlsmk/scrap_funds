@@ -109,6 +109,17 @@ def main():
         if key[0] not in ok_venues and key[0] in status and key not in listings:
             listings[key] = dict(v=key[0], p=key[1], cls=key[2], t=key[3], vol=c[0], oi=c[1], listed=(c[2] * 86400000) if c[2] else None,
                                  n=1, px=None, raw=[], src="stale", name=None)
+    # a spot venue read through CoinGecko's paged mirror can lose a pair for one run; such a market has to be missing
+    # on two runs in a row before it counts as removed
+    miss = ledger.setdefault("miss", {})
+    for key, c in prev_listings.items():
+        sk = "|".join(key)
+        if key not in listings and key[0] in ok_venues and key[1] == "spot" and c[4] == 1 and sk not in miss:
+            miss[sk] = today
+            listings[key] = dict(v=key[0], p=key[1], cls=key[2], t=key[3], vol=c[0], oi=c[1], listed=(c[2] * 86400000) if c[2] else None,
+                                 n=1, px=None, raw=[], src="coingecko", name="carried", bd=c[9] if len(c) > 9 else [])
+        elif key in listings or key[0] in ok_venues:
+            miss.pop(sk, None)
     print(f"normalized {len(raw)} instruments into {len(listings)} venue/product/asset listings")
     if not args.skip_dates:
         enrich.listing_dates(listings, ledger, budget=args.date_budget, deadline=t0 + args.max_minutes * 60)

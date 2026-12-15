@@ -97,23 +97,30 @@ def _cg_derivs(venue, cg_id):
 
 
 # ---------------------------------------------------------------- Bybit (via CoinGecko; Bybit's API geo-blocks US hosts)
-def bybit(rates, spot_pages=9):
+def bybit(rates, spot_pages=9, passes=2):
     out = _cg_derivs("bybit", "bybit")
-    for page in range(1, spot_pages + 1):
-        try:
-            d = get_json(f"https://api.coingecko.com/api/v3/exchanges/bybit_spot/tickers?page={page}&order=volume_desc", min_gap=7, retries=5)
-        except Exception:
-            break
-        rows = d.get("tickers", [])
-        for x in rows:
-            cid = x.get("coin_id") or ""
-            hint = "stock" if cid.endswith("-xstock") or "tokenized-stock" in cid or cid.endswith("-ondo-tokenized") else None
-            cv = x.get("converted_volume") or {}
-            cl = x.get("converted_last") or {}
-            out.append(rec("bybit", "spot", x["base"] + x["target"], x["base"], x["target"], f(cv.get("usd"), None),
-                           px=f(cl.get("usd"), None), hint=hint, name=cid, src="coingecko"))
-        if len(rows) < 100:
-            break
+    # CoinGecko pages the tickers by volume, which moves while the pages are being read: a pair that crosses a page
+    # boundary between two requests is skipped and another comes twice. Read the pages twice and keep each pair once.
+    got = set()
+    for _ in range(passes):
+        for page in range(1, spot_pages + 1):
+            try:
+                d = get_json(f"https://api.coingecko.com/api/v3/exchanges/bybit_spot/tickers?page={page}&order=volume_desc", min_gap=7, retries=5)
+            except Exception:
+                break
+            rows = d.get("tickers", [])
+            for x in rows:
+                if (x["base"], x["target"]) in got:
+                    continue
+                got.add((x["base"], x["target"]))
+                cid = x.get("coin_id") or ""
+                hint = "stock" if cid.endswith("-xstock") or "tokenized-stock" in cid or cid.endswith("-ondo-tokenized") else None
+                cv = x.get("converted_volume") or {}
+                cl = x.get("converted_last") or {}
+                out.append(rec("bybit", "spot", x["base"] + x["target"], x["base"], x["target"], f(cv.get("usd"), None),
+                               px=f(cl.get("usd"), None), hint=hint, name=cid, src="coingecko"))
+            if len(rows) < 100:
+                break
     return out
 
 
