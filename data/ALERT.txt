@@ -1,20 +1,19 @@
-Listing Radar — 2026-12-14
+Listing Radar — 2026-12-15
 
-NEW LISTINGS (5 relevant of 5):
-- OKX perp KBLAMINATES [stock] vol n/a; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
-- OKX perp BYD [stock] vol n/a; elsewhere $3.0m on 2 venues; gap for Deribit, Coinbase CDE; stock market
-- Hyperliquid perp KRE [stock] vol $305k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
-- OKX perp NIO [stock] vol n/a; elsewhere $299k on 2 venues; gap for Deribit, Coinbase CDE; stock market
-- OKX perp LENOVO [stock] vol n/a; elsewhere $32k on 1 venues; gap for Deribit, Coinbase CDE; stock market
+NEW LISTINGS (2 relevant of 4):
+- Bybit spot DATA [crypto] vol $5.3m; elsewhere $3.3m on 2 venues; already on Coinbase Spot
+- Bybit spot USDG [stable] vol $1.1m; elsewhere $6.1m on 3 venues; gap for Coinbase Spot; stable market
+
+DELISTED / REMOVED (5): OKX perp PNUT, OKX spot NAVX, OKX spot RVN, OKX spot SD, OKX spot ZKJ
 
 GAPS — Coinbase Spot:
-- spot: 969 underlyings missing, $731.1m/24h traded elsewhere (10.3% of tracked spot volume). Top: INIT $63.0m, EDEN $62.1m, AT $39.9m, NVDA $31.8m, TRX $28.4m
+- spot: 971 underlyings missing, $1.3bn/24h traded elsewhere (9.4% of tracked spot volume). Top: EDEN $101.0m, INIT $66.7m, RLUSD $63.1m, NVDA $58.0m, U $51.4m
 
 GAPS — Deribit:
-- perps: 850 underlyings missing, $7.2bn/24h traded elsewhere (12.7% of tracked perps volume). Top: EDEN $821.0m, INIT $629.5m, BTW $621.5m, AT $409.7m, RIVER $342.7m
-- futures: 269 underlyings missing, $111.9m/24h traded elsewhere (26.8% of tracked futures volume). Top: XAU $39.6m, XAG $9.8m, BTW $8.9m, ZEC $7.1m, WTI $4.3m
+- perps: 851 underlyings missing, $10.0bn/24h traded elsewhere (9.1% of tracked perps volume). Top: EDEN $1.4bn, O $469.9m, SP500 $449.6m, INIT $427.7m, NAS100 $400.6m
+- futures: 269 underlyings missing, $242.7m/24h traded elsewhere (29.4% of tracked futures volume). Top: XAU $79.0m, XAG $39.7m, ZEC $19.2m, ANTHROPIC $9.2m, NEAR $8.7m
 - options: 366 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 972 underlyings missing, $16.9bn/24h traded elsewhere (29.6% of tracked perps volume). Top: SOXL $1.5bn, XAU $895.1m, SKHYNIX $839.4m, EDEN $821.0m, INIT $629.5m
-- futures: 253 underlyings missing, $50.0m/24h traded elsewhere (12.0% of tracked futures volume). Top: BTW $8.9m, ZEC $7.1m, NEAR $3.9m, NVDA $3.6m, SOXL $3.2m
+- perps: 973 underlyings missing, $40.9bn/24h traded elsewhere (37.1% of tracked perps volume). Top: SOXL $5.6bn, ANTHROPIC $2.8bn, XAU $2.7bn, SNDK $2.5bn, SKHYNIX $1.9bn
+- futures: 253 underlyings missing, $98.6m/24h traded elsewhere (11.9% of tracked futures volume). Top: ZEC $19.2m, ANTHROPIC $9.2m, NEAR $8.7m, BTW $8.5m, STRK $7.4m
