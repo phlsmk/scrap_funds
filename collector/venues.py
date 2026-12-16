@@ -284,6 +284,8 @@ def cde(rates):
             continue
         root = d.get("contract_root_unit") or ""
         t, hint = CB_ROOT.get(root, (root, CB_TYPE.get(d.get("futures_asset_type"))))
+        if root not in CB_ROOT and hint and root.startswith("CDE") and len(root) > 3:
+            t = root[3:]  # non-crypto roots carry the exchange prefix: CDEMU is the Micron contract
         perp = "perp" in (d.get("group_description") or "").lower() or "perp" in (s.get("display_name") or "").lower()
         out.append(rec("cde", "perp" if perp else "future", s["product_id"], t, "USD",
                        f(s.get("approximate_quote_24h_volume"), None),
