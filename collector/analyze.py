@@ -162,12 +162,19 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
     # the same market filed under another asset class since the last run is a reclassification, not a listing event
     vpt = lambda sk: tuple(sk.split("|")[i] for i in (0, 1, 3))
     prev_vpt, cur_vpt = {vpt(sk) for sk in prev_keys}, {vpt(sk) for sk in cur}
+
+    def renamed(v, p, t, keys):
+        """A tokenised stock whose trailing X is dropped once another venue lists the plain ticker (COPX to COP), or back."""
+        return f"{v}|{p}|stock|{t}X" in keys or (t.endswith("X") and f"{v}|{p}|stock|{t[:-1]}" in keys)
+
     for sk in sorted(cur - prev_keys):
         v, p, cls, t = sk.split("|")
         if v not in ok_venues or vpt(sk) in prev_vpt:
             continue
         if v == "robinhood" and cls == "stock":
             continue  # Robinhood equities are looked up when another venue lists the ticker; that is not a Robinhood listing
+        if cls == "stock" and renamed(v, p, t, prev_keys):
+            continue
         a = assets[f"{cls}:{t}"]
         pc = PCODE[p]
         c = a["L"][v][pc]
@@ -204,8 +211,8 @@ def detect_changes(prev_keys, listings, ok_venues, assets, today, ledger, cfg):
         v, p, cls, t = sk.split("|")
         if v not in ok_venues:
             continue  # venue failed to fetch; absence means nothing
-        if vpt(sk) in cur_vpt:
-            ledger.get("seen", {}).pop(sk, None)
+        if vpt(sk) in cur_vpt or (cls == "stock" and (v == "robinhood" or renamed(v, p, t, cur))):
+            ledger.get("seen", {}).pop(sk, None)  # reclassified, renamed, or a Robinhood lookup that is no longer made
             continue
         gone.append(dict(k=f"{cls}:{t}", t=t, c=cls, v=v, p=p))
         recent_gone[sk] = today
