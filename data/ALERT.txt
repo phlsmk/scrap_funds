@@ -1,44 +1,31 @@
-Listing Radar — 2026-12-16
+Listing Radar — 2026-12-17
 
-NOTE (checked against Coinbase's API): Coinbase CDE has launched 57 single-stock and ETF perpetual-style futures (listing time 2026-12-13 14:00 UTC, trading now). This is a real launch, not a data artifact. Only the 25 with the most volume elsewhere are itemised below. All 57: AAPL, ABBV, AMAT, AMD, AMGN, AMZN, AVGO, BA, BAC, BKNG, BRKB, CAT, COP, COST, CRM, CSCO, CVX, DIS, GOOGL, HD, IBM, INTC, JNJ, JPM, KO, LLY, LMT, MA, MCD, META, MRK, MRVL, MSFT, MU, NEM, NFLX, NVDA, ORCL, PANW, PEP, PFE, PG, PLD, PLTR, QCOM, QQQ, SBUX, SNDK, SPACEX, SPY, TSLA, TXN, UNH, V, VZ, WMT, XOM. Not a perp on any other tracked venue: COP, NEM, PLD, SBUX, VZ.
+NEW LISTINGS (14 relevant of 17):
+- Deribit perp TQQQ [stock] vol $199k; elsewhere $235.6m on 5 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp SQQQ [stock] vol $2k; elsewhere $135.1m on 3 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp NATGAS [commodity] vol $458k; elsewhere $91.4m on 5 venues; home venue listed it (closes a gap); gap for Coinbase CDE; commodity market
+- Deribit perp IREN [stock] vol $93k; elsewhere $53.8m on 5 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp AXTI [stock] vol $481k; elsewhere $25.2m on 3 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp COHR [stock] vol $28k; elsewhere $24.9m on 4 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp PANW [stock] vol $114k; elsewhere $13.4m on 5 venues; home venue listed it (closes a gap); already on Coinbase CDE; stock market
+- Deribit perp QCOM [stock] vol $381k; elsewhere $12.4m on 6 venues; home venue listed it (closes a gap); already on Coinbase CDE; stock market
+- Deribit perp NET [stock] vol $53k; elsewhere $8.4m on 5 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Deribit perp CRWD [stock] vol $119k; elsewhere $7.4m on 4 venues; home venue listed it (closes a gap); gap for Coinbase CDE; stock market
+- Bybit perp XPD [commodity] vol $137k; elsewhere $22.2m on 4 venues; gap for Deribit, Coinbase CDE; commodity market
+- Bybit perp XPT [commodity] vol $199k; elsewhere $20.6m on 4 venues; gap for Deribit, Coinbase CDE; commodity market
+- Bybit perp COPPER [commodity] vol $54k; elsewhere $18.2m on 5 venues; gap for Deribit, Coinbase CDE; commodity market
+- Hyperliquid perp U [stable] vol $228k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stable market
 
-NEW LISTINGS (64 relevant of 70):
-- Coinbase CDE perp SNDK [stock] vol $1.6m; elsewhere $2.4bn on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp NVDA [stock] vol $2.3m; elsewhere $2.2bn on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp MU [stock] vol $5.0m; elsewhere $1.3bn on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp QQQ [stock] vol $57k; elsewhere $683.1m on 6 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp SPACEX [stock] vol $2.6m; elsewhere $493.9m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp SPY [stock] vol $29k; elsewhere $299.1m on 6 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp GOOGL [stock] vol $81k; elsewhere $284.6m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp TSLA [stock] vol $89k; elsewhere $263.9m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp ORCL [stock] vol $2.4m; elsewhere $193.7m on 6 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp INTC [stock] vol $1.5m; elsewhere $171.4m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp AMD [stock] vol $1.1m; elsewhere $152.3m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp AAPL [stock] vol $76k; elsewhere $136.4m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp META [stock] vol $2.5m; elsewhere $115.4m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp MRVL [stock] vol $163k; elsewhere $114.7m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp AVGO [stock] vol $2.6m; elsewhere $72.9m on 6 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp AMZN [stock] vol $186k; elsewhere $66.1m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp MSFT [stock] vol $52k; elsewhere $58.6m on 6 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp PLTR [stock] vol $100k; elsewhere $36.3m on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Coinbase CDE perp PANW [stock] vol $41k; elsewhere $12.5m on 4 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp QCOM [stock] vol $26k; elsewhere $11.3m on 5 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp NFLX [stock] vol $299k; elsewhere $9.2m on 5 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp LLY [stock] vol $17k; elsewhere $7.9m on 4 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp AMAT [stock] vol $200k; elsewhere $5.7m on 4 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp IBM [stock] vol $45k; elsewhere $4.9m on 5 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-- Coinbase CDE perp DIS [stock] vol $72k; elsewhere $4.5m on 3 venues; home venue listed it (closes a gap); gap for Deribit; stock market
-
-DELISTED / REMOVED (5): Binance perp HEI, Binance perp MOVR, Bybit spot GAIB, Bybit spot MAJOR, Bybit spot ZIL
+DELISTED / REMOVED (2): Binance spot PNUT, Bybit perp LYN
 
 GAPS — Coinbase Spot:
-- spot: 981 underlyings missing, $1.3bn/24h traded elsewhere (8.6% of tracked spot volume). Top: NVDA $73.0m, EDEN $71.1m, RLUSD $66.4m, TRY $54.1m, TRX $52.6m
+- spot: 983 underlyings missing, $1.2bn/24h traded elsewhere (8.0% of tracked spot volume). Top: RLUSD $71.7m, NVDA $63.4m, TRX $54.6m, SOXL $52.3m, EDEN $40.6m
 
 GAPS — Deribit:
-- perps: 856 underlyings missing, $9.8bn/24h traded elsewhere (8.2% of tracked perps volume). Top: EDEN $1.1bn, SP500 $558.3m, NAS100 $518.2m, FRAX $400.2m, O $365.3m
-- futures: 269 underlyings missing, $234.8m/24h traded elsewhere (23.0% of tracked futures volume). Top: XAU $67.4m, XAG $30.7m, ZEC $25.1m, STRK $13.5m, ANTHROPIC $9.9m
-- options: 370 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
+- perps: 847 underlyings missing, $9.1bn/24h traded elsewhere (7.2% of tracked perps volume). Top: POWER $591.5m, SP500 $589.0m, NAS100 $574.6m, FRAX $441.9m, EDEN $416.5m
+- futures: 269 underlyings missing, $268.6m/24h traded elsewhere (25.3% of tracked futures volume). Top: XAU $93.0m, XAG $33.2m, ZEC $22.4m, BTW $9.3m, NEAR $8.3m
+- options: 371 underlyings missing (no volume published for them). Includes: BNB, DOGE, COMP, MU, CRCL
 
 GAPS — Coinbase CDE:
-- perps: 921 underlyings missing, $31.5bn/24h traded elsewhere (26.4% of tracked perps volume). Top: SOXL $5.4bn, ANTHROPIC $3.0bn, XAU $2.4bn, SKHYNIX $2.0bn, SOXS $1.4bn
-- futures: 253 underlyings missing, $111.9m/24h traded elsewhere (11.0% of tracked futures volume). Top: ZEC $25.1m, STRK $13.5m, ANTHROPIC $9.9m, BTW $7.6m, NEAR $7.0m
+- perps: 922 underlyings missing, $31.5bn/24h traded elsewhere (25.0% of tracked perps volume). Top: SOXL $6.3bn, XAU $2.8bn, ANTHROPIC $2.5bn, SKHYNIX $1.8bn, SOXS $1.6bn
+- futures: 253 underlyings missing, $118.2m/24h traded elsewhere (11.1% of tracked futures volume). Top: ZEC $22.4m, BTW $9.3m, NEAR $8.3m, MNT $8.0m, ANTHROPIC $7.3m
