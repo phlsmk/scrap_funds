@@ -184,6 +184,19 @@ def build(raw, cg_coins):
             cg_by_sym[s] = c
             if c.get("current_price"):
                 crypto_px[s] = c["current_price"]
+    # CoinGecko sometimes matches a coin's contract to a company with the same ticker (COMP perps to Compass, not
+    # Compound). When no venue's own API calls the ticker a stock and at least two of them list it, unlabelled, at the
+    # same price, the mirror's stock label is dropped.
+    api_stock = {stock_ticker(r["t"]) for r in raw if r["src"] != "coingecko" and r["hint"] == "stock"}
+    api_plain = {}
+    for r in raw:
+        if r["src"] == "api" and r["hint"] is None and r["px"] and not r["ctx"]:
+            api_plain.setdefault(r["t"].upper(), {}).setdefault(r["v"], r["px"])
+    for r in raw:
+        if r["src"] == "coingecko" and r["hint"] == "stock" and r["px"] and stock_ticker(r["t"]) not in api_stock:
+            same = [v for v, p in api_plain.get(r["t"].upper(), {}).items() if abs(r["px"] / p - 1) < 0.03]
+            if len(same) >= 2:
+                r["hint"] = None
     # stock references from venues that label asset class themselves
     stock_px_all = defaultdict(list)
     for r in raw:
