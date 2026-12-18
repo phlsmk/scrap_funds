@@ -93,6 +93,8 @@ def _cg_derivs(venue, cg_id):
                        x.get("target"), f(cv.get("usd"), None), f(x.get("open_interest_usd"), None), px=f(cl.get("usd"), None),
                        hint=hint, name=(rwa or x.get("coin_id")), src="coingecko",
                        settle=(x.get("target") if x.get("target") not in (None, "", "USD") else x["base"])))
+        if not rwa and not x.get("coin_id"):
+            out[-1]["uncat"] = True  # CoinGecko has matched the contract to neither a coin nor a real-world asset
     return out
 
 

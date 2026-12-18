@@ -47,7 +47,7 @@ CRYPTO_ALIAS = {"XBT": "BTC", "XDG": "DOGE", "LUNA2": "LUNA", "BCHABC": "BCH", "
 LIGHTER_SI = {"si3": "commodity", "si4": "fx", "si5": "stock", "si6": "stock"}
 # markets no venue metadata labels; checked by hand
 FORCE = {"FOXCONN": "stock", "HK1888": "stock", "ASE": "stock", "SENSETIME": "stock", "LONGXIA": "stock",
-         "NIULAI": "stock", "ANTA": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
+         "NIULAI": "stock", "ANTA": "stock", "TSMC": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
          "BTCDOM": "crypto", "COIN50": "crypto"}
 CLASSES = ["crypto", "stock", "commodity", "fx", "stable"]
 USD_LIKE = {"USDT", "USDC"}
@@ -135,7 +135,8 @@ def classify(r, crypto_px, stock_px, stock_set):
         return "stable", up
     if up in STABLES:
         return "stable", up
-    # a derivative its venue has not categorised yet, on a ticker other venues trade as a stock and no coin uses
+    # a derivative its venue (or the CoinGecko mirror) has not categorised, on a ticker other venues trade as a stock
+    # and no coin uses
     if r.get("uncat") and stock_ticker(up) in stock_set and crypto_ticker(up) not in crypto_px:
         return "stock", stock_ticker(up)
     if up in FIAT:
