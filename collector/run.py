@@ -112,9 +112,11 @@ def main():
     # a spot venue read through CoinGecko's paged mirror can lose a pair for one run; such a market has to be missing
     # on two runs in a row before it counts as removed
     miss = ledger.setdefault("miss", {})
+    now_vpt = {(k[0], k[1], k[3]) for k in listings}  # a market now filed under another asset class is not missing
     for key, c in prev_listings.items():
         sk = "|".join(key)
-        if key not in listings and key[0] in ok_venues and key[1] == "spot" and c[4] == 1 and sk not in miss:
+        if (key not in listings and key[0] in ok_venues and key[1] == "spot" and c[4] == 1 and sk not in miss
+                and (key[0], key[1], key[3]) not in now_vpt):
             miss[sk] = today
             listings[key] = dict(v=key[0], p=key[1], cls=key[2], t=key[3], vol=c[0], oi=c[1], listed=(c[2] * 86400000) if c[2] else None,
                                  n=1, px=None, raw=[], src="coingecko", name="carried", bd=c[9] if len(c) > 9 else [])
