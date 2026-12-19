@@ -1,26 +1,23 @@
-Listing Radar — 2026-12-18
+Listing Radar — 2026-12-19
 
-NEW LISTINGS (9 relevant of 14):
-- Coinbase CDE perp ANTHROPIC [stock] vol $1.6m; elsewhere $2.0bn on 7 venues; home venue listed it (closes a gap); already on Deribit; stock market
-- Bybit perp NATGAS [commodity] vol $162k; elsewhere $130.5m on 6 venues; gap for Coinbase CDE; already on Deribit; commodity market
-- Binance perp TSMC [stock] vol $381k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
-- OKX future XPT [commodity] vol $8k; elsewhere $2.7m on 1 venues; gap for Deribit; already on Coinbase CDE; commodity market
-- OKX future COPPER [commodity] vol $17k; elsewhere $1.4m on 1 venues; gap for Deribit; already on Coinbase CDE; commodity market
-- Robinhood spot CRO [crypto] vol n/a; elsewhere $1.2m on 3 venues; already on Coinbase Spot
-- Binance perp JD [stock] vol $434k; elsewhere $704k on 2 venues; gap for Deribit, Coinbase CDE; stock market
-- Binance perp RBLX [stock] vol $409k; elsewhere $216k on 2 venues; gap for Deribit, Coinbase CDE; stock market
-- Binance perp IVV [stock] vol $522k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
+NEW LISTINGS (6 relevant of 7):
+- Bybit perp STRC [stock] vol $37k; elsewhere $8.9m on 4 venues; gap for Deribit, Coinbase CDE; stock market
+- Binance perp JPY [fx] vol $575k; elsewhere $4.7m on 3 venues; gap for Deribit, Coinbase CDE; fx market
+- Binance perp EUR [fx] vol $449k; elsewhere $4.3m on 4 venues; gap for Deribit, Coinbase CDE; fx market
+- Binance perp GBP [fx] vol $291k; elsewhere $734k on 4 venues; gap for Deribit, Coinbase CDE; fx market
+- Binance perp FTNT [stock] vol $714k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
+- Bybit perp IVV [stock] vol $25k; elsewhere $272k on 1 venues; gap for Deribit, Coinbase CDE; stock market
 
-DELISTED / REMOVED (11): Binance perp PNUT, Bybit perp AEON, Bybit perp AIOZ, Bybit perp PNUT, Bybit perp SOPH, Bybit perp SOSO, Deribit perp PNUT, Hyperliquid perp PNUT, Hyperliquid spot CRCL, Lighter perp ASELS, Lighter perp TUR30
+DELISTED / REMOVED (3): Binance perp GUA, Binance perp LYN, Hyperliquid perp ANSEM
 
 GAPS — Coinbase Spot:
-- spot: 987 underlyings missing, $1.3bn/24h traded elsewhere (7.9% of tracked spot volume). Top: RLUSD $133.0m, NVDA $84.0m, U $80.3m, SOXL $64.3m, TRX $48.3m
+- spot: 987 underlyings missing, $1.2bn/24h traded elsewhere (8.1% of tracked spot volume). Top: RLUSD $75.1m, EDEN $69.9m, U $65.0m, MMT $61.5m, NVDA $54.1m
 
 GAPS — Deribit:
-- perps: 844 underlyings missing, $9.4bn/24h traded elsewhere (7.4% of tracked perps volume). Top: INIT $595.3m, NAS100 $594.7m, NOT $439.0m, SP500 $389.7m, O $367.5m
-- futures: 270 underlyings missing, $309.0m/24h traded elsewhere (30.2% of tracked futures volume). Top: XAU $72.0m, MNT $53.9m, XAG $31.7m, ZEC $19.2m, WTI $13.0m
+- perps: 843 underlyings missing, $8.5bn/24h traded elsewhere (7.1% of tracked perps volume). Top: EDEN $656.5m, NAS100 $633.8m, INIT $500.2m, RIVER $491.6m, LISTA $422.6m
+- futures: 270 underlyings missing, $215.5m/24h traded elsewhere (21.8% of tracked futures volume). Top: XAU $48.5m, ANTHROPIC $19.7m, ZEC $19.2m, XAG $18.1m, NEAR $8.5m
 - options: 372 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 917 underlyings missing, $30.6bn/24h traded elsewhere (24.2% of tracked perps volume). Top: SOXL $7.0bn, XAU $2.4bn, SKHYNIX $2.4bn, SOXS $1.3bn, KORU $818.5m
-- futures: 254 underlyings missing, $171.5m/24h traded elsewhere (16.8% of tracked futures volume). Top: MNT $53.9m, ZEC $19.2m, STRK $10.5m, ANTHROPIC $9.2m, NVDA $7.1m
+- perps: 916 underlyings missing, $23.4bn/24h traded elsewhere (19.7% of tracked perps volume). Top: SOXL $5.9bn, XAU $1.6bn, SKHYNIX $930.5m, SOXS $798.7m, EDEN $656.5m
+- futures: 254 underlyings missing, $122.5m/24h traded elsewhere (12.4% of tracked futures volume). Top: ANTHROPIC $19.7m, ZEC $19.2m, NEAR $8.5m, NVDA $8.3m, STRK $6.0m
