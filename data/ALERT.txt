@@ -1,15 +1,15 @@
-Listing Radar — 2026-12-20
+Listing Radar — 2026-12-21
 
 No relevant new listings since the previous run.
 
 GAPS — Coinbase Spot:
-- spot: 988 underlyings missing, $715.8m/24h traded elsewhere (9.9% of tracked spot volume). Top: MMT $118.3m, INIT $63.2m, RLUSD $47.5m, U $40.6m, EDEN $34.5m
+- spot: 991 underlyings missing, $673.9m/24h traded elsewhere (8.0% of tracked spot volume). Top: TRX $36.7m, RESOLV $35.2m, U $32.8m, TRY $26.8m, INIT $25.3m
 
 GAPS — Deribit:
-- perps: 843 underlyings missing, $6.6bn/24h traded elsewhere (11.8% of tracked perps volume). Top: INIT $1.3bn, MMT $1.0bn, BTW $378.0m, EDEN $315.4m, RIVER $299.0m
-- futures: 270 underlyings missing, $86.9m/24h traded elsewhere (19.3% of tracked futures volume). Top: BTW $12.3m, ZEC $11.7m, STRK $6.3m, XAU $5.4m, ENA $5.2m
+- perps: 843 underlyings missing, $7.4bn/24h traded elsewhere (9.5% of tracked perps volume). Top: BTW $1.2bn, SKYAI $678.4m, NAS100 $391.4m, INIT $364.0m, USELESS $263.1m
+- futures: 270 underlyings missing, $156.1m/24h traded elsewhere (25.4% of tracked futures volume). Top: XAU $30.0m, BTW $24.9m, ZEC $15.2m, XAG $11.2m, STRK $10.5m
 - options: 372 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 916 underlyings missing, $10.4bn/24h traded elsewhere (18.6% of tracked perps volume). Top: INIT $1.3bn, MMT $1.0bn, WLD $454.7m, BTW $378.0m, SOXL $339.8m
-- futures: 254 underlyings missing, $71.1m/24h traded elsewhere (15.8% of tracked futures volume). Top: BTW $12.3m, ZEC $11.7m, STRK $6.3m, ENA $5.2m, NEAR $4.1m
+- perps: 916 underlyings missing, $16.0bn/24h traded elsewhere (20.5% of tracked perps volume). Top: SOXL $1.8bn, BTW $1.2bn, XAU $916.4m, SKHYNIX $841.8m, STRK $805.2m
+- futures: 254 underlyings missing, $100.6m/24h traded elsewhere (16.4% of tracked futures volume). Top: BTW $24.9m, ZEC $15.2m, STRK $10.5m, ONDO $6.5m, NEAR $5.2m
