@@ -1,15 +1,19 @@
-Listing Radar — 2026-12-21
+Listing Radar — 2026-12-22
 
-No relevant new listings since the previous run.
+NEW LISTINGS (2 relevant of 9):
+- OKX perp CAT [stock] vol $549k; elsewhere $811k on 3 venues; gap for Deribit; already on Coinbase CDE; stock market
+- OKX perp VT [stock] vol $304k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
+
+DELISTED / REMOVED (4): Binance spot GLMR, Binance spot GNS, Binance spot HEI, Binance spot MOVR
 
 GAPS — Coinbase Spot:
-- spot: 991 underlyings missing, $673.9m/24h traded elsewhere (8.0% of tracked spot volume). Top: TRX $36.7m, RESOLV $35.2m, U $32.8m, TRY $26.8m, INIT $25.3m
+- spot: 990 underlyings missing, $988.0m/24h traded elsewhere (8.0% of tracked spot volume). Top: U $71.9m, RLUSD $55.0m, INIT $48.1m, SOXL $47.9m, NVDA $44.5m
 
 GAPS — Deribit:
-- perps: 843 underlyings missing, $7.4bn/24h traded elsewhere (9.5% of tracked perps volume). Top: BTW $1.2bn, SKYAI $678.4m, NAS100 $391.4m, INIT $364.0m, USELESS $263.1m
-- futures: 270 underlyings missing, $156.1m/24h traded elsewhere (25.4% of tracked futures volume). Top: XAU $30.0m, BTW $24.9m, ZEC $15.2m, XAG $11.2m, STRK $10.5m
+- perps: 845 underlyings missing, $9.7bn/24h traded elsewhere (9.5% of tracked perps volume). Top: HOME $1.7bn, INIT $891.9m, BTW $774.2m, SKYAI $429.8m, NAS100 $415.1m
+- futures: 270 underlyings missing, $220.0m/24h traded elsewhere (24.6% of tracked futures volume). Top: XAU $53.1m, XAG $18.8m, BTW $17.6m, ANTHROPIC $16.2m, ZEC $15.3m
 - options: 372 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 916 underlyings missing, $16.0bn/24h traded elsewhere (20.5% of tracked perps volume). Top: SOXL $1.8bn, BTW $1.2bn, XAU $916.4m, SKHYNIX $841.8m, STRK $805.2m
-- futures: 254 underlyings missing, $100.6m/24h traded elsewhere (16.4% of tracked futures volume). Top: BTW $24.9m, ZEC $15.2m, STRK $10.5m, ONDO $6.5m, NEAR $5.2m
+- perps: 918 underlyings missing, $25.1bn/24h traded elsewhere (24.6% of tracked perps volume). Top: SOXL $5.7bn, XAU $2.0bn, HOME $1.7bn, SKHYNIX $1.2bn, INIT $891.9m
+- futures: 254 underlyings missing, $119.8m/24h traded elsewhere (13.4% of tracked futures volume). Top: BTW $17.6m, ANTHROPIC $16.2m, ZEC $15.3m, ONDO $12.4m, HOME $7.6m
