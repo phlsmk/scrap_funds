@@ -47,7 +47,7 @@ CRYPTO_ALIAS = {"XBT": "BTC", "XDG": "DOGE", "LUNA2": "LUNA", "BCHABC": "BCH", "
 LIGHTER_SI = {"si3": "commodity", "si4": "fx", "si5": "stock", "si6": "stock"}
 # markets no venue metadata labels; checked by hand
 FORCE = {"FOXCONN": "stock", "HK1888": "stock", "ASE": "stock", "SENSETIME": "stock", "LONGXIA": "stock",
-         "NIULAI": "stock", "ANTA": "stock", "TSMC": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
+         "NIULAI": "stock", "ANTA": "stock", "TSMC": "stock", "DEEPSEEK": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
          "BTCDOM": "crypto", "COIN50": "crypto"}
 CLASSES = ["crypto", "stock", "commodity", "fx", "stable"]
 USD_LIKE = {"USDT", "USDC"}
