@@ -1,6 +1,14 @@
 /* Punt — design tokens and components.
    Ink surfaces, cream type, lime for long / up, coral for short / down. */
 
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('../fonts/bricolage-grotesque-latin.woff2') format('woff2');
+}
+
 :root {
   --ink-0: #09080c;
   --ink-1: #0f0e14;
@@ -10,7 +18,7 @@
   --cream: #f5f1e8;
   --text: #f5f1e8;
   --text-2: #a6a1b2;
-  --text-3: #6f6a7c;
+  --text-3: #8f8a9d;
   --lime: #c9f25c;
   --lime-ink: #141a02;
   --lime-soft: rgba(201, 242, 92, 0.13);
@@ -119,7 +127,8 @@ input {
   outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
-.sheet:focus {
+.sheet:focus,
+.page:focus {
   outline: none;
 }
 
@@ -228,7 +237,6 @@ input {
 @keyframes rise {
   from {
     transform: translateY(8px);
-    filter: blur(6px);
     opacity: 0;
   }
 }
@@ -868,11 +876,20 @@ button.wallet:active {
   font-size: 16px;
   color: var(--text);
 }
+.search input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
 .search input::placeholder {
   color: var(--text-3);
 }
 .search:focus-within {
-  box-shadow: var(--edge-strong);
+  box-shadow: 0 0 0 1.5px var(--lime);
 }
 
 .chips {
@@ -959,12 +976,18 @@ button.wallet:active {
   font-size: 16px;
 }
 .row-sub {
+  display: block;
   color: var(--text-2);
   font-size: 13.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 1px;
+}
+.row-sub.wrap {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
 }
 .row-end {
   text-align: right;
@@ -982,6 +1005,7 @@ button.wallet:active {
   color: var(--text-2);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------- market detail */
@@ -1160,6 +1184,7 @@ button.wallet:active {
   color: var(--text-3);
   font-size: 13px;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
 .cta {
@@ -1214,7 +1239,7 @@ button.wallet:active {
 }
 .pos-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
   padding-top: 12px;
@@ -1225,6 +1250,32 @@ button.wallet:active {
   color: var(--text-3);
   font-size: 12px;
   margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 374px) {
+  .pos-grid span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .pos-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .pos-grid div,
+  .pos-grid div:last-child,
+  .pos-grid div:nth-child(2) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: left;
+  }
+  .pos-grid small {
+    margin: 0;
+  }
 }
 .pos-grid span {
   font-size: 14px;
@@ -1353,6 +1404,12 @@ button.wallet:active {
 .sheet-tall {
   height: calc(100dvh - var(--safe-t) - 24px);
 }
+.sheet-layer.is-swap .scrim {
+  animation: none;
+}
+.sheet-layer.is-swap .sheet {
+  animation: fade-in 160ms var(--ease) both;
+}
 .sheet-layer.is-closing .scrim {
   animation: fade-out 220ms var(--ease) both;
 }
@@ -1413,6 +1470,7 @@ button.wallet:active {
   color: var(--text-2);
   font-size: 13.5px;
   margin-top: 1px;
+  font-variant-numeric: tabular-nums;
 }
 .sheet-body {
   flex: 1;
@@ -1421,6 +1479,17 @@ button.wallet:active {
   overscroll-behavior: contain;
   padding: 0 var(--pad);
   scrollbar-width: none;
+}
+/* the part of a keypad sheet that gives way (and scrolls) on short screens */
+.sheet-fill {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.sheet-fill::-webkit-scrollbar {
+  display: none;
 }
 .sheet-foot {
   flex: none;
@@ -1546,6 +1615,10 @@ button.wallet:active {
 .quick button:disabled {
   opacity: 0.4;
 }
+.quick button.is-on {
+  background: var(--cream);
+  color: var(--ink-0);
+}
 .ticket-lines {
   padding: 4px var(--pad) 0;
 }
@@ -1583,15 +1656,68 @@ button.wallet:active {
 .key:disabled {
   opacity: 0.25;
 }
-@media (max-height: 700px) {
+.keypad {
+  flex: none;
+}
+@media (max-height: 760px) {
   .key {
     height: 46px;
+    font-size: 24px;
   }
   .amount-value {
     font-size: 44px;
   }
+  .amount-value.is-md {
+    font-size: 38px;
+  }
   .amount {
     padding-top: 6px;
+  }
+}
+@media (max-height: 700px) {
+  .key {
+    height: 40px;
+    font-size: 22px;
+  }
+  .amount-value,
+  .amount-value.is-md {
+    font-size: 34px;
+  }
+  .amount-value.is-sm {
+    font-size: 28px;
+  }
+  .amount {
+    padding: 2px var(--pad) 2px;
+  }
+  .quick {
+    padding-top: 6px;
+  }
+  .quick button {
+    height: 34px;
+  }
+  .sheet-head {
+    padding-bottom: 8px;
+  }
+  .ticket-lines .line {
+    padding: 4px 0;
+    font-size: 13px;
+  }
+  .sheet-grab {
+    height: 20px;
+  }
+  .sheet-foot {
+    padding-top: 8px;
+  }
+  .sheet {
+    max-height: calc(100dvh - var(--safe-t) - 8px);
+    padding-bottom: calc(var(--safe-b) + 10px);
+  }
+}
+
+@media (max-height: 600px) {
+  /* with a limit price field as well, the quick amounts give way to the fee and margin lines */
+  .sheet-fill.is-limit .quick {
+    display: none;
   }
 }
 
@@ -1660,8 +1786,14 @@ button.wallet:active {
   background: var(--cream);
   color: var(--ink-0);
 }
-.slide.is-disabled {
+.slide.is-disabled .slide-thumb {
   opacity: 0.45;
+}
+.slide.is-disabled .slide-fill {
+  opacity: 0.1;
+}
+.slide.is-disabled .slide-label {
+  color: var(--text-2);
 }
 .slide.is-disabled .slide-thumb {
   cursor: default;
@@ -1875,7 +2007,8 @@ button.wallet:active {
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(var(--tabbar-h) + var(--safe-b) + 22px);
-  z-index: 9;
+  z-index: 70;
+  pointer-events: none;
   padding: 7px 14px;
   border-radius: var(--r-pill);
   background: var(--coral);
@@ -1883,6 +2016,41 @@ button.wallet:active {
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.sheet-open .offline {
+  bottom: auto;
+  top: calc(var(--safe-t) + 6px);
+}
+
+/* Small controls keep their look but answer to a 44px-tall touch. */
+.seg-item,
+.chip,
+.range,
+.sort-btn,
+.paste,
+.btn-sm,
+.icon-btn.quiet {
+  position: relative;
+}
+.seg-item::after,
+.chip::after,
+.range::after,
+.sort-btn::after,
+.paste::after,
+.btn-sm::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.icon-btn.quiet::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
 }
 
 .sr-only {

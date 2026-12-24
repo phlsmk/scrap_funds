@@ -1,6 +1,6 @@
 // Home: wallet summary, movers, and the searchable list of USDC perps.
 
-import { html, useMemo, useState } from '../vendor/preact-htm.js';
+import { html, useMemo, useRef, useState } from '../vendor/preact-htm.js';
 import { CATEGORIES, nameOf } from '../lib/meta.js';
 import { fmtPrice, fmtUsd } from '../lib/format.js';
 import { accountView, livePosition, openMarket, openSheet, retryMarkets, setPrefs, switchTab, useStore } from '../lib/store.js';
@@ -104,6 +104,7 @@ export function MarketsScreen({ hidden }) {
   const sort = useStore((s) => s.prefs.sort);
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState('all');
+  const searchEl = useRef(null);
 
   const rows = useMemo(() => {
     const out = [];
@@ -170,8 +171,9 @@ export function MarketsScreen({ hidden }) {
       <div class="section-head"><h2>Markets</h2><span class="count">${rows.length || ''}</span></div>
       <label class="search">
         <${Icon} name="search" size=${19} />
-        <span class="sr-only">Search markets</span>
         <input
+          ref=${searchEl}
+          aria-label="Search markets"
           type="search"
           inputmode="search"
           enterkeyhint="search"
@@ -184,14 +186,17 @@ export function MarketsScreen({ hidden }) {
           onInput=${(e) => setQuery(e.target.value)}
         />
         ${query
-          ? html`<button type="button" class="icon-btn quiet" aria-label="Clear search" onClick=${() => setQuery('')}><${Icon} name="close" size=${16} /></button>`
+          ? html`<button type="button" class="icon-btn quiet" aria-label="Clear search" onClick=${() => {
+                setQuery('');
+                if (searchEl.current) searchEl.current.focus();
+              }}><${Icon} name="close" size=${16} /></button>`
           : null}
       </label>
 
       ${!query
-        ? html`<div class="chips" role="tablist" aria-label="Market category">
+        ? html`<div class="chips" role="group" aria-label="Market category">
             ${CATEGORIES.filter((c) => c.id === 'all' || c.id === 'fav' || counts[c.id]).map(
-              (c) => html`<button type="button" role="tab" key=${c.id} aria-selected=${cat === c.id} class=${`chip ${cat === c.id ? 'is-on' : ''}`} onClick=${() => setCat(c.id)}>
+              (c) => html`<button type="button" key=${c.id} aria-pressed=${cat === c.id} class=${`chip ${cat === c.id ? 'is-on' : ''}`} onClick=${() => setCat(c.id)}>
                 ${c.label}
               </button>`,
             )}

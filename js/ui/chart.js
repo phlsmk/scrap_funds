@@ -79,29 +79,59 @@ export function LineChart({ points, height = 220, tone = 'up', baseline = null, 
     return Math.abs(geo.xs[lo] - x) <= Math.abs(geo.xs[hi] - x) ? lo : hi;
   };
 
+  // A mouse scrubs at once. A finger scrubs after a short hold or a sideways
+  // move, so starting a page scroll on the chart does not flash an old price.
   const drag = useRef(false);
+  const pending = useRef(null);
   const emit = (i) => {
     setScrub(i);
     if (onScrub) onScrub(i == null ? null : points[i]);
   };
+  const settle = () => {
+    if (pending.current) clearTimeout(pending.current.timer);
+    pending.current = null;
+  };
+  const begin = (clientX) => {
+    settle();
+    drag.current = true;
+    emit(indexAt(clientX));
+  };
   const onDown = (e) => {
     if (!geo) return;
-    drag.current = true;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
       /* capture is an optimisation only */
     }
-    emit(indexAt(e.clientX));
+    if (e.pointerType === 'mouse') {
+      begin(e.clientX);
+      return;
+    }
+    settle();
+    const p = { x0: e.clientX, y0: e.clientY, x: e.clientX, timer: 0 };
+    p.timer = setTimeout(() => pending.current === p && begin(p.x), 140);
+    pending.current = p;
   };
   const onMove = (e) => {
-    if (drag.current) emit(indexAt(e.clientX));
+    if (drag.current) {
+      emit(indexAt(e.clientX));
+      return;
+    }
+    const p = pending.current;
+    if (!p) return;
+    p.x = e.clientX;
+    const dx = Math.abs(e.clientX - p.x0);
+    const dy = Math.abs(e.clientY - p.y0);
+    if (dy > 8 && dy > dx) settle(); // a vertical move is a scroll
+    else if (dx > 8) begin(e.clientX);
   };
   const onUp = () => {
+    settle();
     if (!drag.current) return;
     drag.current = false;
     emit(null);
   };
+  useEffect(() => settle, []);
 
   // If the data changes under a scrub (range switch), let go of it.
   useEffect(() => {

@@ -13,17 +13,26 @@ const CURRENCY = 'USDC';
 
 // ---------------------------------------------------------------------- store
 
+const SORT_IDS = ['volume', 'gainers', 'losers', 'name'];
+const RANGE_IDS = ['1H', '1D', '1W', '1M', '1Y'];
+
+// Whatever is in storage may be old, edited or corrupt: take only values of the right shape.
 function loadPrefs() {
-  const base = { favourites: ['BTC', 'ETH', 'SOL'], range: '1D', hideBalances: false, sort: 'volume', welcomed: false };
+  const prefs = { favourites: ['BTC', 'ETH', 'SOL'], range: '1D', hideBalances: false, sort: 'volume' };
   try {
     const saved = JSON.parse(localStorage.getItem(PREFS_STORAGE) || 'null');
     if (saved && typeof saved === 'object') {
-      return { ...base, ...saved, favourites: Array.isArray(saved.favourites) ? saved.favourites : base.favourites };
+      if (Array.isArray(saved.favourites)) {
+        prefs.favourites = saved.favourites.filter((b) => typeof b === 'string' && /^[A-Z0-9]{1,24}$/.test(b)).slice(0, 300);
+      }
+      if (RANGE_IDS.includes(saved.range)) prefs.range = saved.range;
+      if (SORT_IDS.includes(saved.sort)) prefs.sort = saved.sort;
+      prefs.hideBalances = saved.hideBalances === true;
     }
   } catch {
     /* fall through to defaults */
   }
-  return base;
+  return prefs;
 }
 
 let state = {
@@ -120,10 +129,11 @@ export function buzz(pattern = 8) {
 
 let toastId = 1;
 
-export function toast(message, { tone = 'info', detail = '', ms = 3200 } = {}) {
+export function toast(message, { tone = 'info', detail = '', ms } = {}) {
   const id = toastId++;
   set((s) => ({ toasts: [...s.toasts.slice(-2), { id, message, detail, tone }] }));
-  setTimeout(() => dismissToast(id), ms);
+  const reading = tone === 'bad' ? Math.max(7000, 60 * (String(message).length + String(detail).length)) : 3200;
+  setTimeout(() => dismissToast(id), ms ?? reading);
   return id;
 }
 
@@ -138,7 +148,16 @@ const TABS = ['markets', 'portfolio', 'activity', 'account'];
 function parseHash() {
   const h = (typeof location === 'undefined' ? '' : location.hash).replace(/^#\/?/, '');
   const [head, arg] = h.split('/');
-  if (head === 'm' && arg) return { name: 'market', params: { base: decodeURIComponent(arg).toUpperCase() } };
+  if (head === 'm' && arg) {
+    let base = '';
+    try {
+      base = decodeURIComponent(arg).toUpperCase();
+    } catch {
+      /* malformed escape */
+    }
+    // only something shaped like a ticker is ever shown or looked up
+    return /^[A-Z0-9]{1,24}$/.test(base) ? { name: 'market', params: { base } } : { name: 'markets', params: {} };
+  }
   if (TABS.includes(head)) return { name: head, params: {} };
   return { name: 'markets', params: {} };
 }
@@ -149,13 +168,36 @@ export function currentTab() {
   return state.route.name === 'market' ? lastTab : state.route.name;
 }
 
+// A sheet owns one history entry, so the browser's Back closes it. The entry
+// carries a token: an entry left over from a reload or a Forward press does
+// not match the sheet on screen and is stepped off instead of trusted.
+let sheetToken = null;
+let sheetSeq = 0;
+let traversing = false; // a history.back() of ours is on its way
+let afterClose = null;
+
 function syncRoute() {
+  traversing = false;
   const route = parseHash();
   if (route.name !== 'market') lastTab = route.name;
   const patch = { route };
-  // The browser Back button closes an open sheet rather than leaving the page.
-  if (state.sheet && !(history.state && history.state.sheet)) patch.sheet = null;
+  const entry = (history.state && history.state.sheet) || null;
+  const open = !!state.sheet && entry === sheetToken;
+  if (state.sheet && !open) {
+    patch.sheet = null;
+    sheetToken = null;
+  }
   set(patch);
+  if (!open && entry) {
+    traversing = true;
+    history.back();
+    return;
+  }
+  if (!state.sheet && afterClose) {
+    const fn = afterClose;
+    afterClose = null;
+    fn();
+  }
 }
 
 export function navigate(path, { replace = false } = {}) {
@@ -164,7 +206,9 @@ export function navigate(path, { replace = false } = {}) {
     history.replaceState(null, '', url);
     syncRoute();
   } else if (location.hash !== url) {
-    location.hash = url;
+    // marked so the in-app Back arrow knows there is an app screen to return to
+    history.pushState({ inApp: true }, '', url);
+    syncRoute();
   }
 }
 
@@ -178,20 +222,42 @@ export function switchTab(tab) {
 }
 
 export function goBack() {
-  if (history.length > 1 && state.route.name === 'market') history.back();
-  else navigate(lastTab === 'markets' ? '' : lastTab, { replace: true });
+  if (traversing) return;
+  if (state.route.name === 'market' && history.state && history.state.inApp) {
+    traversing = true;
+    history.back();
+  } else {
+    // opened from a link or bookmark: there is no app screen behind this one
+    navigate(lastTab === 'markets' ? '' : lastTab, { replace: true });
+  }
 }
 
 export function openSheet(sheet) {
   const already = !!state.sheet;
   set({ sheet });
-  if (!already) history.pushState({ sheet: true }, '', location.href);
+  if (!already) {
+    sheetToken = Date.now().toString(36) + ':' + ++sheetSeq;
+    history.pushState({ ...(history.state || {}), sheet: sheetToken }, '', location.href);
+  }
 }
 
-export function closeSheet() {
-  if (!state.sheet) return;
-  if (history.state && history.state.sheet) history.back();
-  else set({ sheet: null });
+/** Close the open sheet. `then` runs once it is closed (it is also used directly as a click handler). */
+export function closeSheet(then) {
+  const after = typeof then === 'function' ? then : null;
+  if (!state.sheet) {
+    if (after) after();
+    return;
+  }
+  if (traversing) return;
+  if (sheetToken && history.state && history.state.sheet === sheetToken) {
+    traversing = true;
+    afterClose = after;
+    history.back();
+  } else {
+    sheetToken = null;
+    set({ sheet: null });
+    if (after) after();
+  }
 }
 
 // ---------------------------------------------------------------------- loops
@@ -333,7 +399,7 @@ function applyTicker(t) {
   if (!t || !t.instrument_name) return;
   const prev = pendingTicks.get(t.instrument_name) || state.tickers[t.instrument_name];
   if (prev && prev.timestamp > t.timestamp) return;
-  pendingTicks.set(t.instrument_name, t);
+  pendingTicks.set(t.instrument_name, { ...t, at: Date.now() });
   if (!state.tickers[t.instrument_name]) flushTicks(); // show the first price at once
   else if (!tickTimer) tickTimer = setTimeout(flushTicks, TICK_MS);
 }
@@ -350,6 +416,14 @@ export function watchTicker(name) {
     if (w.count <= 0) {
       w.close();
       watchers.delete(name);
+      // an unwatched ticker goes stale at once: drop it so nothing prefers it
+      pendingTicks.delete(name);
+      set((s) => {
+        if (!(name in s.tickers)) return null;
+        const tickers = { ...s.tickers };
+        delete tickers[name];
+        return { tickers };
+      });
     }
   };
 }
@@ -435,30 +509,50 @@ function normaliseOrder(o) {
 // A take-profit or stop-loss this app placed is useless once its position is
 // gone, and could later bite a new position. Cancel such leftovers once.
 const swept = new Set();
+const sweepTries = new Map();
+let accountEpoch = 0; // bumped on connect and disconnect
 function sweepOrphans(positions, orders) {
   const held = new Set(positions.map((p) => p.instrument_name));
   for (const o of orders) {
     const label = String(o.label || '');
     const ours = label.startsWith(TP_LABEL) || label.startsWith(SL_LABEL);
     if (!ours || !o.isTrigger || !o.reduce_only || held.has(o.instrument_name) || swept.has(o.order_id)) continue;
-    swept.add(o.order_id);
-    api.priv('cancel', { order_id: o.order_id }).then(
-      () => accountLoop.kick(),
-      () => {},
-    );
+    cancelLeftover(o.order_id);
   }
+}
+
+function cancelLeftover(id) {
+  swept.add(id);
+  api.priv('cancel', { order_id: id }).then(
+    () => accountLoop.kick(),
+    (e) => {
+      // network, timeout, rate limit, busy: try again later, a few times at most
+      const n = (sweepTries.get(id) || 0) + 1;
+      sweepTries.set(id, n);
+      if (n < 4 && e instanceof DeribitError && e.isTransient) setTimeout(() => swept.delete(id), 4000 * n);
+    },
+  );
 }
 
 async function loadAccount() {
   if (state.auth.status === 'none') return;
+  const epoch = accountEpoch;
   const settle = (p) => p.then((value) => ({ value }), (error) => ({ error }));
   const [summary, positions, orders] = await Promise.all([
     settle(api.priv('get_account_summary', { currency: CURRENCY, extended: true })),
     settle(api.priv('get_positions', { currency: CURRENCY, kind: 'future' })),
     settle(api.priv('get_open_orders_by_currency', { currency: CURRENCY, kind: 'future' })),
   ]);
+  if (epoch !== accountEpoch) return; // disconnected or switched keys meanwhile
   const errors = [summary.error, positions.error, orders.error].filter(Boolean);
   if (errors.some((e) => e instanceof DeribitError && e.code === 'stale')) throw errors[0];
+
+  // the stored key vanished (cleared in another tab, say): that is a sign-out, not an error
+  if (errors.some((e) => e instanceof DeribitError && e.code === 'no_keys')) {
+    accountLoop.stop();
+    resetAccountState({ status: 'none', clientId: '', error: null });
+    return;
+  }
 
   const refused = errors.find((e) => e instanceof DeribitError && e.isAuth);
   if (refused) {
@@ -498,7 +592,9 @@ export function refreshAccount() {
 const EMPTY_TRADES = { list: [], status: 'idle', hasMore: false, error: null, phase: 'recent', cursor: null };
 
 function resetAccountState(auth) {
+  accountEpoch++;
   swept.clear();
+  sweepTries.clear();
   set({
     auth,
     account: { summary: null, ts: 0, error: null },
@@ -637,7 +733,10 @@ async function sendOrder(method, params) {
     noteFills(result && result.trades);
     return result;
   } catch (e) {
-    if (e instanceof DeribitError && e.isNetwork) throw new DeribitError('unknown_outcome', { code: 'unknown_outcome' });
+    // a dropped connection, a timeout or a gateway error page all leave it open
+    // whether the exchange acted: never present that as a plain failure
+    const unsure = e instanceof DeribitError && (e.isNetwork || (e.code === 'http' && !(e.status >= 400 && e.status < 500)));
+    if (unsure) throw new DeribitError('unknown_outcome', { code: 'unknown_outcome' });
     throw e;
   } finally {
     accountLoop.kick();
@@ -657,7 +756,8 @@ export async function placeOrder(o) {
   if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 'amount_too_small' });
   const params = { instrument_name: o.instrumentName, amount, type: o.type === 'limit' ? 'limit' : 'market', label: labelFor('punt') };
   if (params.type === 'limit') {
-    const price = roundPrice(o.price, instrument);
+    // snap onto the tick in the person's favour: never pay more or sell for less than typed
+    const price = roundPrice(o.price, instrument, o.side === 'sell' ? 'ceil' : 'floor');
     if (!(price > 0)) throw new DeribitError('invalid_price', { code: 'invalid_price' });
     params.price = price;
   }
@@ -672,19 +772,13 @@ export function amountFor(instrumentName, notionalUsd, price) {
 
 /** Close all of a position (fraction 1) or part of it, at market. */
 export async function closePosition(position, fraction = 1) {
+  if (fraction >= 0.999) {
+    // Its take-profit and stop-loss are cancelled by the leftover sweep once the
+    // position is gone; other orders on the market are left alone.
+    return sendOrder('close_position', { instrument_name: position.instrument_name, type: 'market' });
+  }
   const instrument = instrumentOf(position.instrument_name);
   if (!instrument) throw new DeribitError('unknown_instrument', { code: 'unknown_instrument' });
-  if (fraction >= 0.999) {
-    const result = await sendOrder('close_position', { instrument_name: position.instrument_name, type: 'market' });
-    // with the position gone, its take-profit and stop-loss have nothing left to protect
-    if (outcomeOf(result).complete) {
-      api.priv('cancel_all_by_instrument', { instrument_name: position.instrument_name, type: 'trigger_all' }).then(
-        () => accountLoop.kick(),
-        () => {},
-      );
-    }
-    return result;
-  }
   const amount = roundToStep(sizeOf(position) * fraction, instrument.min_trade_amount, 'floor');
   if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 'amount_too_small' });
   return sendOrder(position.direction === 'buy' ? 'sell' : 'buy', {
@@ -761,26 +855,30 @@ export function accountView(summary) {
 
 /** Positions enriched with the freshest mark price the app has. */
 export function livePosition(s, p) {
-  const mark = priceOf(s, p.instrument_name) ?? p.mark_price;
+  // A streamed mark counts only if it is newer than the position snapshot.
+  const t = s.tickers[p.instrument_name];
+  const streamed = t && t.mark_price != null && t.at > s.positions.ts ? t.mark_price : null;
+  const mark = streamed ?? p.mark_price ?? priceOf(s, p.instrument_name);
   const size = sizeOf(p);
   const dir = p.direction === 'sell' ? -1 : 1;
   // Profit since entry as the exchange reports it (floating_profit_loss resets at
   // each daily settlement), shifted by any price move since it was computed.
   const reported = p.total_profit_loss != null ? p.total_profit_loss : (p.floating_profit_loss ?? 0);
-  const drift = mark != null && p.mark_price != null ? (mark - p.mark_price) * size * dir : 0;
+  const drift = streamed != null && p.mark_price != null ? (streamed - p.mark_price) * size * dir : 0;
   const pnl = reported + drift;
   const notional = size * (mark ?? p.average_price ?? 0);
   const margin = p.initial_margin > 0 ? p.initial_margin : null;
 
   // Deribit no longer reports a liquidation price. This is a rough one: the mark
   // at which the account's margin balance would fall to its maintenance margin
-  // if nothing else in the account moved.
+  // if nothing else in the account moved. Both come from the same snapshot.
   let liq = null;
   const acct = accountView(s.account.summary);
-  if (acct && size > 0 && mark != null && acct.marginBalance > 0) {
+  const ref = p.mark_price ?? mark;
+  if (acct && size > 0 && ref != null && acct.marginBalance > 0) {
     const cushion = acct.marginBalance - acct.maintenanceMargin;
-    const level = mark - (dir * cushion) / size;
-    liq = cushion <= 0 ? mark : level > 0 ? level : 0; // 0: no price would do it
+    const level = ref - (dir * cushion) / size;
+    liq = cushion <= 0 ? ref : level > 0 ? level : 0; // 0: no price would do it
   }
 
   return {

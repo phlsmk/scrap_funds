@@ -2,8 +2,22 @@
 
 import { html, useEffect, useMemo, useRef, useState } from '../vendor/preact-htm.js';
 import { baseOf } from '../lib/meta.js';
-import { DASH, amountForNotional, decimalsOf, fmtAmount, fmtPrice, fmtUsd, groupInput, parseInput, roundPrice } from '../lib/format.js';
-import { buzz, closeSheet, estimateMargins, openSheet, outcomeOf, placeOrder, priceOf, useStore, watchTicker } from '../lib/store.js';
+import { DASH, amountForNotional, decimalsOf, fmtAmount, fmtPrice, fmtUsd, groupInput, parseInput, roundPrice, roundToStep } from '../lib/format.js';
+import {
+  buzz,
+  closeSheet,
+  estimateMargins,
+  get,
+  openSheet,
+  outcomeOf,
+  placeOrder,
+  positionFor,
+  priceOf,
+  sizeOf,
+  toast,
+  useStore,
+  watchTicker,
+} from '../lib/store.js';
 import { describeError } from '../lib/api.js';
 import { Badge, Button, Icon, Line, Money, Segmented } from '../ui/kit.js';
 import { Keypad, Sheet, SheetHeader, SlideToConfirm, applyKey } from '../ui/sheet.js';
@@ -13,19 +27,26 @@ const FRACTIONS = [
   { label: '10%', f: 0.1 },
   { label: '25%', f: 0.25 },
   { label: '50%', f: 0.5 },
-  { label: 'Max', f: 0.97 }, // leaves room for fees and a moving price
+  { label: 'Max', f: 0.97, max: true }, // leaves room for a moving price
 ];
 
-/** Exchange-quoted margin for the order being typed, refreshed as it changes. */
+/**
+ * Exchange-quoted margin for the order being typed. Refetched when the size
+ * changes or the price moves by about 0.2%; the last quote stays on screen
+ * while a price-only refresh is on its way.
+ */
 function useMargin(instrumentName, amount, price, enabled) {
-  const [margin, setMargin] = useState(null);
+  const [quote, setQuote] = useState(null); // { amount, margin }
+  const bucket = enabled && price > 0 ? Math.round(Math.log(price) / Math.log(1.002)) : 0;
   useEffect(() => {
-    setMargin(null);
-    if (!enabled || !(amount > 0) || !(price > 0)) return undefined;
+    if (!enabled || !(amount > 0) || !(price > 0)) {
+      setQuote(null);
+      return undefined;
+    }
     const ctrl = new AbortController();
     const t = setTimeout(() => {
       estimateMargins(instrumentName, amount, price, { signal: ctrl.signal }).then(
-        (m) => !ctrl.signal.aborted && setMargin(m),
+        (margin) => !ctrl.signal.aborted && setQuote({ amount, margin }),
         () => {},
       );
     }, 350);
@@ -33,8 +54,17 @@ function useMargin(instrumentName, amount, price, enabled) {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [instrumentName, amount, enabled, enabled ? Math.round(price / (price * 0.002 || 1)) : 0]);
-  return margin;
+  }, [instrumentName, amount, enabled, bucket]);
+  // a quote for a different size is not a quote for this order
+  return quote && quote.amount === amount ? quote.margin : null;
+}
+
+/** What happened to an order, in a few words (also used when its sheet is gone). */
+function summarise(out) {
+  if (out.complete) return 'Order filled';
+  if (out.filled > 0) return 'Order partly filled';
+  if (out.resting) return 'Limit order placed';
+  return 'Nothing filled';
 }
 
 function Result({ result, instrument, side, onDone, closing }) {
@@ -47,7 +77,7 @@ function Result({ result, instrument, side, onDone, closing }) {
   let body;
   if (out.complete) {
     title = `${long ? 'Long' : 'Short'} ${fmtAmount(out.filled, instrument)} ${base}`;
-    body = `Filled at $${fmtPrice(out.avg, instrument)}. Worth ${fmtUsd(out.filled * out.avg)}.`;
+    body = html`Filled at $${fmtPrice(out.avg, instrument)}. Worth <${Money} value=${out.filled * out.avg} />.`;
   } else if (out.filled > 0) {
     mark = 'warn';
     icon = 'info';
@@ -72,7 +102,7 @@ function Result({ result, instrument, side, onDone, closing }) {
       <p>${body}</p>
     </div>
     <div class="sheet-foot">
-      <${Button} kind="primary" cls="btn-block" onClick=${onDone}>Done<//>
+      <${Button} kind="primary" cls="btn-block" onClick=${() => onDone()}>Done<//>
     </div>
   <//>`;
 }
@@ -85,15 +115,17 @@ export function TicketSheet({ sheet, closing }) {
   const ticker = useStore((s) => s.tickers[name]);
   const auth = useStore((s) => s.auth.status);
   const summary = useStore((s) => s.account.summary);
+  const held = useStore((s) => positionFor(s, name));
 
   const [side, setSide] = useState(sheet.side === 'sell' ? 'sell' : 'buy');
   const [type, setType] = useState('market');
   const [text, setText] = useState('');
   const [limitText, setLimitText] = useState('');
   const [focus, setFocus] = useState('amount');
+  const [wantMax, setWantMax] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(null); // { res, side }
   const sending = useRef(false);
 
   useEffect(() => watchTicker(name), [name]);
@@ -102,9 +134,13 @@ export function TicketSheet({ sheet, closing }) {
   const connected = auth === 'ok' || auth === 'connecting';
   const tickDecimals = instrument ? Math.min(decimalsOf(instrument.tick_size), 10) : 2;
 
-  // The price the order is expected to trade at.
+  // The price a market order is expected to trade at: the near side of the
+  // book, unless that quote lies outside the band the exchange will trade in
+  // (test books hold stray quotes), in which case the mark.
   const touch = ticker ? (long ? ticker.best_ask_price : ticker.best_bid_price) : 0;
-  const marketPrice = touch > 0 ? touch : mark;
+  const touchUsable =
+    touch > 0 && (long ? !(ticker.max_price > 0) || touch <= ticker.max_price : !(ticker.min_price > 0) || touch >= ticker.min_price);
+  const marketPrice = touchUsable ? touch : mark;
   const limitPrice = parseInput(limitText);
   const price = type === 'limit' ? (limitPrice > 0 ? limitPrice : null) : marketPrice;
 
@@ -113,11 +149,35 @@ export function TicketSheet({ sheet, closing }) {
   const realNotional = amount * (price || 0);
   const minNotional = instrument && price ? instrument.min_trade_amount * price : 0;
 
+  // An order against a position held the other way reduces it, and only the
+  // part beyond that position needs new margin.
+  const offset = held && held.direction !== side ? sizeOf(held) : 0;
+  const adds = instrument ? roundToStep(Math.max(0, amount - offset), instrument.min_trade_amount, 'floor') : 0;
+  const reducing = amount > 0 && adds === 0;
+
   const available = summary ? summary.available_funds : null;
-  const power = available != null && instrument ? Math.max(0, available) * instrument.max_leverage : null;
+  // margin of 1/leverage plus the taker fee comes out of free funds
+  const power =
+    available != null && instrument ? Math.max(0, available) / (1 / instrument.max_leverage + Math.max(0, instrument.taker_commission)) : null;
   const margin = useMargin(name, amount, price, connected && !result);
-  const needed = margin ? (long ? margin.buy : margin.sell) : instrument && realNotional ? realNotional / instrument.max_leverage : null;
-  const fee = instrument ? realNotional * (type === 'limit' ? Math.max(0, instrument.maker_commission) : instrument.taker_commission) : 0;
+  const quoted = margin ? (long ? margin.buy : margin.sell) : null;
+  const needed = reducing ? 0 : quoted != null ? quoted : instrument && price ? (adds * price) / instrument.max_leverage : null;
+
+  // A limit that crosses the book trades at once and pays the taker fee.
+  const crosses =
+    type === 'limit' &&
+    !!ticker &&
+    limitPrice > 0 &&
+    (long ? ticker.best_ask_price > 0 && limitPrice >= ticker.best_ask_price : ticker.best_bid_price > 0 && limitPrice <= ticker.best_bid_price);
+  const feeRate = instrument ? (type === 'market' || crosses ? instrument.taker_commission : Math.max(0, instrument.maker_commission)) : 0;
+  const fee = realNotional * feeRate;
+
+  // "Max" was sized from the leverage cap; if the exchange asks for more margin
+  // than that at this size, bring the amount down to what the account can carry.
+  useEffect(() => {
+    if (!wantMax || quoted == null || !(available > 0) || !(notional > 0)) return;
+    if (quoted > available * 0.98) setText(String(Math.max(0, Math.floor(notional * ((available * 0.97) / quoted) * 100) / 100)));
+  }, [wantMax, quoted, available]);
 
   const problem = useMemo(() => {
     if (!instrument) return 'Loading market…';
@@ -125,31 +185,54 @@ export function TicketSheet({ sheet, closing }) {
     if (type === 'limit' && !(limitPrice > 0)) return 'Enter a limit price';
     if (!price) return 'Waiting for a price…';
     if (!amount) return `Minimum is ${fmtUsd(Math.ceil(minNotional * 100) / 100)}`;
-    if (connected && available != null && needed != null && needed > available) return 'Not enough free margin';
+    if (connected && !reducing && available != null && needed != null && needed > available) return 'Not enough free margin';
     return '';
-  }, [instrument, notional, type, limitPrice, price, amount, minNotional, connected, available, needed]);
+  }, [instrument, notional, type, limitPrice, price, amount, minNotional, connected, reducing, available, needed]);
 
   if (!instrument) return null;
-  if (result) return html`<${Result} result=${result} instrument=${instrument} side=${side} onDone=${closeSheet} closing=${closing} />`;
+  if (result) return html`<${Result} result=${result.res} instrument=${instrument} side=${result.side} onDone=${closeSheet} closing=${closing} />`;
 
   const onKey = (k) => {
+    if (busy) return;
     setError('');
     if (focus === 'limit') setLimitText((t) => applyKey(t, k, { maxDecimals: tickDecimals, maxDigits: 9 }));
-    else setText((t) => applyKey(t, k, { maxDecimals: 2, maxDigits: 8 }));
+    else {
+      setWantMax(false);
+      setText((t) => applyKey(t, k, { maxDecimals: 2, maxDigits: 8 }));
+    }
   };
-  const quick = (v) => {
+  const quick = (v, isMax = false) => {
+    if (busy) return;
     buzz(5);
     setError('');
     setFocus('amount');
+    setWantMax(isMax);
     setText(String(Math.max(0, Math.floor(v * 100) / 100)));
   };
+  const pickSide = (v) => {
+    if (busy) return;
+    setSide(v);
+    setWantMax(false);
+    setError('');
+  };
   const pickType = (t) => {
+    if (busy) return;
     setType(t);
+    setWantMax(false);
     setError('');
     if (t === 'limit') {
-      if (!limitText && marketPrice) setLimitText(String(roundPrice(marketPrice, instrument)));
+      // start just inside the book, so the order rests rather than crossing
+      const passive = ticker ? (long ? ticker.best_bid_price : ticker.best_ask_price) : 0;
+      const start = passive > 0 ? passive : marketPrice;
+      if (!limitText && start) setLimitText(roundPrice(start, instrument).toFixed(tickDecimals));
       setFocus('limit');
     } else setFocus('amount');
+  };
+
+  // Is this ticket still the sheet on screen? (It may have been dismissed while the order was in flight.)
+  const shown = () => {
+    const o = get().sheet;
+    return !!o && o.type === 'ticket' && o.instrumentName === name;
   };
 
   const submit = async () => {
@@ -157,13 +240,19 @@ export function TicketSheet({ sheet, closing }) {
     sending.current = true;
     setBusy(true);
     setError('');
+    const sent = { side, type, amount, price: type === 'limit' ? limitPrice : undefined };
     try {
-      const res = await placeOrder({ instrumentName: name, side, amount, type, price: type === 'limit' ? limitPrice : undefined });
+      const res = await placeOrder({ instrumentName: name, ...sent });
       buzz([12, 60, 24]);
-      setResult(res);
+      if (shown()) setResult({ res, side: sent.side });
+      else {
+        const out = outcomeOf(res);
+        toast(summarise(out), { tone: out.filled > 0 || out.resting ? 'good' : 'bad', detail: `${base} ${sent.side === 'buy' ? 'long' : 'short'}` });
+      }
     } catch (e) {
       buzz([30, 40, 30]);
-      setError(describeError(e));
+      if (shown()) setError(describeError(e));
+      else toast('Order not confirmed', { tone: 'bad', detail: describeError(e), ms: 9000 });
     } finally {
       sending.current = false;
       setBusy(false);
@@ -173,6 +262,7 @@ export function TicketSheet({ sheet, closing }) {
   const shownText = groupInput(text);
   const sizeCls = shownText.length > 9 ? 'is-sm' : shownText.length > 6 ? 'is-md' : '';
   const verb = long ? 'long' : 'short';
+  const usePercent = power != null && minNotional > 0 && power >= minNotional;
 
   return html`<${Sheet} title=${`${long ? 'Long' : 'Short'} ${base}`} closing=${closing}>
     <${SheetHeader}
@@ -180,63 +270,62 @@ export function TicketSheet({ sheet, closing }) {
       title=${`${long ? 'Long' : 'Short'} ${base}`}
       sub=${marketPrice ? `$${fmtPrice(marketPrice, instrument)} · up to ${instrument.max_leverage}×` : `Up to ${instrument.max_leverage}×`}
     />
-    <div class="ticket-top">
-      <${Segmented}
-        label="Direction"
-        value=${side}
-        onChange=${(v) => {
-          setSide(v);
-          setError('');
-        }}
-        options=${[
-          { id: 'buy', label: 'Long', tone: 'up' },
-          { id: 'sell', label: 'Short', tone: 'down' },
-        ]}
-      />
-      <${Segmented}
-        label="Order type"
-        value=${type}
-        onChange=${pickType}
-        options=${[
-          { id: 'market', label: 'Market' },
-          { id: 'limit', label: 'Limit' },
-        ]}
-      />
-    </div>
-
-    <button type="button" class="amount" style="width:100%" onClick=${() => setFocus('amount')} aria-label=${`Order size ${shownText} dollars. Tap to edit`}>
-      <div class=${`amount-value ${sizeCls} ${text ? '' : 'is-empty'}`}>
-        <span class="cur">$</span><span class="val">${shownText}</span>${focus === 'amount' ? html`<span class="caret"></span>` : null}
+    <div class=${`sheet-fill ${type === 'limit' ? 'is-limit' : ''}`}>
+      <div class="ticket-top">
+        <${Segmented}
+          label="Direction"
+          value=${side}
+          onChange=${pickSide}
+          options=${[
+            { id: 'buy', label: 'Long', tone: 'up' },
+            { id: 'sell', label: 'Short', tone: 'down' },
+          ]}
+        />
+        <${Segmented}
+          label="Order type"
+          value=${type}
+          onChange=${pickType}
+          options=${[
+            { id: 'market', label: 'Market' },
+            { id: 'limit', label: 'Limit' },
+          ]}
+        />
       </div>
-      <div class=${`amount-sub ${error ? 'bad' : ''}`} role=${error ? 'alert' : undefined}>
-        ${error ? error : amount ? `≈ ${fmtAmount(amount, instrument)} ${base}` : `Position size in USDC`}
+
+      <button type="button" class="amount" style="width:100%" onClick=${() => setFocus('amount')} aria-label=${`Order size ${shownText} dollars. Tap to edit`}>
+        <div class=${`amount-value ${sizeCls} ${text ? '' : 'is-empty'}`}>
+          <span class="cur">$</span><span class="val">${shownText}</span>${focus === 'amount' ? html`<span class="caret"></span>` : null}
+        </div>
+        <div class=${`amount-sub ${error ? 'bad' : ''}`} role=${error ? 'alert' : undefined}>
+          ${error ? error : amount ? `≈ ${fmtAmount(amount, instrument)} ${base}${reducing ? ' · reduces your position' : ''}` : 'Position size in USDC'}
+        </div>
+      </button>
+
+      ${type === 'limit'
+        ? html`<div style="padding:0 18px 2px">
+            <button type="button" class=${`field ${focus === 'limit' ? 'is-on' : ''}`} onClick=${() => setFocus('limit')}>
+              <span>Limit price</span>
+              <strong>${limitText ? '$' + groupInput(limitText) : DASH}${focus === 'limit' ? html`<span class="caret" style="height:1em;vertical-align:-2px"></span>` : null}</strong>
+            </button>
+          </div>`
+        : null}
+
+      <div class="quick" role="group" aria-label="Quick amounts">
+        ${usePercent
+          ? FRACTIONS.map((q) => html`<button type="button" key=${q.label} onClick=${() => quick(power * q.f, !!q.max)}>${q.label}</button>`)
+          : PRESETS.map((v) => html`<button type="button" key=${v} onClick=${() => quick(v)}>$${v >= 1000 ? v / 1000 + 'K' : v}</button>`)}
       </div>
-    </button>
 
-    ${type === 'limit'
-      ? html`<div style="padding:0 18px 2px">
-          <button type="button" class=${`field ${focus === 'limit' ? 'is-on' : ''}`} onClick=${() => setFocus('limit')}>
-            <span>Limit price</span>
-            <strong>${limitText ? '$' + groupInput(limitText) : DASH}${focus === 'limit' ? html`<span class="caret" style="height:1em;vertical-align:-2px"></span>` : null}</strong>
-          </button>
-        </div>`
-      : null}
-
-    <div class="quick">
-      ${power != null && power >= minNotional && minNotional > 0
-        ? FRACTIONS.map((q) => html`<button type="button" key=${q.label} onClick=${() => quick(power * q.f)}>${q.label}</button>`)
-        : PRESETS.map((v) => html`<button type="button" key=${v} onClick=${() => quick(v)}>$${v >= 1000 ? v / 1000 + 'K' : v}</button>`)}
-    </div>
-
-    <div class="ticket-lines">
-      <${Line} label=${connected ? 'Free margin' : 'Margin needed'} hint=${!margin && amount ? 'Approximate' : undefined}>
-        ${connected
-          ? html`<${Money} value=${available} />${needed != null && amount ? html` · needs <${Money} value=${needed} />` : null}`
-          : needed != null && amount
-            ? fmtUsd(needed)
-            : DASH}
-      <//>
-      <${Line} label="Est. fee">${amount ? fmtUsd(fee, { decimals: fee < 1 ? 4 : 2 }) : DASH}<//>
+      <div class="ticket-lines">
+        <${Line} label=${connected ? 'Free margin' : 'Margin needed'} hint=${quoted == null && amount && !reducing ? 'Approximate' : undefined}>
+          ${connected
+            ? html`<${Money} value=${available} />${needed != null && amount ? html` · needs <${Money} value=${needed} />` : null}`
+            : needed != null && amount
+              ? fmtUsd(needed)
+              : DASH}
+        <//>
+        <${Line} label="Est. fee">${amount ? html`<${Money} value=${fee} decimals=${fee < 1 ? 4 : 2} />` : DASH}<//>
+      </div>
     </div>
 
     <${Keypad} onKey=${onKey} decimals=${focus === 'limit' ? tickDecimals > 0 : true} />

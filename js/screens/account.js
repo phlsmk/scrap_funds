@@ -3,8 +3,8 @@
 import { html, useEffect, useState } from '../vendor/preact-htm.js';
 import { baseOf } from '../lib/meta.js';
 import { HOST, describeError } from '../lib/api.js';
-import { fmtAmount, fmtClock, fmtDayHeading, fmtPrice, fmtUsd, toneOf } from '../lib/format.js';
-import { accountView, closeSheet, connect, disconnect, loadTrades, openSheet, retryAuth, setPrefs, toast, useStore } from '../lib/store.js';
+import { fmtAmount, fmtClock, fmtDayHeading, fmtPrice } from '../lib/format.js';
+import { accountView, closeSheet, connect, disconnect, get, loadTrades, openSheet, retryAuth, setPrefs, toast, useStore } from '../lib/store.js';
 import { Badge, Button, Empty, Icon, Line, Money, Skeleton } from '../ui/kit.js';
 import { Sheet, SheetHeader } from '../ui/sheet.js';
 import { ConnectPrompt } from './portfolio.js';
@@ -31,13 +31,14 @@ function KeyField({ label, value, onInput, placeholder, secret = false, name }) 
         name=${name}
         value=${value}
         placeholder=${placeholder}
+        aria-label=${label}
         autocomplete="off"
         autocapitalize="off"
         autocorrect="off"
         spellcheck=${false}
         onInput=${(e) => onInput(e.target.value)}
       />
-      <button type="button" class="paste" onClick=${paste}><${Icon} name="paste" size=${16} /> Paste</button>
+      <button type="button" class="paste" aria-label=${'Paste ' + label} onClick=${paste}><${Icon} name="paste" size=${16} /> Paste</button>
     </div>
   </label>`;
 }
@@ -63,10 +64,16 @@ export function ConnectSheet({ sheet, closing }) {
       } else {
         toast('Account connected', { tone: 'good' });
       }
-      if (sheet.then) openSheet(sheet.then);
+      // act only if this sheet is still the one on screen
+      const open = get().sheet;
+      if (!open || open.type !== 'connect') return;
+      if (open.then) openSheet(open.then);
       else closeSheet();
     } catch (err) {
-      setError(err && err.code === 'missing' ? 'Enter both the Client ID and the Client Secret.' : describeError(err));
+      const text = err && err.code === 'missing' ? 'Enter both the Client ID and the Client Secret.' : describeError(err);
+      const open = get().sheet;
+      if (open && open.type === 'connect') setError(text);
+      else toast('Could not connect', { tone: 'bad', detail: text });
       setBusy(false);
     }
   };
@@ -113,11 +120,11 @@ function TradeRow({ t }) {
     <span class=${'fill-icon ' + (buy ? 'up' : 'down')}><${Icon} name=${buy ? 'up' : 'dn'} size=${20} /></span>
     <span class="row-main">
       <span class="row-title">${buy ? 'Bought' : 'Sold'} ${base} ${t.liquidation ? html`<span class="tag warn">Liquidation</span>` : null}</span>
-      <span class="row-sub num">${fmtAmount(t.amount, instrument)} ${base} at $${fmtPrice(t.price, instrument)} · ${fmtClock(t.timestamp)}</span>
+      <span class="row-sub wrap num">${fmtAmount(t.amount, instrument)} ${base} at $${fmtPrice(t.price, instrument)} · ${fmtClock(t.timestamp)}</span>
     </span>
     <span class="row-end">
       <span class="row-price">${hasPnl ? html`<${Money} value=${pnl} sign tone />` : html`<${Money} value=${t.amount * t.price} />`}</span>
-      <small>${hasPnl ? 'realised' : 'size'}${t.fee ? ` · fee ${fmtUsd(t.fee, { decimals: Math.abs(t.fee) < 1 ? 4 : 2 })}` : ''}</small>
+      <small>${hasPnl ? 'realised' : 'size'}${t.fee ? html` · fee <${Money} value=${t.fee} decimals=${Math.abs(t.fee) < 1 ? 4 : 2} />` : null}</small>
     </span>
   </div>`;
 }
@@ -126,8 +133,13 @@ export function ActivityScreen({ hidden }) {
   const auth = useStore((s) => s.auth.status);
   const trades = useStore((s) => s.trades);
 
+  // Load when the tab is shown, and again whenever the app comes back to the front.
   useEffect(() => {
-    if (!hidden && auth === 'ok') loadTrades();
+    if (hidden || auth !== 'ok') return undefined;
+    loadTrades();
+    const onShow = () => !document.hidden && loadTrades();
+    document.addEventListener('visibilitychange', onShow);
+    return () => document.removeEventListener('visibilitychange', onShow);
   }, [hidden, auth]);
 
   let body;

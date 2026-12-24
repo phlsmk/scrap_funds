@@ -65,7 +65,7 @@ function PositionRow({ p }) {
     <div class="pos-grid">
       <div><small>Entry</small><span>$${fmtPrice(p.average_price, instrument)}</span></div>
       <div><small>Mark</small><span>$${fmtPrice(p.mark, instrument)}</span></div>
-      <div><small>Est. liquidation</small><span>${fmtLiq(p, instrument)}</span></div>
+      <div><small>Est. liq.</small><span>${fmtLiq(p, instrument)}</span></div>
     </div>
   </button>`;
 }
@@ -162,7 +162,6 @@ export function PortfolioScreen({ hidden }) {
         ? html`<${IconButton}
             icon=${hidden$ ? 'eyeOff' : 'eye'}
             label=${hidden$ ? 'Show balances' : 'Hide balances'}
-            key=${hidden$ ? 'h' : 's'}
             onClick=${() => setPrefs({ hideBalances: !hidden$ })}
           />`
         : null}

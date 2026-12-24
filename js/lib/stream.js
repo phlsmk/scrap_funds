@@ -141,6 +141,7 @@ let pollTimer = null;
 let pollBusy = false;
 let pollFailures = 0;
 let pollTurn = 0;
+let pollLimited = false; // the exchange told us to slow down
 
 function schedulePoll(delay) {
   clearTimeout(pollTimer);
@@ -164,10 +165,12 @@ async function pollOnce() {
   try {
     const t = await pub('ticker', { instrument_name: name });
     pollFailures = 0;
+    pollLimited = false;
     if (subs.get(name) === sub) sub.onTicker(t);
   } catch (e) {
     // back off, and back off hard when the exchange says we are asking too often
     pollFailures++;
+    pollLimited = !!(e && e.isRateLimit);
     wait = Math.min(60000, (e && e.isRateLimit ? 10000 : POLL_GAP_MS) * 2 ** Math.min(pollFailures, 4));
   }
   pollBusy = false;
@@ -216,6 +219,22 @@ export function openTicker(name, onTicker, onLiveChange) {
     }
   };
 }
+
+// Back online: do not sit out a backoff that was caused by having no network.
+function resume() {
+  if (!subs.size) return;
+  if (!ws) {
+    retry = 0;
+    clearTimeout(retryTimer);
+    connect();
+  }
+  if (!pollLimited && !pollBusy) {
+    pollFailures = 0;
+    schedulePoll(0);
+  }
+}
+
+if (typeof addEventListener !== 'undefined') addEventListener('online', resume);
 
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {

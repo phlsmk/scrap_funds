@@ -77,12 +77,19 @@ export function adaptiveDecimals(price) {
   return Math.min(10, Math.ceil(-Math.log10(a)) + 3);
 }
 
+/** Decimal places a price in this market is shown with. */
+export function priceDecimals(price, instrument) {
+  if (!instrument) return Math.min(adaptiveDecimals(price), 10);
+  const tick = tickFor(price, instrument);
+  const d = decimalsOf(tick);
+  // a value smaller than one tick (a price change, say) still needs to be readable
+  return Math.min(10, price && Math.abs(price) < tick ? Math.max(d, adaptiveDecimals(price)) : d);
+}
+
 /** A price, with the precision of the instrument tick (or an adaptive one). */
 export function fmtPrice(price, instrument) {
   if (price == null || !Number.isFinite(price)) return DASH;
-  let d = instrument ? decimalsOf(tickFor(price, instrument)) : adaptiveDecimals(price);
-  d = Math.min(d, 10);
-  return fixed(price, d);
+  return fixed(price, priceDecimals(price, instrument));
 }
 
 /** Dollar value. `sign` forces a leading + for gains; `compact` gives $1.2M. */
@@ -107,12 +114,13 @@ export function fmtCompact(value) {
     [1e6, 'M'],
     [1e3, 'K'],
   ];
-  for (const [n, suffix] of units) {
+  for (let i = 0; i < units.length; i++) {
+    const [n, suffix] = units[i];
     if (a >= n) {
       const v = a / n;
-      // 999,950 would print as "1000.0K": promote to the next unit instead
       const text = fixed(v, v >= 100 ? 0 : v >= 10 ? 1 : 2);
-      if (text === '1,000' && suffix !== 'T') continue;
+      // 999,950 would print as "1,000K": show it as the next unit up instead
+      if (text === '1,000' && i > 0) return neg + '1.00' + units[i - 1][1];
       return neg + text + suffix;
     }
   }

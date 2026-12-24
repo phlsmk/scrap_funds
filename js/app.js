@@ -33,7 +33,7 @@ function TabBar({ tab }) {
       (t) => html`<button type="button" key=${t.id} class=${`tab ${tab === t.id ? 'is-on' : ''}`} aria-current=${tab === t.id ? 'page' : undefined} onClick=${() => switchTab(t.id)}>
         <${Icon} name=${t.icon} size=${23} />
         <span>${t.label}</span>
-        ${t.id === 'portfolio' && open ? html`<span class="tab-dot" aria-label=${open + ' open positions'}>${open}</span>` : null}
+        ${t.id === 'portfolio' && open ? html`<span class="tab-dot" aria-label=${open + (open === 1 ? ' open position' : ' open positions')}>${open}</span>` : null}
       </button>`,
     )}
   </nav>`;
@@ -42,6 +42,7 @@ function TabBar({ tab }) {
 /** Keeps the market page mounted while it animates away. */
 function MarketLayer() {
   const route = useStore((s) => s.route);
+  const sheetOpen = useStore((s) => !!s.sheet);
   const base = route.name === 'market' ? route.params.base : null;
   const [shown, setShown] = useState(base);
   const [leaving, setLeaving] = useState(false);
@@ -61,19 +62,24 @@ function MarketLayer() {
   }, [base]);
   const current = base || shown;
   if (!current) return null;
-  return html`<${MarketScreen} key=${current} base=${current} leaving=${leaving && !base} />`;
+  return html`<${MarketScreen} key=${current} base=${current} leaving=${leaving && !base} inert=${sheetOpen} />`;
 }
 
 function App() {
-  useStore((s) => s.route);
+  const route = useStore((s) => s.route);
   const online = useStore((s) => s.online);
+  const sheetOpen = useStore((s) => !!s.sheet);
   const tab = currentTab();
+  // whatever is covered by the market page or a sheet is out of reach of keyboard and screen reader
+  const covered = route.name === 'market' || sheetOpen;
   return html`
-    <${MarketsScreen} hidden=${tab !== 'markets'} />
-    <${PortfolioScreen} hidden=${tab !== 'portfolio'} />
-    <${ActivityScreen} hidden=${tab !== 'activity'} />
-    <${AccountScreen} hidden=${tab !== 'account'} />
-    <${TabBar} tab=${tab} />
+    <div inert=${covered}>
+      <${MarketsScreen} hidden=${tab !== 'markets'} />
+      <${PortfolioScreen} hidden=${tab !== 'portfolio'} />
+      <${ActivityScreen} hidden=${tab !== 'activity'} />
+      <${AccountScreen} hidden=${tab !== 'account'} />
+      <${TabBar} tab=${tab} />
+    </div>
     ${online ? null : html`<div class="offline" role="status">You are offline</div>`}
     <${MarketLayer} />
     <${SheetHost}
@@ -87,4 +93,10 @@ function App() {
 }
 
 boot();
-render(html`<${App} />`, document.getElementById('app'));
+const root = document.getElementById('app');
+render(html`<${App} />`, root);
+
+// Entrance animations play once: without this they would replay on every tab switch.
+root.addEventListener('animationend', (e) => {
+  if (e.animationName === 'rise') e.target.classList.remove('rise');
+});

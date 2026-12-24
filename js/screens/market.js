@@ -1,8 +1,8 @@
 // One market: live price, chart, your position, stats, and the Long / Short bar.
 
-import { html, useEffect, useMemo, useState } from '../vendor/preact-htm.js';
+import { html, useEffect, useLayoutEffect, useMemo, useRef, useState } from '../vendor/preact-htm.js';
 import { instrumentNameOf, nameOf } from '../lib/meta.js';
-import { DASH, fmtAmount, fmtCompact, fmtDateTime, fmtFunding, fmtPct, fmtPrice, fmtUsd, toneOf } from '../lib/format.js';
+import { DASH, fmtAmount, fmtCompact, fmtDateTime, fmtFunding, fmtPct, fmtPrice, fmtUsd, priceDecimals, toneOf } from '../lib/format.js';
 import {
   RANGES,
   goBack,
@@ -72,7 +72,7 @@ function PositionCard({ name }) {
       <div class="pos-grid">
         <div><small>Entry</small><span>$${fmtPrice(pos.average_price, instrument)}</span></div>
         <div><small>Mark</small><span>$${fmtPrice(pos.mark, instrument)}</span></div>
-        <div><small>Est. liquidation</small><span>${fmtLiq(pos, instrument)}</span></div>
+        <div><small>Est. liq.</small><span>${fmtLiq(pos, instrument)}</span></div>
       </div>
     </button>
   </section>`;
@@ -87,7 +87,7 @@ function OpenOrders({ name }) {
   </section>`;
 }
 
-export function MarketScreen({ base, leaving }) {
+export function MarketScreen({ base, leaving, inert = false }) {
   const name = instrumentNameOf(base);
   const instrument = useStore((s) => s.instruments.byName[name]);
   const instrumentsStatus = useStore((s) => s.instruments.status);
@@ -105,23 +105,39 @@ export function MarketScreen({ base, leaving }) {
   const stats = (ticker && ticker.stats) || null;
   const locked = instrument ? (ticker ? ticker.state : instrument.state) !== 'open' : false;
 
-  // The chart series, with the live price appended as its newest point.
+  // Take focus when the page slides in, and give it back to the row that opened it.
+  const pageEl = useRef(null);
+  useLayoutEffect(() => {
+    const previous = document.activeElement;
+    const el = pageEl.current;
+    if (el) el.focus({ preventScroll: true });
+    return () => {
+      const a = document.activeElement;
+      const lost = !a || a === document.body || (el && el.contains(a));
+      if (lost && previous && previous.focus && document.contains(previous)) previous.focus({ preventScroll: true });
+    };
+  }, []);
+
+  // Candles are built from trades, so the live end of the line uses the last
+  // traded price too. (The headline is the mark price, which positions settle on.)
+  const lastTrade = ticker && ticker.last_price > 0 ? ticker.last_price : row && row.last > 0 ? row.last : null;
   const points = useMemo(() => {
     const pts = chart.data ? chart.data.points : [];
-    if (!pts.length || price == null) return pts;
+    if (!pts.length) return pts;
     const last = pts[pts.length - 1];
     const now = Math.max(Date.now(), last.t + 1);
-    return [...pts, { t: now, c: price }];
-  }, [chart.data, price]);
+    return [...pts, { t: now, c: lastTrade ?? last.c }];
+  }, [chart.data, lastTrade]);
 
   const open = points.length ? points[0].c : null;
   const shown = scrub ? scrub.c : price;
-  const change = shown != null && open != null ? shown - open : null;
+  const basis = scrub ? scrub.c : points.length ? points[points.length - 1].c : null;
+  const change = basis != null && open != null ? basis - open : null;
   const changePct = change != null && open ? (change / open) * 100 : null;
   const tone = toneOf(changePct);
 
   if (!instrument) {
-    return html`<div class=${`page ${leaving ? 'is-leaving' : ''}`}>
+    return html`<div ref=${pageEl} tabindex="-1" inert=${inert} class=${`page ${leaving ? 'is-leaving' : ''}`}>
       <header class="nav">
         <${IconButton} icon="back" label="Back" onClick=${goBack} />
         <div class="nav-title"><strong>${base}</strong></div>
@@ -142,7 +158,7 @@ export function MarketScreen({ base, leaving }) {
   const title = nameOf(base);
   const trade = (side) => openSheet({ type: 'ticket', instrumentName: name, side });
 
-  return html`<div class=${`page ${leaving ? 'is-leaving' : ''}`}>
+  return html`<div ref=${pageEl} tabindex="-1" inert=${inert} class=${`page ${leaving ? 'is-leaving' : ''}`}>
     <header class="nav">
       <${IconButton} icon="back" label="Back" onClick=${goBack} />
       <div class="nav-title">
@@ -154,10 +170,10 @@ export function MarketScreen({ base, leaving }) {
       </div>
       <${IconButton}
         icon="star"
-        label=${fav ? 'Remove from watchlist' : 'Add to watchlist'}
+        label="Watchlist"
+        toggle
         active=${fav}
         fill=${fav}
-        key=${fav ? 'on' : 'off'}
         onClick=${() => toggleFavourite(base)}
       />
     </header>
@@ -171,7 +187,7 @@ export function MarketScreen({ base, leaving }) {
           ${scrub
             ? html`<span class=${'tone-' + tone}>${fmtPct(changePct)}</span><span class="when">${fmtDateTime(scrub.t)}</span>`
             : html`${change != null
-                  ? html`<span class=${'tone-' + tone}>${fmtUsd(change, { sign: true, decimals: Math.abs(change) < 1 ? 4 : 2 })} (${fmtPct(changePct)})</span>`
+                  ? html`<span class=${'tone-' + tone}>${fmtUsd(change, { sign: true, decimals: Math.max(2, priceDecimals(change, instrument)) })} (${fmtPct(changePct)})</span>`
                   : null}
                 <span class="when">${change != null ? RANGE_WORDS[rangeId] || '' : 'Mark price'}</span>
                 <span class=${`live-dot ${live ? 'is-live' : ''}`} title=${live ? 'Streaming live' : 'Updating every couple of seconds'}></span>`}
@@ -194,9 +210,9 @@ export function MarketScreen({ base, leaving }) {
           : null}
       </div>
 
-      <div class="ranges" role="tablist" aria-label="Chart range">
+      <div class="ranges" role="group" aria-label="Chart range">
         ${RANGES.map(
-          (r) => html`<button type="button" role="tab" key=${r.id} aria-selected=${r.id === rangeId} class=${`range ${r.id === rangeId ? 'is-on' : ''}`} onClick=${() => setPrefs({ range: r.id })}>
+          (r) => html`<button type="button" key=${r.id} aria-pressed=${r.id === rangeId} class=${`range ${r.id === rangeId ? 'is-on' : ''}`} onClick=${() => setPrefs({ range: r.id })}>
             ${r.label}
           </button>`,
         )}

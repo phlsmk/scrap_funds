@@ -76,7 +76,7 @@ export function Delta({ value, decimals = 2, plain = false }) {
 export function Money({ value, sign = false, compact = false, tone = false, decimals }) {
   const hidden = useStore((s) => s.prefs.hideBalances);
   const cls = tone ? 'tone-' + toneOf(value) : '';
-  if (hidden) return html`<span class=${'money masked ' + cls} aria-label="Hidden">••••</span>`;
+  if (hidden) return html`<span class=${'money masked ' + cls}><span class="sr-only">Hidden</span><span aria-hidden="true">••••</span></span>`;
   return html`<span class=${'money ' + cls}>${fmtUsd(value, { sign, compact, decimals })}</span>`;
 }
 
@@ -92,20 +92,26 @@ export function Button({ kind = 'primary', size = '', onClick, disabled, busy, c
   </button>`;
 }
 
-export function IconButton({ icon, label, onClick, active = false, fill = false, cls = '' }) {
-  return html`<button type="button" class=${`icon-btn ${active ? 'is-active' : ''} ${cls}`} aria-label=${label} aria-pressed=${active} onClick=${onClick}>
-    <${Icon} name=${icon} fill=${fill} />
+export function IconButton({ icon, label, onClick, active = false, toggle = false, fill = false, cls = '' }) {
+  return html`<button
+    type="button"
+    class=${`icon-btn ${active ? 'is-active' : ''} ${cls}`}
+    aria-label=${label}
+    aria-pressed=${toggle ? active : undefined}
+    onClick=${onClick}
+  >
+    <${Icon} name=${icon} fill=${fill} key=${fill ? 'fill' : 'line'} />
   </button>`;
 }
 
+/** A small set of mutually exclusive choices, shown as toggle buttons. */
 export function Segmented({ options, value, onChange, label, cls = '' }) {
-  return html`<div class=${'seg ' + cls} role="tablist" aria-label=${label}>
+  return html`<div class=${'seg ' + cls} role="group" aria-label=${label}>
     ${options.map(
       (o) => html`<button
         type="button"
-        role="tab"
         key=${o.id}
-        aria-selected=${o.id === value}
+        aria-pressed=${o.id === value}
         class=${`seg-item ${o.id === value ? 'is-on' : ''} ${o.tone ? 'tone-' + o.tone : ''}`}
         onClick=${() => o.id !== value && onChange(o.id)}
       >
@@ -134,16 +140,26 @@ export function Empty({ icon = 'info', title, body, action }) {
 export function Ticking({ text, value, cls = '' }) {
   const prev = useRef(value);
   const [flash, setFlash] = useState('');
+  const timer = useRef(null);
   useEffect(() => {
     const before = prev.current;
     prev.current = value;
-    if (before == null || value == null || before === value) return undefined;
+    // a pause in live values (scrubbing the chart, say) ends any flash in progress
+    if (before == null || value == null || before === value) {
+      if (value == null) {
+        clearTimeout(timer.current);
+        setFlash('');
+      }
+      return;
+    }
     setFlash(value > before ? 'up' : 'down');
-    const t = setTimeout(() => setFlash(''), 420);
-    return () => clearTimeout(t);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setFlash(''), 420);
   }, [value]);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const chars = String(text).split('');
-  return html`<span class=${`ticking ${flash ? 'flash-' + flash : ''} ${cls}`} aria-label=${text}>
+  return html`<span class=${`ticking ${flash ? 'flash-' + flash : ''} ${cls}`}>
+    <span class="sr-only">${text}</span>
     ${chars.map((ch, i) =>
       /\d/.test(ch)
         ? html`<span class="digit" aria-hidden="true" key=${chars.length - i}>${ch}</span>`

@@ -120,15 +120,19 @@ function capitalise(s) {
 
 // ---------------------------------------------------------------- credentials
 
+let memoryKeys = null; // set only when the browser would not store the key
+
 export function loadKeys() {
   try {
     const raw = localStorage.getItem(KEYS_STORAGE);
-    if (!raw) return null;
-    const v = JSON.parse(raw);
-    return v && v.clientId && v.clientSecret ? v : null;
+    if (raw) {
+      const v = JSON.parse(raw);
+      if (v && typeof v.clientId === 'string' && typeof v.clientSecret === 'string' && v.clientId && v.clientSecret) return v;
+    }
   } catch {
-    return null;
+    /* unreadable storage: fall back to memory */
   }
+  return memoryKeys;
 }
 
 /** Returns false when the browser would not keep them (private mode, storage full). */
@@ -143,6 +147,7 @@ export function saveKeys(keys) {
 
 export function clearKeys() {
   token = null;
+  memoryKeys = null;
   generation++;
   try {
     localStorage.removeItem(KEYS_STORAGE);
@@ -163,6 +168,7 @@ async function send(method, params, { headers, post, signal } = {}) {
     else signal.addEventListener('abort', () => ctrl.abort(signal.reason), { once: true });
   }
   let res;
+  let body = null;
   try {
     if (post) {
       res = await fetch(BASE + method, {
@@ -180,6 +186,14 @@ async function send(method, params, { headers, post, signal } = {}) {
       const q = qs.toString();
       res = await fetch(BASE + method + (q ? '?' + q : ''), { headers, signal: ctrl.signal, cache: 'no-store' });
     }
+    // The timeout covers reading the body too: a stalled download must not hang the caller.
+    try {
+      body = await res.json();
+    } catch (e) {
+      // cut off or timed out mid-body: a connection failure, not an answer
+      if (ctrl.signal.aborted || res.ok) throw e;
+      /* an error page that is not JSON: handled below by status */
+    }
   } catch (e) {
     if (signal && signal.aborted) throw e; // the caller cancelled: not an error to report
     const timedOut = ctrl.signal.aborted;
@@ -188,12 +202,6 @@ async function send(method, params, { headers, post, signal } = {}) {
     clearTimeout(timer);
   }
 
-  let body = null;
-  try {
-    body = await res.json();
-  } catch {
-    /* non-JSON body: handled below */
-  }
   if (body && body.error) {
     const e = body.error;
     throw new DeribitError(e.message || 'error', { code: e.code, data: e.data || null, method, status: res.status });
@@ -244,7 +252,9 @@ export function adoptKeys(keys, authResult) {
   pendingToken = null;
   token = null;
   if (authResult) storeToken(authResult);
-  return saveKeys(keys);
+  const kept = saveKeys(keys);
+  memoryKeys = kept ? null : keys;
+  return kept;
 }
 
 async function freshToken() {

@@ -30,20 +30,34 @@ export function SheetHost({ render }) {
     return () => clearTimeout(t);
   }, [sheet]);
 
+  // Render the new sheet in the same pass that opens it, so it can take focus
+  // from the control that opened it before the page behind goes inert.
+  const current = sheet || shown;
+
   // Lock the page behind an open sheet.
   useEffect(() => {
-    document.documentElement.classList.toggle('sheet-open', !!shown);
+    document.documentElement.classList.toggle('sheet-open', !!current);
     return () => document.documentElement.classList.remove('sheet-open');
-  }, [!!shown]);
+  }, [!!current]);
 
-  if (!shown) return null;
-  return render(shown, closing);
+  if (!current) return null;
+  return render(current, closing && !sheet);
 }
+
+let openPanels = 0; // sheets mounted right now: a second one is a swap, not an entrance
 
 export function Sheet({ title, closing, children, tall = false, cls = '', onClose = closeSheet }) {
   const panel = useRef(null);
   const drag = useRef(null);
   const [offset, setOffset] = useState(0);
+  const [swap] = useState(() => openPanels > 0);
+
+  useLayoutEffect(() => {
+    openPanels++;
+    return () => {
+      openPanels--;
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -53,7 +67,7 @@ export function Sheet({ title, closing, children, tall = false, cls = '', onClos
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  // Move focus into the dialog so keyboard and screen-reader users land inside it.
+  // Move focus into the dialog, and hand it back to whatever opened it.
   useLayoutEffect(() => {
     const previous = document.activeElement;
     if (panel.current) panel.current.focus({ preventScroll: true });
@@ -88,8 +102,8 @@ export function Sheet({ title, closing, children, tall = false, cls = '', onClos
     setOffset(0);
   };
 
-  return html`<div class=${`sheet-layer ${closing ? 'is-closing' : ''}`}>
-    <div class="scrim" onClick=${onClose}></div>
+  return html`<div class=${`sheet-layer ${closing ? 'is-closing' : ''} ${swap ? 'is-swap' : ''}`}>
+    <div class="scrim" onClick=${() => onClose()}></div>
     <section
       ref=${panel}
       class=${`sheet ${tall ? 'sheet-tall' : ''} ${cls}`}
@@ -114,7 +128,7 @@ export function SheetHeader({ title, sub, left, onClose = closeSheet }) {
       <h2>${title}</h2>
       ${sub ? html`<p>${sub}</p>` : null}
     </div>
-    <button type="button" class="icon-btn quiet" aria-label="Close" onClick=${onClose}><${Icon} name="close" size=${20} /></button>
+    <button type="button" class="icon-btn quiet" aria-label="Close" onClick=${() => onClose()}><${Icon} name="close" size=${20} /></button>
   </header>`;
 }
 
@@ -144,6 +158,24 @@ export function Keypad({ onKey, decimals = true }) {
     hold.current = null;
   };
   useEffect(() => stop, []);
+
+  // A physical keyboard types into the keypad too.
+  const live = useRef(null);
+  live.current = { onKey, decimals };
+  useEffect(() => {
+    const onDown = (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target;
+      if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      const k = /^[0-9]$/.test(e.key) ? e.key : e.key === '.' || e.key === ',' ? '.' : e.key === 'Backspace' ? 'del' : null;
+      if (!k || (k === '.' && !live.current.decimals)) return;
+      e.preventDefault();
+      live.current.onKey(k);
+    };
+    addEventListener('keydown', onDown);
+    return () => removeEventListener('keydown', onDown);
+  }, []);
+
   const press = (k) => {
     buzz(4);
     onKey(k);
@@ -154,7 +186,7 @@ export function Keypad({ onKey, decimals = true }) {
     if (k !== 'del') return;
     stop();
     hold.current = setTimeout(() => {
-      hold.current = setInterval(() => onKey('del'), 70);
+      hold.current = setInterval(() => live.current.onKey('del'), 70);
     }, 380);
   };
   return html`<div class="keypad" onPointerUp=${stop} onPointerLeave=${stop} onPointerCancel=${stop}>
@@ -179,8 +211,8 @@ export function Keypad({ onKey, decimals = true }) {
 }
 
 /**
- * Drag the thumb to the end to confirm. Also works from the keyboard
- * (Enter or Space) for people who cannot drag.
+ * Drag the thumb to the end and let go to confirm. People who cannot drag
+ * (keyboard, screen reader, switch control) activate the thumb instead.
  */
 export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false, busy = false }) {
   const track = useRef(null);
@@ -195,6 +227,14 @@ export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false
       setX(0);
     }
   }, [busy]);
+
+  // If the order stops being valid mid-drag, let go of the thumb and send nothing.
+  useEffect(() => {
+    if (disabled && !done) {
+      drag.current = null;
+      setX(0);
+    }
+  }, [disabled]);
 
   const maxX = () => (track.current ? track.current.getBoundingClientRect().width - THUMB - 8 : 0);
   const fire = () => {
@@ -217,11 +257,18 @@ export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false
     if (!drag.current) return;
     setX(Math.max(0, Math.min(maxX(), e.clientX - drag.current.startX)));
   };
+  // Only a deliberate release at the end confirms.
   const onUp = () => {
     if (!drag.current) return;
     drag.current = null;
-    if (x >= maxX() * 0.9) fire();
+    if (x >= maxX() * 0.9 && !disabled && !busy && !done) fire();
     else setX(0);
+  };
+  // A gesture the system took over (edge swipe, incoming call) confirms nothing.
+  const onCancel = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    setX(0);
   };
   const pct = maxX() > 0 ? x / maxX() : 0;
 
@@ -229,7 +276,7 @@ export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false
     ref=${track}
     class=${`slide tone-${tone} ${disabled ? 'is-disabled' : ''} ${busy || done ? 'is-busy' : ''} ${drag.current ? 'is-dragging' : ''}`}
   >
-    <div class="slide-fill" style=${`width:${x + THUMB + 4}px`}></div>
+    <div class="slide-fill" style=${`width:${x + THUMB + 8}px`}></div>
     <span class="slide-label" style=${`opacity:${Math.max(0, 1 - pct * 1.6)}`}>${label}</span>
     <button
       type="button"
@@ -240,12 +287,17 @@ export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false
       onPointerDown=${onDown}
       onPointerMove=${onMove}
       onPointerUp=${onUp}
-      onPointerCancel=${onUp}
+      onPointerCancel=${onCancel}
+      onLostPointerCapture=${onCancel}
       onKeyDown=${(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           fire();
         }
+      }}
+      onClick=${(e) => {
+        // assistive activation arrives as a click with no pointer behind it
+        if (e.detail === 0) fire();
       }}
     >
       ${busy || done ? html`<span class="spinner" aria-hidden="true"></span>` : html`<${Icon} name="chevron" size=${24} />`}
