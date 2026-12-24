@@ -50,8 +50,7 @@ export function roundPrice(price, instrument, mode = 'round') {
 /** Order amount (base units) for a USD notional, floored to the instrument's lot. */
 export function amountForNotional(notionalUsd, price, instrument) {
   if (!(notionalUsd > 0) || !(price > 0) || !instrument) return 0;
-  const step = instrument.contract_size || instrument.min_trade_amount;
-  const amt = roundToStep(notionalUsd / price, step, 'floor');
+  const amt = roundToStep(notionalUsd / price, instrument.min_trade_amount, 'floor');
   return amt >= instrument.min_trade_amount - EPS ? amt : 0;
 }
 
@@ -133,7 +132,7 @@ export function fmtPct(value, { sign = true, decimals = 2 } = {}) {
 /** Base-asset amount, with the precision of the instrument lot. */
 export function fmtAmount(amount, instrument) {
   if (amount == null || !Number.isFinite(amount)) return DASH;
-  const step = instrument ? instrument.contract_size || instrument.min_trade_amount : null;
+  const step = instrument ? instrument.min_trade_amount : null;
   const a = Math.abs(amount);
   if (step) return fixed(a, 0, Math.min(decimalsOf(step), 8));
   return fixed(a, 0, a >= 100 ? 2 : 6);

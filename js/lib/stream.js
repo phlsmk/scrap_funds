@@ -1,25 +1,34 @@
 // Live prices for the market on screen.
 //
 // One shared WebSocket carries `ticker.<instrument>.100ms` subscriptions. If
-// the socket cannot be opened or goes quiet, each subscription falls back to
-// polling the REST ticker, so prices keep moving either way.
+// the socket cannot be opened, a subscription is refused, or it goes quiet,
+// the instrument is polled over REST instead, so prices keep moving either way.
 
 import { WS_URL, pub } from './api.js';
 
-const POLL_MS = 1500;
-const STALE_MS = 8000;
+// The REST ticker allows about one request a second per IP, shared by every
+// tab, so the fallback makes one call at a time and stays well under that.
+const POLL_GAP_MS = 2500;
+const QUIET_MS = 4000; // a streamed instrument silent this long gets polled
+const HEARTBEAT_S = 30;
+const DEAD_MS = (HEARTBEAT_S * 2 + 5) * 1000;
 
-const subs = new Map(); // instrument name -> { onTicker, timer, lastAt }
+const subs = new Map(); // instrument name -> { onTicker, lastAt }
 let ws = null;
 let wsOpen = false;
 let retry = 0;
 let retryTimer = null;
 let msgId = 1;
 let onLive = () => {};
+let live = false;
 let watchdog = null;
 let lastMessageAt = 0;
+let pending = new Set(); // channels to subscribe in the next batch
+let flushTimer = null;
 
 function setLive(v) {
+  if (v === live) return;
+  live = v;
   try {
     onLive(v);
   } catch {
@@ -31,8 +40,19 @@ function wsSend(method, params) {
   if (ws && wsOpen) ws.send(JSON.stringify({ jsonrpc: '2.0', id: msgId++, method, params }));
 }
 
-function channelOf(name) {
-  return `ticker.${name}.100ms`;
+const channelOf = (name) => `ticker.${name}.100ms`;
+const nameOfChannel = (channel) => (typeof channel === 'string' && channel.startsWith('ticker.') ? channel.split('.')[1] : null);
+
+// Subscriptions asked for in the same moment go out as one request.
+function queueSubscribe(name) {
+  pending.add(channelOf(name));
+  if (flushTimer) return;
+  flushTimer = setTimeout(() => {
+    flushTimer = null;
+    const channels = [...pending].filter((c) => subs.has(nameOfChannel(c)));
+    pending = new Set();
+    if (channels.length) wsSend('public/subscribe', { channels });
+  }, 20);
 }
 
 function connect() {
@@ -48,10 +68,9 @@ function connect() {
   socket.onopen = () => {
     if (ws !== socket) return;
     wsOpen = true;
-    retry = 0;
     lastMessageAt = Date.now();
-    wsSend('public/set_heartbeat', { interval: 15 });
-    if (subs.size) wsSend('public/subscribe', { channels: [...subs.keys()].map(channelOf) });
+    wsSend('public/set_heartbeat', { interval: HEARTBEAT_S });
+    for (const name of subs.keys()) queueSubscribe(name);
   };
   socket.onmessage = (ev) => {
     if (ws !== socket) return;
@@ -63,18 +82,19 @@ function connect() {
       return;
     }
     if (msg.method === 'heartbeat') {
+      // the server checks we are still here; anything but a reply gets us dropped
       if (msg.params && msg.params.type === 'test_request') wsSend('public/test', {});
       return;
     }
-    if (msg.method === 'subscription' && msg.params && msg.params.data) {
-      const t = msg.params.data;
-      const sub = subs.get(t.instrument_name);
-      if (sub) {
-        sub.lastAt = Date.now();
-        setLive(true);
-        sub.onTicker(t);
-      }
-    }
+    if (msg.method !== 'subscription' || !msg.params) return;
+    const name = nameOfChannel(msg.params.channel);
+    const sub = name ? subs.get(name) : null;
+    const t = msg.params.data;
+    if (!sub || !t || t.instrument_name !== name) return;
+    sub.lastAt = Date.now();
+    retry = 0; // prices are flowing: the next reconnect can be quick again
+    setLive(true);
+    sub.onTicker(t);
   };
   const drop = () => {
     if (ws !== socket) return;
@@ -97,14 +117,11 @@ function connect() {
 function scheduleReconnect() {
   clearTimeout(retryTimer);
   if (!subs.size) return;
-  const delay = Math.min(30000, 1000 * 2 ** Math.min(retry++, 5));
+  const delay = Math.min(60000, 1500 * 2 ** Math.min(retry++, 6));
   retryTimer = setTimeout(connect, delay);
 }
 
-function disconnect() {
-  clearTimeout(retryTimer);
-  clearInterval(watchdog);
-  watchdog = null;
+function closeSocket() {
   const socket = ws;
   ws = null;
   wsOpen = false;
@@ -118,43 +135,56 @@ function disconnect() {
   setLive(false);
 }
 
-// Polls a subscription's ticker whenever the stream has not delivered recently.
-function startPolling(name, sub) {
-  const tick = async () => {
-    if (!subs.has(name)) return;
-    const hidden = typeof document !== 'undefined' && document.hidden;
-    if (!hidden && Date.now() - sub.lastAt > POLL_MS * 1.5) {
-      try {
-        const t = await pub('ticker', { instrument_name: name });
-        if (subs.get(name) === sub) sub.onTicker(t);
-      } catch {
-        /* the next tick tries again */
-      }
-    }
-    if (subs.get(name) === sub) sub.timer = setTimeout(tick, POLL_MS);
-  };
-  tick();
+// ---------------------------------------------------------------- polling
+
+let pollTimer = null;
+let pollBusy = false;
+let pollFailures = 0;
+let pollTurn = 0;
+
+function schedulePoll(delay) {
+  clearTimeout(pollTimer);
+  pollTimer = subs.size ? setTimeout(pollOnce, delay) : null;
+}
+
+// One request at a time, taking instruments in turn.
+async function pollOnce() {
+  pollTimer = null;
+  if (pollBusy || !subs.size) return;
+  const hidden = typeof document !== 'undefined' && document.hidden;
+  const now = Date.now();
+  const due = [...subs.entries()].filter(([, sub]) => now - sub.lastAt > QUIET_MS);
+  if (hidden || !due.length) {
+    schedulePoll(1000);
+    return;
+  }
+  const [name, sub] = due[pollTurn++ % due.length];
+  pollBusy = true;
+  let wait = POLL_GAP_MS;
+  try {
+    const t = await pub('ticker', { instrument_name: name });
+    pollFailures = 0;
+    if (subs.get(name) === sub) sub.onTicker(t);
+  } catch (e) {
+    // back off, and back off hard when the exchange says we are asking too often
+    pollFailures++;
+    wait = Math.min(60000, (e && e.isRateLimit ? 10000 : POLL_GAP_MS) * 2 ** Math.min(pollFailures, 4));
+  }
+  pollBusy = false;
+  schedulePoll(wait);
 }
 
 function startWatchdog() {
   if (watchdog) return;
   watchdog = setInterval(() => {
-    // a socket that stays silent is treated as dead and rebuilt
-    if (ws && wsOpen && Date.now() - lastMessageAt > STALE_MS * 3) {
-      const socket = ws;
-      ws = null;
-      wsOpen = false;
-      setLive(false);
-      try {
-        socket.close();
-      } catch {
-        /* already closed */
-      }
+    // a socket that stays silent past two heartbeats is dead: rebuild it
+    if (ws && wsOpen && Date.now() - lastMessageAt > DEAD_MS) {
+      closeSocket();
       scheduleReconnect();
     }
-    let anyLive = false;
-    for (const sub of subs.values()) if (Date.now() - sub.lastAt < STALE_MS) anyLive = true;
-    if (!anyLive || !wsOpen) setLive(false);
+    let streaming = false;
+    for (const sub of subs.values()) if (Date.now() - sub.lastAt < QUIET_MS * 2) streaming = true;
+    if (!streaming || !wsOpen) setLive(false);
   }, 4000);
 }
 
@@ -166,26 +196,35 @@ function startWatchdog() {
  */
 export function openTicker(name, onTicker, onLiveChange) {
   if (onLiveChange) onLive = onLiveChange;
-  const sub = { onTicker, timer: null, lastAt: 0 };
+  const sub = { onTicker, lastAt: 0 };
   subs.set(name, sub);
-  startPolling(name, sub);
   startWatchdog();
-  if (ws && wsOpen) wsSend('public/subscribe', { channels: [channelOf(name)] });
+  if (!pollTimer && !pollBusy) schedulePoll(0);
+  if (ws && wsOpen) queueSubscribe(name);
   else connect();
   return () => {
     if (subs.get(name) !== sub) return;
-    clearTimeout(sub.timer);
     subs.delete(name);
     if (ws && wsOpen) wsSend('public/unsubscribe', { channels: [channelOf(name)] });
-    if (!subs.size) disconnect();
+    if (!subs.size) {
+      clearTimeout(retryTimer);
+      clearTimeout(pollTimer);
+      pollTimer = null;
+      clearInterval(watchdog);
+      watchdog = null;
+      closeSocket();
+    }
   };
 }
 
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && subs.size && !ws) {
+    if (document.hidden || !subs.size) return;
+    if (!ws) {
       retry = 0;
+      clearTimeout(retryTimer);
       connect();
     }
+    if (!pollTimer && !pollBusy) schedulePoll(0);
   });
 }

@@ -26,49 +26,76 @@ export class DeribitError extends Error {
   get isNetwork() {
     return this.code === 'network' || this.code === 'timeout';
   }
+  /** The API key lacks the scope for this one call (the key itself is fine). */
+  get isScope() {
+    return this.code === 13021;
+  }
   get isRateLimit() {
-    return this.code === 10028 || this.status === 429;
+    return this.code === 10028 || this.code === 10066 || this.code === 'http429';
+  }
+  /** Worth trying again shortly: the exchange was busy, not the request wrong. */
+  get isTransient() {
+    return this.isNetwork || this.code === 'http429' || TRANSIENT_CODES.has(this.code);
   }
 }
 
-const AUTH_CODES = new Set([13004, 13009, 13010, 13021, 13068]);
-const TOKEN_CODES = new Set([13009]);
+// Codes from Deribit's complete RPC error reference.
+const AUTH_CODES = new Set([10000, 13004, 13009, 14071]); // the key or token was refused
+const TOKEN_CODES = new Set([13009]); // the access token is no longer valid
+const TRANSIENT_CODES = new Set([10028, 10040, 10047, 10066, 11051, 13028, 13503]);
 
 // Plain-language versions of the errors a trader is likely to meet.
 const FRIENDLY = {
-  10000: 'Deribit refused that request.',
+  10000: 'Deribit needs you to connect again.',
+  10002: 'That size is too small for this market.',
+  10003: 'That order would trade against one of your own.',
   10004: 'That order no longer exists.',
+  10005: 'That price is too far below the market.',
+  10006: 'That price is too far below the market.',
+  10007: 'That price is too far above the market.',
   10009: 'Not enough funds for this order.',
-  10010: 'That position is already closed.',
+  10010: 'That order is already closed.',
   10011: 'That price is not allowed right now.',
-  10012: 'That price is not allowed right now.',
-  10020: 'That size is not valid for this market.',
-  10021: 'That size is too large for this market.',
-  10022: 'That size is too small for this market.',
-  10023: 'That size is too large for this market.',
-  10025: 'That price is not on a valid tick.',
+  10012: 'This market is closed right now.',
+  10018: 'That would make the position larger than this market allows.',
+  10019: 'Trading is locked on this account.',
+  10020: 'This market is not available.',
+  10021: 'That size is not valid for this market.',
+  10023: 'That price is not valid.',
+  10026: 'That price is not on a valid tick.',
+  10027: 'That size is not valid for this market.',
   10028: 'Too many requests. Give it a second.',
-  10041: 'This market is closed for settlement. Try again shortly.',
-  10043: 'That price is too far from the market.',
-  10047: 'This market is closed.',
-  10049: 'The order would be reduce-only but there is nothing to reduce.',
+  10034: 'That trigger price is on the wrong side of the current price.',
+  10035: 'That trigger price is on the wrong side of the current price.',
+  10039: 'Not enough USDC for this order.',
+  10040: 'Deribit is busy. Try again.',
+  10041: 'This market is settling. Try again in a moment.',
+  10043: 'That price is not on a valid tick.',
+  10044: 'That trigger price is not on a valid tick.',
+  10047: 'Deribit is busy. Try again.',
+  10066: 'Too many requests. Give it a second.',
   11008: 'That order is already filled.',
-  11029: 'This market is not open for trading.',
-  11030: 'This market is not open for trading.',
-  11035: 'No orders could be placed. Check your balance.',
+  11035: 'You have too many stop and take-profit orders open.',
+  11036: 'That trigger price is on the wrong side of the current price.',
   11044: 'That order is no longer open.',
-  11051: 'Deribit is busy right now. Try again.',
-  11072: 'That trigger price would fire immediately.',
-  11073: 'That trigger price would fire immediately.',
+  11051: 'Deribit is under maintenance. Try again later.',
+  11056: 'Deribit is limiting public requests right now. Try again shortly.',
+  11094: 'Deribit had an internal error. Try again.',
   13004: 'Deribit did not accept those API credentials.',
-  13009: 'Your session expired. Reconnecting…',
-  13010: 'Your API key was not found. Connect again.',
-  13021: 'This API key is not allowed to do that. Create one with Trade: read_write and Account: read.',
-  13068: 'This API key was disabled.',
-  13778: 'Trading is restricted for this account.',
-  13780: 'This market is locked right now.',
-  13781: 'This market is locked right now.',
-  13888: 'The request timed out at Deribit. Check whether it went through.',
+  13009: 'Your session ended. Connect again.',
+  13021: 'This API key is not allowed to do that. It needs Account: read and Trade: read_write.',
+  13028: 'Deribit is temporarily unavailable. Try again.',
+  13503: 'Deribit is temporarily unavailable. Try again.',
+  13888: 'Deribit did not process that in time. Nothing was placed.',
+  14071: 'This API key has expired. Create a new one.',
+  // raised by this app before anything is sent
+  no_keys: 'Connect your account first.',
+  amount_too_small: 'That size is too small for this market.',
+  invalid_price: 'Enter a valid price.',
+  wrong_side: 'That trigger price is on the wrong side of the current price.',
+  unknown_instrument: 'This market is not available.',
+  unknown_outcome: 'No answer from Deribit, so the order may or may not have gone through. Check Portfolio before trying again.',
+  http429: 'Too many connections to Deribit. Close other tabs and try again.',
 };
 
 export function describeError(err) {
@@ -76,6 +103,9 @@ export function describeError(err) {
   if (err instanceof DeribitError) {
     if (err.code === 'network') return 'No connection to Deribit. Check your network.';
     if (err.code === 'timeout') return 'Deribit took too long to answer.';
+    if (err.code === 13009 && err.data && err.data.reason === 'bad_ip') {
+      return 'This API key only works from other IP addresses. Remove its IP whitelist on Deribit.';
+    }
     if (FRIENDLY[err.code]) return FRIENDLY[err.code];
     const reason = err.data && (err.data.reason || err.data.param);
     const text = String(err.message || 'error').replace(/_/g, ' ');
@@ -169,8 +199,8 @@ async function send(method, params, { headers, post, signal } = {}) {
     throw new DeribitError(e.message || 'error', { code: e.code, data: e.data || null, method, status: res.status });
   }
   if (!res.ok || !body || !('result' in body)) {
-    throw new DeribitError(res.status === 429 ? 'too_many_requests' : 'bad_response', {
-      code: res.status === 429 ? 10028 : 'http',
+    throw new DeribitError(res.status === 429 ? 'too_many_connections' : 'bad_response', {
+      code: res.status === 429 ? 'http429' : 'http',
       method,
       status: res.status,
     });
@@ -226,7 +256,7 @@ async function freshToken() {
     try {
       result = await send('public/auth', { grant_type: 'refresh_token', refresh_token: token.refresh }, { post: true });
     } catch (e) {
-      if (e.isNetwork || e.isRateLimit) throw e;
+      if (e.isTransient) throw e;
       result = null; // refresh token no longer valid: fall back to the key
     }
   }
@@ -256,15 +286,21 @@ export function pub(method, params, opts) {
   return send('public/' + method, params, opts);
 }
 
-/** Private call with the stored API key. Re-authenticates once on an expired token. */
+/**
+ * Private call with the stored API key. An expired token (13009) is refused
+ * before the request does anything, so it is safe to sign in again and resend
+ * once, orders included.
+ */
 export async function priv(method, params, opts = {}) {
   const gen = generation;
   let t = await ensureToken();
   try {
     return await guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
   } catch (e) {
-    if (!(e instanceof DeribitError) || !TOKEN_CODES.has(e.code) || opts.noRetry) throw e;
-    t = await ensureToken(true);
+    if (!(e instanceof DeribitError) || !TOKEN_CODES.has(e.code) || gen !== generation) throw e;
+    // Each refresh invalidates the previous token pair. If a parallel call has
+    // already replaced the token this request failed with, just use the new one.
+    t = await ensureToken(token === t || !token);
     return guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
   }
 }

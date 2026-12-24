@@ -37,7 +37,8 @@ let state = {
   account: { summary: null, ts: 0, error: null },
   positions: { list: [], ts: 0 },
   orders: { list: [], ts: 0 },
-  trades: { list: [], status: 'idle', hasMore: false, error: null },
+  trades: { list: [], status: 'idle', hasMore: false, error: null, phase: 'recent', cursor: null },
+  scopeError: null, // set when the API key lacks a permission the app needs
   sheet: null, // { type, ...props }
   toasts: [],
   prefs: loadPrefs(),
@@ -262,7 +263,7 @@ function isUsdcPerp(i) {
   return (
     i.kind === 'future' &&
     i.settlement_period === 'perpetual' &&
-    (i.instrument_type || i.future_type) === 'linear' &&
+    i.instrument_type === 'linear' &&
     i.quote_currency === CURRENCY &&
     (i.settlement_currency || CURRENCY) === CURRENCY
   );
@@ -314,11 +315,27 @@ export function retryMarkets() {
 // Live ticker for the market on screen: streamed when possible, polled otherwise.
 const watchers = new Map(); // instrument name -> { count, close }
 
+// Streamed tickers can arrive ten times a second; the screen needs a few.
+const TICK_MS = 300;
+const pendingTicks = new Map();
+let tickTimer = null;
+
+function flushTicks() {
+  tickTimer = null;
+  if (!pendingTicks.size) return;
+  const next = { ...state.tickers };
+  for (const [name, t] of pendingTicks) next[name] = t;
+  pendingTicks.clear();
+  set({ tickers: next });
+}
+
 function applyTicker(t) {
   if (!t || !t.instrument_name) return;
-  const prev = state.tickers[t.instrument_name];
+  const prev = pendingTicks.get(t.instrument_name) || state.tickers[t.instrument_name];
   if (prev && prev.timestamp > t.timestamp) return;
-  set((s) => ({ tickers: { ...s.tickers, [t.instrument_name]: t } }));
+  pendingTicks.set(t.instrument_name, t);
+  if (!state.tickers[t.instrument_name]) flushTicks(); // show the first price at once
+  else if (!tickTimer) tickTimer = setTimeout(flushTicks, TICK_MS);
 }
 
 export function watchTicker(name) {
@@ -383,31 +400,93 @@ export async function loadChart(name, rangeId, { signal } = {}) {
 
 // ------------------------------------------------------------------ account
 
+const TP_LABEL = 'punt-tp';
+const SL_LABEL = 'punt-sl';
+
+/** Position size in base-asset units, always positive. */
+export function sizeOf(p) {
+  const v = p.size_currency != null && p.size_currency !== 0 ? p.size_currency : p.size;
+  return Math.abs(v || 0);
+}
+
+// Open orders arrive in two shapes: resting orders with a numeric price, and
+// untriggered stop / take orders whose price is the string "market_price".
+function normaliseOrder(o) {
+  const type = String(o.order_type || '');
+  const label = String(o.label || '');
+  const isTrigger = o.order_state === 'untriggered' || /^(stop|take|trailing)/.test(type);
+  const kind = !isTrigger
+    ? null
+    : type.startsWith('take') || label.startsWith(TP_LABEL)
+      ? 'tp'
+      : type.startsWith('stop') || label.startsWith(SL_LABEL)
+        ? 'sl'
+        : 'trigger';
+  return {
+    ...o,
+    isTrigger,
+    kind,
+    limitPrice: typeof o.price === 'number' ? o.price : null,
+    filled_amount: o.filled_amount || 0,
+    remaining: Math.max(0, (o.amount || 0) - (o.filled_amount || 0)),
+  };
+}
+
+// A take-profit or stop-loss this app placed is useless once its position is
+// gone, and could later bite a new position. Cancel such leftovers once.
+const swept = new Set();
+function sweepOrphans(positions, orders) {
+  const held = new Set(positions.map((p) => p.instrument_name));
+  for (const o of orders) {
+    const label = String(o.label || '');
+    const ours = label.startsWith(TP_LABEL) || label.startsWith(SL_LABEL);
+    if (!ours || !o.isTrigger || !o.reduce_only || held.has(o.instrument_name) || swept.has(o.order_id)) continue;
+    swept.add(o.order_id);
+    api.priv('cancel', { order_id: o.order_id }).then(
+      () => accountLoop.kick(),
+      () => {},
+    );
+  }
+}
+
 async function loadAccount() {
   if (state.auth.status === 'none') return;
-  try {
-    const [summary, positions, orders] = await Promise.all([
-      api.priv('get_account_summary', { currency: CURRENCY, extended: true }),
-      api.priv('get_positions', { currency: CURRENCY, kind: 'future' }),
-      api.priv('get_open_orders_by_currency', { currency: CURRENCY, kind: 'future' }),
-    ]);
-    const now = Date.now();
-    set((s) => ({
-      auth: { ...s.auth, status: 'ok', error: null },
-      account: { summary, ts: now, error: null },
-      positions: { list: positions.filter((p) => p.size && p.direction !== 'zero' && p.instrument_name.endsWith('-PERPETUAL')), ts: now },
-      orders: { list: orders.filter((o) => o.instrument_name.endsWith('-PERPETUAL')), ts: now },
-    }));
-  } catch (e) {
-    if (e instanceof DeribitError && e.code === 'stale') throw e;
-    if (e instanceof DeribitError && e.isAuth) {
-      accountLoop.stop();
-      set((s) => ({ auth: { ...s.auth, status: 'error', error: describeError(e) } }));
-    } else {
-      set((s) => ({ account: { ...s.account, error: describeError(e) } }));
-    }
-    throw e;
+  const settle = (p) => p.then((value) => ({ value }), (error) => ({ error }));
+  const [summary, positions, orders] = await Promise.all([
+    settle(api.priv('get_account_summary', { currency: CURRENCY, extended: true })),
+    settle(api.priv('get_positions', { currency: CURRENCY, kind: 'future' })),
+    settle(api.priv('get_open_orders_by_currency', { currency: CURRENCY, kind: 'future' })),
+  ]);
+  const errors = [summary.error, positions.error, orders.error].filter(Boolean);
+  if (errors.some((e) => e instanceof DeribitError && e.code === 'stale')) throw errors[0];
+
+  const refused = errors.find((e) => e instanceof DeribitError && e.isAuth);
+  if (refused) {
+    accountLoop.stop();
+    set((s) => ({ auth: { ...s.auth, status: 'error', error: describeError(refused) } }));
+    throw refused;
   }
+
+  const now = Date.now();
+  const patch = {};
+  if (!summary.error) patch.account = { summary: summary.value, ts: now, error: null };
+  if (!positions.error) {
+    const list = positions.value.filter((p) => sizeOf(p) > 0 && p.direction !== 'zero' && p.instrument_name.endsWith('-PERPETUAL'));
+    patch.positions = { list, ts: now };
+  }
+  if (!orders.error) {
+    patch.orders = { list: orders.value.filter((o) => o.instrument_name.endsWith('-PERPETUAL')).map(normaliseOrder), ts: now };
+  }
+  const first = errors[0];
+  set((s) => ({
+    ...patch,
+    // one answer is enough to know the key works
+    auth: errors.length < 3 ? { ...s.auth, status: 'ok', error: null } : s.auth,
+    account: patch.account || { ...s.account, error: first ? describeError(first) : null },
+    scopeError: errors.some((e) => e instanceof DeribitError && e.isScope) ? describeError(errors.find((e) => e.isScope)) : null,
+  }));
+  if (patch.positions && patch.orders) sweepOrphans(patch.positions.list, patch.orders.list);
+  if (errors.length === 3) throw first;
 }
 
 const accountLoop = new Loop(loadAccount, 3500);
@@ -416,35 +495,39 @@ export function refreshAccount() {
   accountLoop.kick();
 }
 
+const EMPTY_TRADES = { list: [], status: 'idle', hasMore: false, error: null, phase: 'recent', cursor: null };
+
+function resetAccountState(auth) {
+  swept.clear();
+  set({
+    auth,
+    account: { summary: null, ts: 0, error: null },
+    positions: { list: [], ts: 0 },
+    orders: { list: [], ts: 0 },
+    trades: EMPTY_TRADES,
+    scopeError: null,
+  });
+}
+
 /** Verify a pair of API credentials and start using them. Throws a DeribitError on refusal. */
 export async function connect(clientId, clientSecret) {
   const keys = { clientId: clientId.trim(), clientSecret: clientSecret.trim() };
   if (!keys.clientId || !keys.clientSecret) throw new DeribitError('missing', { code: 'missing' });
   const result = await api.verifyKeys(keys);
-  const scope = String(result.scope || '');
+  const scopes = new Set(String(result.scope || '').split(/\s+/));
   const kept = api.adoptKeys(keys, result);
-  set({
-    auth: { status: 'connecting', clientId: keys.clientId, error: null },
-    account: { summary: null, ts: 0, error: null },
-    positions: { list: [], ts: 0 },
-    orders: { list: [], ts: 0 },
-    trades: { list: [], status: 'idle', hasMore: false, error: null },
-  });
   accountLoop.stop();
+  resetAccountState({ status: 'connecting', clientId: keys.clientId, error: null });
   accountLoop.start();
-  return { scope, kept, canTrade: /trade:read_write/.test(scope), canRead: /account:read/.test(scope) };
+  const canTrade = scopes.has('trade:read_write');
+  const canRead = (scopes.has('account:read') || scopes.has('account:read_write')) && (canTrade || scopes.has('trade:read'));
+  return { kept, canTrade, canRead };
 }
 
 export function disconnect() {
   accountLoop.stop();
   api.clearKeys();
-  set({
-    auth: { status: 'none', clientId: '', error: null },
-    account: { summary: null, ts: 0, error: null },
-    positions: { list: [], ts: 0 },
-    orders: { list: [], ts: 0 },
-    trades: { list: [], status: 'idle', hasMore: false, error: null },
-  });
+  resetAccountState({ status: 'none', clientId: '', error: null });
 }
 
 export function retryAuth() {
@@ -456,39 +539,58 @@ export function retryAuth() {
 
 // ------------------------------------------------------------------- trades
 
+// The exchange keeps the last 24 hours of fills in a "recent" store and older
+// ones in a "historical" store, so a full feed pages through one, then the other.
+const TRADES_PAGE = 50;
 let tradesToken = 0;
 
 export async function loadTrades({ more = false } = {}) {
   if (state.auth.status === 'none') return;
   if (more && (state.trades.status === 'loading' || !state.trades.hasMore)) return;
   const mine = ++tradesToken;
+  const prior = more ? state.trades.list : [];
+  let phase = more ? state.trades.phase : 'recent';
+  let cursor = more ? state.trades.cursor : null;
   set((s) => ({ trades: { ...s.trades, status: 'loading', error: null } }));
   try {
-    const params = { currency: CURRENCY, kind: 'future', count: 50, sorting: 'desc' };
-    const prior = more ? state.trades.list : [];
-    if (more && prior.length) params.end_timestamp = prior[prior.length - 1].timestamp;
-    const res = await api.priv('get_user_trades_by_currency_and_time', {
-      ...params,
-      start_timestamp: 0,
-      end_timestamp: params.end_timestamp || Date.now() + 60000,
-    });
-    if (mine !== tradesToken) return;
     const seen = new Set(prior.map((t) => t.trade_id));
-    const fresh = (res.trades || []).filter((t) => t.instrument_name.endsWith('-PERPETUAL') && !seen.has(t.trade_id));
-    set({
-      trades: {
-        list: [...prior, ...fresh],
-        status: 'ready',
-        // a page that brought nothing new means the end, whatever the flag says
-        hasMore: !!res.has_more && (res.trades || []).length > 0 && (!more || fresh.length > 0),
-        error: null,
-      },
-    });
+    const fresh = [];
+    let hasMore = true;
+    // keep going until the page shows something new or the feed really ends
+    for (let guard = 0; guard < 6 && hasMore && !fresh.length; guard++) {
+      const params = { currency: CURRENCY, kind: 'future', count: TRADES_PAGE, sorting: 'desc' };
+      if (cursor) params.end_id = cursor; // inclusive: the boundary trade comes back and is dropped below
+      if (phase === 'historical') params.historical = true;
+      const res = await api.priv('get_user_trades_by_currency', params);
+      if (mine !== tradesToken) return;
+      const raw = res.trades || [];
+      const added = raw.filter((t) => !seen.has(t.trade_id));
+      for (const t of added) {
+        seen.add(t.trade_id);
+        if (t.instrument_name.endsWith('-PERPETUAL')) fresh.push(t);
+      }
+      if (raw.length) cursor = raw[raw.length - 1].trade_id;
+      if (!res.has_more || !added.length) {
+        if (phase === 'recent') phase = 'historical';
+        else hasMore = false;
+      }
+    }
+    set({ trades: { list: [...prior, ...fresh], status: 'ready', hasMore, error: null, phase, cursor } });
   } catch (e) {
     if (mine !== tradesToken) return;
     if (e instanceof DeribitError && e.code === 'stale') return;
     set((s) => ({ trades: { ...s.trades, status: 'error', error: describeError(e) } }));
   }
+}
+
+// Fills returned by an order go straight into the feed, without waiting for a reload.
+function noteFills(trades) {
+  if (!Array.isArray(trades) || !trades.length || state.trades.status === 'idle') return;
+  const seen = new Set(state.trades.list.map((t) => t.trade_id));
+  const fresh = trades.filter((t) => t && t.trade_id && !seen.has(t.trade_id) && String(t.instrument_name).endsWith('-PERPETUAL'));
+  if (!fresh.length) return;
+  fresh.sort((a, b) => b.timestamp - a.timestamp);
+  set((s) => ({ trades: { ...s.trades, list: [...fresh, ...s.trades.list] } }));
 }
 
 // ------------------------------------------------------------------- orders
@@ -497,39 +599,70 @@ function instrumentOf(name) {
   return state.instruments.byName[name] || null;
 }
 
-function afterTrade() {
-  accountLoop.kick();
-  // fills take a moment to reach the trade history
-  setTimeout(() => {
+let labelSeq = 0;
+/** A label unique to one order (64 characters at most), so it can be told apart later. */
+function labelFor(prefix) {
+  return `${prefix}-${Date.now().toString(36)}${(labelSeq++ % 1296).toString(36)}`;
+}
+
+/** What an order response amounts to: how much traded, at what price, and whether any rests. */
+export function outcomeOf(result) {
+  const order = (result && result.order) || {};
+  const trades = (result && result.trades) || [];
+  const traded = trades.reduce((sum, t) => sum + (t.amount || 0), 0);
+  const filled = order.filled_amount != null ? order.filled_amount : traded;
+  const cost = trades.reduce((sum, t) => sum + (t.amount || 0) * (t.price || 0), 0);
+  const avg = order.average_price > 0 ? order.average_price : traded > 0 ? cost / traded : null;
+  const amount = order.amount != null ? order.amount : filled;
+  const state_ = order.order_state || (filled > 0 ? 'filled' : 'cancelled');
+  return {
+    order,
+    trades,
+    filled,
+    amount,
+    avg,
+    resting: state_ === 'open' || state_ === 'untriggered',
+    complete: filled > 0 && filled >= amount - 1e-12,
+    limitPrice: typeof order.price === 'number' ? order.price : null,
+    pnl: trades.reduce((sum, t) => sum + (t.profit_loss || 0), 0),
+    fee: trades.reduce((sum, t) => sum + (t.fee || 0), 0),
+  };
+}
+
+// Sends an order. A dropped connection leaves the outcome unknown, which the
+// person must be told plainly rather than shown as a simple failure.
+async function sendOrder(method, params) {
+  try {
+    const result = await api.priv(method, params);
+    noteFills(result && result.trades);
+    return result;
+  } catch (e) {
+    if (e instanceof DeribitError && e.isNetwork) throw new DeribitError('unknown_outcome', { code: 'unknown_outcome' });
+    throw e;
+  } finally {
     accountLoop.kick();
-    if (state.trades.status !== 'idle') loadTrades();
-  }, 900);
+    setTimeout(() => accountLoop.kick(), 1200);
+  }
 }
 
 /**
  * Place an order.
- * @param {{instrumentName:string, side:'buy'|'sell', amount:number, type?:'market'|'limit', price?:number, reduceOnly?:boolean, label?:string}} o
- * @returns the exchange's `{ order, trades }`
+ * @param {{instrumentName:string, side:'buy'|'sell', amount:number, type?:'market'|'limit', price?:number, reduceOnly?:boolean}} o
+ * @returns the exchange's `{ order, trades }`; read it with `outcomeOf`
  */
 export async function placeOrder(o) {
   const instrument = instrumentOf(o.instrumentName);
-  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'local' });
-  const step = instrument.contract_size || instrument.min_trade_amount;
-  const amount = roundToStep(o.amount, step, 'floor');
-  if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 10022 });
-  const params = { instrument_name: o.instrumentName, amount, type: o.type || 'market', label: o.label || 'punt' };
+  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'unknown_instrument' });
+  const amount = roundToStep(o.amount, instrument.min_trade_amount, 'floor');
+  if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 'amount_too_small' });
+  const params = { instrument_name: o.instrumentName, amount, type: o.type === 'limit' ? 'limit' : 'market', label: labelFor('punt') };
   if (params.type === 'limit') {
     const price = roundPrice(o.price, instrument);
-    if (!(price > 0)) throw new DeribitError('invalid_price', { code: 10011 });
+    if (!(price > 0)) throw new DeribitError('invalid_price', { code: 'invalid_price' });
     params.price = price;
   }
   if (o.reduceOnly) params.reduce_only = true;
-  try {
-    const result = await api.priv(o.side === 'sell' ? 'sell' : 'buy', params, { noRetry: true });
-    return result;
-  } finally {
-    afterTrade();
-  }
+  return sendOrder(o.side === 'sell' ? 'sell' : 'buy', params);
 }
 
 /** Order amount for a USD notional at the current price, or 0 when below the minimum. */
@@ -540,23 +673,27 @@ export function amountFor(instrumentName, notionalUsd, price) {
 /** Close all of a position (fraction 1) or part of it, at market. */
 export async function closePosition(position, fraction = 1) {
   const instrument = instrumentOf(position.instrument_name);
-  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'local' });
-  try {
-    if (fraction >= 0.999) {
-      return await api.priv('close_position', { instrument_name: position.instrument_name, type: 'market' }, { noRetry: true });
+  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'unknown_instrument' });
+  if (fraction >= 0.999) {
+    const result = await sendOrder('close_position', { instrument_name: position.instrument_name, type: 'market' });
+    // with the position gone, its take-profit and stop-loss have nothing left to protect
+    if (outcomeOf(result).complete) {
+      api.priv('cancel_all_by_instrument', { instrument_name: position.instrument_name, type: 'trigger_all' }).then(
+        () => accountLoop.kick(),
+        () => {},
+      );
     }
-    const step = instrument.contract_size || instrument.min_trade_amount;
-    const amount = roundToStep(Math.abs(position.size) * fraction, step, 'floor');
-    if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 10022 });
-    const side = position.direction === 'buy' ? 'sell' : 'buy';
-    return await api.priv(
-      side,
-      { instrument_name: position.instrument_name, amount, type: 'market', reduce_only: true, label: 'punt-close' },
-      { noRetry: true },
-    );
-  } finally {
-    afterTrade();
+    return result;
   }
+  const amount = roundToStep(sizeOf(position) * fraction, instrument.min_trade_amount, 'floor');
+  if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 'amount_too_small' });
+  return sendOrder(position.direction === 'buy' ? 'sell' : 'buy', {
+    instrument_name: position.instrument_name,
+    amount,
+    type: 'market',
+    reduce_only: true,
+    label: labelFor('punt-close'),
+  });
 }
 
 /**
@@ -566,32 +703,29 @@ export async function closePosition(position, fraction = 1) {
  */
 export async function placeTrigger(position, kind, triggerPrice) {
   const instrument = instrumentOf(position.instrument_name);
-  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'local' });
+  if (!instrument) throw new DeribitError('unknown_instrument', { code: 'unknown_instrument' });
   const long = position.direction === 'buy';
   const price = roundPrice(triggerPrice, instrument);
-  if (!(price > 0)) throw new DeribitError('invalid_price', { code: 10011 });
-  try {
-    return await api.priv(
-      long ? 'sell' : 'buy',
-      {
-        instrument_name: position.instrument_name,
-        amount: Math.abs(position.size),
-        type: kind === 'tp' ? 'take_market' : 'stop_market',
-        trigger: 'mark_price',
-        trigger_price: price,
-        reduce_only: true,
-        label: kind === 'tp' ? 'punt-tp' : 'punt-sl',
-      },
-      { noRetry: true },
-    );
-  } finally {
-    afterTrade();
-  }
+  if (!(price > 0)) throw new DeribitError('invalid_price', { code: 'invalid_price' });
+  const mark = priceOf(state, position.instrument_name) ?? position.mark_price;
+  const above = (kind === 'tp') === long; // which side of the mark the trigger belongs on
+  if (mark > 0 && (above ? price <= mark : price >= mark)) throw new DeribitError('wrong_side', { code: 'wrong_side' });
+  const amount = roundToStep(sizeOf(position), instrument.min_trade_amount, 'floor');
+  if (!(amount >= instrument.min_trade_amount)) throw new DeribitError('amount_too_small', { code: 'amount_too_small' });
+  return sendOrder(long ? 'sell' : 'buy', {
+    instrument_name: position.instrument_name,
+    amount,
+    type: kind === 'tp' ? 'take_market' : 'stop_market',
+    trigger: 'mark_price',
+    trigger_price: price,
+    reduce_only: true,
+    label: labelFor(kind === 'tp' ? TP_LABEL : SL_LABEL),
+  });
 }
 
 export async function cancelOrder(orderId) {
   try {
-    return await api.priv('cancel', { order_id: orderId }, { noRetry: true });
+    return await api.priv('cancel', { order_id: orderId });
   } finally {
     accountLoop.kick();
   }
@@ -604,17 +738,51 @@ export function estimateMargins(instrumentName, amount, price, opts) {
 
 // ------------------------------------------------------------- derived views
 
+/** Whole-account figures, whichever margin model the account uses. */
+export function accountView(summary) {
+  if (!summary) return null;
+  const cross = !!summary.cross_collateral_enabled;
+  const marginBalance = summary.margin_balance != null ? summary.margin_balance : summary.equity;
+  return {
+    // with cross collateral the USDC line is only one leg of the account
+    value: cross && summary.total_equity_usd != null ? summary.total_equity_usd : summary.equity,
+    cash: summary.balance,
+    free: summary.available_funds,
+    marginBalance,
+    initialMargin: summary.initial_margin,
+    maintenanceMargin: summary.maintenance_margin,
+    used: marginBalance > 0 ? Math.min(1, Math.max(0, summary.initial_margin / marginBalance)) : 0,
+    health: marginBalance > 0 ? summary.maintenance_margin / marginBalance : 0,
+    cross,
+    model: summary.margin_model || '',
+    funded: summary.available_funds > 0 || marginBalance > 0,
+  };
+}
+
 /** Positions enriched with the freshest mark price the app has. */
 export function livePosition(s, p) {
   const mark = priceOf(s, p.instrument_name) ?? p.mark_price;
-  const size = Math.abs(p.size);
+  const size = sizeOf(p);
   const dir = p.direction === 'sell' ? -1 : 1;
-  // The exchange's figure is authoritative; shift it by any move since it was computed.
+  // Profit since entry as the exchange reports it (floating_profit_loss resets at
+  // each daily settlement), shifted by any price move since it was computed.
+  const reported = p.total_profit_loss != null ? p.total_profit_loss : (p.floating_profit_loss ?? 0);
   const drift = mark != null && p.mark_price != null ? (mark - p.mark_price) * size * dir : 0;
-  const pnl = (p.floating_profit_loss ?? 0) + drift;
+  const pnl = reported + drift;
   const notional = size * (mark ?? p.average_price ?? 0);
-  const cost = size * (p.average_price ?? 0);
   const margin = p.initial_margin > 0 ? p.initial_margin : null;
+
+  // Deribit no longer reports a liquidation price. This is a rough one: the mark
+  // at which the account's margin balance would fall to its maintenance margin
+  // if nothing else in the account moved.
+  let liq = null;
+  const acct = accountView(s.account.summary);
+  if (acct && size > 0 && mark != null && acct.marginBalance > 0) {
+    const cushion = acct.marginBalance - acct.maintenanceMargin;
+    const level = mark - (dir * cushion) / size;
+    liq = cushion <= 0 ? mark : level > 0 ? level : 0; // 0: no price would do it
+  }
+
   return {
     ...p,
     base: baseOf(p.instrument_name),
@@ -623,8 +791,9 @@ export function livePosition(s, p) {
     mark,
     pnl,
     notional,
-    // return on the margin the position ties up, falling back to price move
-    pnlPct: margin ? (pnl / margin) * 100 : cost > 0 ? (pnl / cost) * 100 : null,
+    liq,
+    // return on the margin the position ties up
+    pnlPct: margin ? (pnl / margin) * 100 : null,
     movePct: p.average_price > 0 && mark != null ? ((mark - p.average_price) / p.average_price) * 100 * dir : null,
   };
 }
