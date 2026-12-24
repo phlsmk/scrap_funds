@@ -142,7 +142,7 @@ export function PositionSheet({ sheet, closing }) {
     </div>
     <div class="sheet-foot row-2">
       <${Button} kind="ghost" onClick=${() => closeSheet(() => openMarket(base))}>View market<//>
-      <${Button} kind="primary" onClick=${() => openSheet({ type: 'close', instrumentName: name })}>Close<//>
+      <${Button} kind="primary" onClick=${() => openSheet({ type: 'close', instrumentName: name })}>Close position<//>
     </div>
   <//>`;
 }

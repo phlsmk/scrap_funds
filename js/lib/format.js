@@ -98,7 +98,7 @@ export function fmtUsd(value, { sign = false, compact = false, decimals } = {}) 
   const a = Math.abs(value);
   const prefix = value < 0 ? '−' : sign && value > 0 ? '+' : '';
   if (compact && a >= 1000) return prefix + '$' + fmtCompact(a);
-  const d = decimals ?? (a > 0 && a < 0.01 ? 4 : 2);
+  const d = usdDecimals(value, decimals);
   // a value that rounds to zero must not keep its sign ("−$0.00")
   if (Number(a.toFixed(d)) === 0) return '$' + fixed(0, d);
   return prefix + '$' + fixed(a, d);
@@ -107,25 +107,30 @@ export function fmtUsd(value, { sign = false, compact = false, decimals } = {}) 
 export function fmtCompact(value) {
   if (value == null || !Number.isFinite(value)) return DASH;
   const a = Math.abs(value);
-  const neg = value < 0 ? '−' : '';
-  const units = [
-    [1e12, 'T'],
-    [1e9, 'B'],
-    [1e6, 'M'],
-    [1e3, 'K'],
-  ];
-  for (let i = 0; i < units.length; i++) {
-    const [n, suffix] = units[i];
-    if (a >= n) {
-      const v = a / n;
-      const text = fixed(v, v >= 100 ? 0 : v >= 10 ? 1 : 2);
-      // 999,950 would print as "1,000K": show it as the next unit up instead
-      if (text === '1,000' && i > 0) return neg + '1.00' + units[i - 1][1];
-      return neg + text + suffix;
-    }
+  if (a === 0) return '0';
+  const units = ['', 'K', 'M', 'B', 'T'];
+  let i = 0;
+  let v = a;
+  while (i < units.length - 1 && v >= 1000) {
+    v /= 1000;
+    i++;
   }
-  if (a >= 999.995) return neg + '1.00K';
-  return neg + fixed(a, a >= 100 ? 0 : a >= 1 ? 2 : 4);
+  const digits = (x) => (i === 0 ? (x >= 100 ? 0 : x >= 1 ? 2 : 4) : x >= 100 ? 0 : x >= 10 ? 1 : 2);
+  // rounding can carry into the next unit (999,950 is "1.00M", not "1,000K")
+  if (Number(v.toFixed(digits(v))) >= 1000 && i < units.length - 1) {
+    v /= 1000;
+    i++;
+  }
+  const text = fixed(v, digits(v));
+  const isZero = Number(v.toFixed(digits(v))) === 0;
+  return (value < 0 && !isZero ? '−' : '') + text + units[i];
+}
+
+/** Decimal places `fmtUsd` uses for a value when none are asked for. */
+export function usdDecimals(value, decimals) {
+  if (decimals != null) return decimals;
+  const a = Math.abs(value);
+  return a > 0 && a < 0.01 ? 4 : 2;
 }
 
 /** Percent already expressed in percent units (1.23 -> +1.23%). */

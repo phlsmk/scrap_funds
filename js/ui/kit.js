@@ -2,7 +2,7 @@
 
 import { html, useEffect, useRef, useState } from '../vendor/preact-htm.js';
 import { badgeOf } from '../lib/meta.js';
-import { DASH, fmtPct, fmtUsd, toneOf } from '../lib/format.js';
+import { DASH, fmtPct, fmtUsd, toneOf, usdDecimals } from '../lib/format.js';
 import { useStore } from '../lib/store.js';
 
 const ICONS = {
@@ -75,7 +75,8 @@ export function Delta({ value, decimals = 2, plain = false }) {
 /** A dollar figure that honours the "hide balances" preference. */
 export function Money({ value, sign = false, compact = false, tone = false, decimals }) {
   const hidden = useStore((s) => s.prefs.hideBalances);
-  const cls = tone ? 'tone-' + toneOf(value) : '';
+  // coloured at the precision it is printed at, so "+$0.0040" is not shown in the flat tone
+  const cls = tone ? 'tone-' + toneOf(value, usdDecimals(value ?? 0, decimals)) : '';
   if (hidden) return html`<span class=${'money masked ' + cls}><span class="sr-only">Hidden</span><span aria-hidden="true">••••</span></span>`;
   return html`<span class=${'money ' + cls}>${fmtUsd(value, { sign, compact, decimals })}</span>`;
 }

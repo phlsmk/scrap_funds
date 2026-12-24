@@ -63,7 +63,7 @@ export function categoryOf(instrument) {
   if (COMMODITIES.has(base)) return 'commodities';
   if (STOCKS.has(base)) return 'stocks';
   const u = String(instrument.underlying_type || '').toLowerCase();
-  if (u === 'crypto') return 'crypto';
+  if (u.startsWith('crypto')) return 'crypto'; // includes crypto indices such as COIN50
   if (u.includes('commod')) return 'commodities';
   if (u.includes('equit') || u.includes('stock') || u.includes('etf') || u.includes('index')) return 'stocks';
   if (u.includes('private') || u.includes('ipo')) return 'private';
@@ -97,12 +97,12 @@ function hash(str) {
 export function badgeOf(base) {
   const h = hash(base);
   const hue = h % 360;
-  const hue2 = (hue + 40 + ((h >> 9) % 50)) % 360;
+  const hue2 = (hue + 40 + ((h >>> 9) % 50)) % 360;
   const letters = base.replace(/^1000/, '').slice(0, base.length > 4 ? 3 : 4);
   return {
     from: `hsl(${hue} 78% 62%)`,
     to: `hsl(${hue2} 82% 46%)`,
-    angle: 120 + ((h >> 4) % 90),
+    angle: 120 + ((h >>> 4) % 90),
     text: letters.length > 3 ? letters.slice(0, 3) : letters,
   };
 }

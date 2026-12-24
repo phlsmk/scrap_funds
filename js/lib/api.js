@@ -206,7 +206,7 @@ async function send(method, params, { headers, post, signal } = {}) {
     const e = body.error;
     throw new DeribitError(e.message || 'error', { code: e.code, data: e.data || null, method, status: res.status });
   }
-  if (!res.ok || !body || !('result' in body)) {
+  if (!res.ok || !body || typeof body !== 'object' || !('result' in body)) {
     throw new DeribitError(res.status === 429 ? 'too_many_connections' : 'bad_response', {
       code: res.status === 429 ? 'http429' : 'http',
       method,
@@ -307,7 +307,9 @@ export async function priv(method, params, opts = {}) {
   try {
     return await guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
   } catch (e) {
-    if (!(e instanceof DeribitError) || !TOKEN_CODES.has(e.code) || gen !== generation) throw e;
+    // an answer (even a refusal) for credentials that are no longer in use says nothing about the current ones
+    if (gen !== generation) throw new DeribitError('credentials_changed', { code: 'stale' });
+    if (!(e instanceof DeribitError) || !TOKEN_CODES.has(e.code)) throw e;
     // Each refresh invalidates the previous token pair. If a parallel call has
     // already replaced the token this request failed with, just use the new one.
     t = await ensureToken(token === t || !token);

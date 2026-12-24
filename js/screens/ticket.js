@@ -67,7 +67,7 @@ function summarise(out) {
   return 'Nothing filled';
 }
 
-function Result({ result, instrument, side, onDone, closing }) {
+function Result({ result, instrument, side, reduced, onDone, closing }) {
   const base = baseOf(instrument.instrument_name);
   const out = outcomeOf(result);
   const long = side === 'buy';
@@ -76,8 +76,9 @@ function Result({ result, instrument, side, onDone, closing }) {
   let title;
   let body;
   if (out.complete) {
-    title = `${long ? 'Long' : 'Short'} ${fmtAmount(out.filled, instrument)} ${base}`;
-    body = html`Filled at $${fmtPrice(out.avg, instrument)}. Worth <${Money} value=${out.filled * out.avg} />.`;
+    // an order that only cut an opposite position did not open a long or a short
+    title = `${reduced ? (long ? 'Bought' : 'Sold') : long ? 'Long' : 'Short'} ${fmtAmount(out.filled, instrument)} ${base}`;
+    body = html`Filled at $${fmtPrice(out.avg, instrument)}. Worth <${Money} value=${out.filled * out.avg} />.${reduced ? ' This reduced your position.' : ''}`;
   } else if (out.filled > 0) {
     mark = 'warn';
     icon = 'info';
@@ -190,7 +191,7 @@ export function TicketSheet({ sheet, closing }) {
   }, [instrument, notional, type, limitPrice, price, amount, minNotional, connected, reducing, available, needed]);
 
   if (!instrument) return null;
-  if (result) return html`<${Result} result=${result.res} instrument=${instrument} side=${result.side} onDone=${closeSheet} closing=${closing} />`;
+  if (result) return html`<${Result} result=${result.res} instrument=${instrument} side=${result.side} reduced=${result.reduced} onDone=${closeSheet} closing=${closing} />`;
 
   const onKey = (k) => {
     if (busy) return;
@@ -241,10 +242,11 @@ export function TicketSheet({ sheet, closing }) {
     setBusy(true);
     setError('');
     const sent = { side, type, amount, price: type === 'limit' ? limitPrice : undefined };
+    const reduced = reducing;
     try {
       const res = await placeOrder({ instrumentName: name, ...sent });
       buzz([12, 60, 24]);
-      if (shown()) setResult({ res, side: sent.side });
+      if (shown()) setResult({ res, side: sent.side, reduced });
       else {
         const out = outcomeOf(res);
         toast(summarise(out), { tone: out.filled > 0 || out.resting ? 'good' : 'bad', detail: `${base} ${sent.side === 'buy' ? 'long' : 'short'}` });
