@@ -1,0 +1,350 @@
+{
+ "private_no_auth": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/private/get_account_summary?currency=USDC",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13009,
+    "data": {
+     "reason": "invalid_token"
+    },
+    "message": "unauthorized"
+   },
+   "testnet": true,
+   "usIn": 1797588857523006,
+   "usOut": 1797588857523038,
+   "usDiff": 32
+  }
+ },
+ "private_bogus_basic": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/private/get_account_summary?currency=USDC",
+   "headers": {
+    "Authorization": "Basic base64(bogusid:bogussecret)"
+   }
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13004,
+    "message": "invalid_credentials"
+   },
+   "testnet": true,
+   "usIn": 1797588858143536,
+   "usOut": 1797588858143608,
+   "usDiff": 72
+  }
+ },
+ "private_bogus_bearer": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/private/get_account_summary?currency=USDC",
+   "headers": {
+    "Authorization": "Bearer bogus.token.value"
+   }
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13009,
+    "data": {
+     "reason": "invalid_token"
+    },
+    "message": "unauthorized"
+   },
+   "testnet": true,
+   "usIn": 1797588858714763,
+   "usOut": 1797588858714838,
+   "usDiff": 75
+  }
+ },
+ "auth_bogus_client_credentials": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/public/auth?grant_type=client_credentials&client_id=bogusid&client_secret=bogussecret",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13004,
+    "message": "invalid_credentials"
+   },
+   "testnet": true,
+   "usIn": 1797588859302513,
+   "usOut": 1797588859302648,
+   "usDiff": 135
+  }
+ },
+ "auth_bogus_client_credentials_post": {
+  "request": {
+   "method": "POST",
+   "url": "https://test.deribit.com/api/v2/public/auth",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "public/auth",
+    "params": {
+     "grant_type": "client_credentials",
+     "client_id": "bogusid",
+     "client_secret": "bogussecret"
+    }
+   }
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "https://example-app.invalid"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13004,
+    "message": "invalid_credentials"
+   },
+   "testnet": true,
+   "usIn": 1797588887844231,
+   "usOut": 1797588887844328,
+   "usDiff": 97
+  }
+ },
+ "ticker_bad_instrument": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/public/ticker?instrument_name=NOPE_USDC-PERPETUAL",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": -32602,
+    "data": {
+     "reason": "wrong format",
+     "param": "instrument_name"
+    },
+    "message": "Invalid params"
+   },
+   "testnet": true,
+   "usIn": 1797588860157255,
+   "usOut": 1797588860157341,
+   "usDiff": 86
+  }
+ },
+ "ticker_bad_instrument_2": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/public/ticker?instrument_name=BTC_USDC-PERP",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": -32602,
+    "data": {
+     "reason": "wrong format",
+     "param": "instrument_name"
+    },
+    "message": "Invalid params"
+   },
+   "testnet": true,
+   "usIn": 1797588878256055,
+   "usOut": 1797588878256139,
+   "usDiff": 84
+  }
+ },
+ "ticker_missing_param": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/public/ticker",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": -32602,
+    "data": {
+     "reason": "value required",
+     "param": "instrument_name"
+    },
+    "message": "Invalid params"
+   },
+   "testnet": true,
+   "usIn": 1797588861305395,
+   "usOut": 1797588861305466,
+   "usDiff": 71
+  }
+ },
+ "method_not_found": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/public/no_such_method",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": -32601,
+    "message": "Method not found"
+   },
+   "testnet": true,
+   "usIn": 1797588860729192,
+   "usOut": 1797588860729258,
+   "usDiff": 66
+  }
+ },
+ "private_buy_no_auth": {
+  "request": {
+   "method": "GET",
+   "url": "https://test.deribit.com/api/v2/private/buy?instrument_name=BTC_USDC-PERPETUAL&amount=0.0001&type=market",
+   "headers": {}
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "*"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13009,
+    "data": {
+     "reason": "invalid_token"
+    },
+    "message": "unauthorized"
+   },
+   "testnet": true,
+   "usIn": 1797588861896265,
+   "usOut": 1797588861896326,
+   "usDiff": 61
+  }
+ },
+ "post_private_root_no_auth_with_id_7": {
+  "request": {
+   "method": "POST",
+   "url": "https://test.deribit.com/api/v2",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "private/get_account_summary",
+    "params": {
+     "currency": "USDC"
+    }
+   }
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "https://example-app.invalid"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 13009,
+    "data": {
+     "reason": "invalid_token"
+    },
+    "message": "unauthorized"
+   },
+   "testnet": true,
+   "usIn": 1797588886367339,
+   "usOut": 1797588886367473,
+   "usDiff": 134
+  }
+ },
+ "post_body_method_mismatches_url_path": {
+  "request": {
+   "method": "POST",
+   "url": "https://test.deribit.com/api/v2/public/get_time",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 42,
+    "method": "public/ticker",
+    "params": {
+     "instrument_name": "BTC_USDC-PERPETUAL"
+    }
+   }
+  },
+  "http_status": 400,
+  "response_cors_headers": {
+   "access-control-allow-headers": "Authorization,User-Agent,Range,X-Requested-With,Content-Type,Partner",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "access-control-allow-origin": "https://example-app.invalid"
+  },
+  "body": {
+   "jsonrpc": "2.0",
+   "error": {
+    "code": 11050,
+    "message": "bad_request"
+   },
+   "testnet": true,
+   "usIn": 1797588885194241,
+   "usOut": 1797588885194274,
+   "usDiff": 33
+  }
+ }
+}

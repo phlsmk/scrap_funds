@@ -151,7 +151,7 @@ export function LineChart({ points, height = 220, tone = 'up', baseline = null, 
     onPointerMove=${onMove}
     onPointerUp=${onUp}
     onPointerCancel=${onUp}
-    onLostPointerCapture=${onUp}
+    onlostpointercapture=${onUp}
     role="img"
     aria-label="Price chart"
   >

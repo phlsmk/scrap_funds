@@ -2092,3 +2092,12 @@ button.wallet:active {
     font-size: 20px;
   }
 }
+
+/* Narrow phones: a pair of footer buttons shares the row instead of running off it. */
+@media (max-width: 359px) {
+  .sheet-foot.row-2 .btn {
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+}

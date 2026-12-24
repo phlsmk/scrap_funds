@@ -297,7 +297,7 @@ export function SlideToConfirm({ label, tone = 'up', onConfirm, disabled = false
       onPointerMove=${onMove}
       onPointerUp=${onUp}
       onPointerCancel=${onCancel}
-      onLostPointerCapture=${onCancel}
+      onlostpointercapture=${onCancel}
       onKeyDown=${(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

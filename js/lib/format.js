@@ -123,8 +123,10 @@ export function fmtCompact(value) {
     v /= 1000;
     i++;
   }
-  const text = fixed(v, digits(v));
-  const isZero = Number(v.toFixed(digits(v))) === 0;
+  // decimals are chosen from the rounded value, so 9,996 is "10.0K" rather than "10.00K"
+  const r = Number(v.toFixed(digits(v)));
+  const text = fixed(r, digits(r));
+  const isZero = r === 0;
   return (value < 0 && !isZero ? '−' : '') + text + units[i];
 }
 

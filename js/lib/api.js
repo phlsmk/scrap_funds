@@ -280,6 +280,8 @@ async function freshToken() {
       result = null; // refresh token no longer valid: fall back to the key
     }
   }
+  // the keys were removed or replaced while the refresh was out: do not sign in with them again
+  if (gen !== generation) throw new DeribitError('credentials_changed', { code: 'stale' });
   if (!result) result = await grant(keys);
   if (gen !== generation) throw new DeribitError('credentials_changed', { code: 'stale' });
   return storeToken(result);
@@ -313,17 +315,22 @@ export function pub(method, params, opts) {
  */
 export async function priv(method, params, opts = {}) {
   const gen = generation;
-  let t = await ensureToken();
+  const call = (t) => guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
   try {
-    return await guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
+    let t = await ensureToken();
+    try {
+      return await call(t);
+    } catch (e) {
+      if (gen !== generation || !(e instanceof DeribitError) || !TOKEN_CODES.has(e.code)) throw e;
+      // Each refresh invalidates the previous token pair. If a parallel call has
+      // already replaced the token this request failed with, just use the new one.
+      t = await ensureToken(token === t || !token);
+      return await call(t);
+    }
   } catch (e) {
     // an answer (even a refusal) for credentials that are no longer in use says nothing about the current ones
-    if (gen !== generation) throw new DeribitError('credentials_changed', { code: 'stale' });
-    if (!(e instanceof DeribitError) || !TOKEN_CODES.has(e.code)) throw e;
-    // Each refresh invalidates the previous token pair. If a parallel call has
-    // already replaced the token this request failed with, just use the new one.
-    t = await ensureToken(token === t || !token);
-    return guard(gen, send('private/' + method, params, { ...opts, post: true, headers: bearer(t) }));
+    if (gen !== generation && !(opts.signal && opts.signal.aborted)) throw new DeribitError('credentials_changed', { code: 'stale' });
+    throw e;
   }
 }
 
