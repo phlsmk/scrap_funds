@@ -123,6 +123,8 @@ function capitalise(s) {
 let memoryKeys = null; // set only when the browser would not store the key
 
 export function loadKeys() {
+  // a key the browser would not store is the one in use, whatever older key storage still holds
+  if (memoryKeys) return memoryKeys;
   try {
     const raw = localStorage.getItem(KEYS_STORAGE);
     if (raw) {
@@ -130,9 +132,9 @@ export function loadKeys() {
       if (v && typeof v.clientId === 'string' && typeof v.clientSecret === 'string' && v.clientId && v.clientSecret) return v;
     }
   } catch {
-    /* unreadable storage: fall back to memory */
+    /* unreadable storage */
   }
-  return memoryKeys;
+  return null;
 }
 
 /** Returns false when the browser would not keep them (private mode, storage full). */
@@ -254,6 +256,14 @@ export function adoptKeys(keys, authResult) {
   if (authResult) storeToken(authResult);
   const kept = saveKeys(keys);
   memoryKeys = kept ? null : keys;
+  if (!kept) {
+    // do not leave an older key behind for the next visit to pick up
+    try {
+      localStorage.removeItem(KEYS_STORAGE);
+    } catch {
+      /* nothing to clear */
+    }
+  }
   return kept;
 }
 

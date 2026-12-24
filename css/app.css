@@ -128,7 +128,8 @@ input {
   outline-offset: 2px;
 }
 .sheet:focus,
-.page:focus {
+.page:focus,
+.page-scroll:focus {
   outline: none;
 }
 
@@ -1254,6 +1255,11 @@ button.wallet:active {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.pos-grid span {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 374px) {
   .pos-grid span {
     font-size: 13px;
@@ -1276,11 +1282,6 @@ button.wallet:active {
   .pos-grid small {
     margin: 0;
   }
-}
-.pos-grid span {
-  font-size: 14px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 .pos-grid div:last-child {
   text-align: right;
@@ -2078,5 +2079,16 @@ button.wallet:active {
   }
   .skel {
     animation: none !important;
+  }
+}
+
+/* Very short screens (a phone on its side): two rows of six keys, so the amount being typed stays on screen. */
+@media (max-height: 540px) {
+  .keypad {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .key {
+    height: 38px;
+    font-size: 20px;
   }
 }

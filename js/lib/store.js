@@ -679,6 +679,28 @@ export async function loadTrades({ more = false } = {}) {
   }
 }
 
+/** Bring the feed up to date without dropping the older pages already loaded. */
+export async function refreshTrades() {
+  const t = state.trades;
+  if (state.auth.status === 'none' || t.status === 'loading') return;
+  if (!t.list.length) {
+    loadTrades();
+    return;
+  }
+  const mine = tradesToken;
+  try {
+    const res = await api.priv('get_user_trades_by_currency', { currency: CURRENCY, kind: 'future', count: TRADES_PAGE, sorting: 'desc' });
+    if (mine !== tradesToken) return; // a load started meanwhile: it has the newest fills anyway
+    const raw = res.trades || [];
+    const seen = new Set(state.trades.list.map((x) => x.trade_id));
+    // a whole page of unseen fills: more may lie between them and the list, so start over
+    if (raw.length >= TRADES_PAGE && raw.every((x) => !seen.has(x.trade_id))) loadTrades();
+    else noteFills(raw);
+  } catch {
+    /* the list on screen stays as it is */
+  }
+}
+
 // Fills returned by an order go straight into the feed, without waiting for a reload.
 function noteFills(trades) {
   if (!Array.isArray(trades) || !trades.length || state.trades.status === 'idle') return;

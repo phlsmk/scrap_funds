@@ -83,7 +83,9 @@ export function priceDecimals(price, instrument) {
   const tick = tickFor(price, instrument);
   const d = decimalsOf(tick);
   // a value smaller than one tick (a price change, say) still needs to be readable
-  return Math.min(10, price && Math.abs(price) < tick ? Math.max(d, adaptiveDecimals(price)) : d);
+  // (a difference of two on-tick prices can land a hair under one tick: that is still one tick)
+  const subTick = price && Math.abs(price) < tick * (1 - 1e-6);
+  return Math.min(10, subTick ? Math.max(d, adaptiveDecimals(price)) : d);
 }
 
 /** A price, with the precision of the instrument tick (or an adaptive one). */

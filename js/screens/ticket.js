@@ -128,6 +128,16 @@ export function TicketSheet({ sheet, closing }) {
   const [error, setError] = useState('');
   const [result, setResult] = useState(null); // { res, side }
   const sending = useRef(false);
+  const autoLimit = useRef(false); // the limit price is one this ticket filled in, not one that was typed
+  const fillEl = useRef(null);
+  // false once this ticket is unmounted (a reopened ticket for the same market is a different one)
+  const alive = useRef(true);
+  useEffect(
+    () => () => {
+      alive.current = false;
+    },
+    [],
+  );
 
   useEffect(() => watchTicker(name), [name]);
 
@@ -161,8 +171,14 @@ export function TicketSheet({ sheet, closing }) {
   const power =
     available != null && instrument ? Math.max(0, available) / (1 / instrument.max_leverage + Math.max(0, instrument.taker_commission)) : null;
   const margin = useMargin(name, amount, price, connected && !result);
-  const quoted = margin ? (long ? margin.buy : margin.sell) : null;
-  const needed = reducing ? 0 : quoted != null ? quoted : instrument && price ? (adds * price) / instrument.max_leverage : null;
+  const quotedOrder = margin ? (long ? margin.buy : margin.sell) : null;
+  const estimate = instrument && price ? (adds * price) / instrument.max_leverage : null;
+  // The quote is for the whole order. When the order flips a position only the
+  // part beyond it needs margin: take that share of the quote (never less than
+  // the leverage cap asks for that part, never more than the quote itself).
+  const flip = offset > 0 && adds > 0;
+  const quoted = quotedOrder == null ? null : flip ? Math.min(quotedOrder, Math.max(estimate || 0, quotedOrder * (adds / amount))) : quotedOrder;
+  const needed = reducing ? 0 : quoted != null ? quoted : estimate;
 
   // A limit that crosses the book trades at once and pays the taker fee.
   const crosses =
@@ -176,7 +192,7 @@ export function TicketSheet({ sheet, closing }) {
   // "Max" was sized from the leverage cap; if the exchange asks for more margin
   // than that at this size, bring the amount down to what the account can carry.
   useEffect(() => {
-    if (!wantMax || quoted == null || !(available > 0) || !(notional > 0)) return;
+    if (!wantMax || reducing || quoted == null || !(available > 0) || !(notional > 0)) return;
     if (quoted > available * 0.98) setText(String(Math.max(0, Math.floor(notional * ((available * 0.97) / quoted) * 100) / 100)));
   }, [wantMax, quoted, available]);
 
@@ -190,14 +206,30 @@ export function TicketSheet({ sheet, closing }) {
     return '';
   }, [instrument, notional, type, limitPrice, price, amount, minNotional, connected, reducing, available, needed]);
 
+  // keep the field being typed in view when the sheet is squeezed (landscape, split screen)
+  useEffect(() => {
+    const el = fillEl.current && fillEl.current.querySelector(focus === 'limit' ? '.field' : '.amount');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+  }, [focus, type]);
+
+  // the market left the list while its ticket was open: an invisible sheet would hold the whole app inert
+  const missing = !instrument;
+  useEffect(() => {
+    if (!missing) return;
+    toast('Market no longer listed', { detail: base });
+    closeSheet();
+  }, [missing]);
+
   if (!instrument) return null;
   if (result) return html`<${Result} result=${result.res} instrument=${instrument} side=${result.side} reduced=${result.reduced} onDone=${closeSheet} closing=${closing} />`;
 
   const onKey = (k) => {
     if (busy) return;
     setError('');
-    if (focus === 'limit') setLimitText((t) => applyKey(t, k, { maxDecimals: tickDecimals, maxDigits: 9 }));
-    else {
+    if (focus === 'limit') {
+      autoLimit.current = false;
+      setLimitText((t) => applyKey(t, k, { maxDecimals: tickDecimals, maxDigits: 9 }));
+    } else {
       setWantMax(false);
       setText((t) => applyKey(t, k, { maxDecimals: 2, maxDigits: 8 }));
     }
@@ -210,11 +242,19 @@ export function TicketSheet({ sheet, closing }) {
     setWantMax(isMax);
     setText(String(Math.max(0, Math.floor(v * 100) / 100)));
   };
+  // The resting side of the book for an order on `forSide`, as limit-field text.
+  const passiveText = (forSide) => {
+    const p = ticker ? (forSide === 'buy' ? ticker.best_bid_price : ticker.best_ask_price) : 0;
+    const start = p > 0 ? p : mark;
+    return start > 0 ? roundPrice(start, instrument).toFixed(tickDecimals) : '';
+  };
   const pickSide = (v) => {
     if (busy) return;
     setSide(v);
     setWantMax(false);
     setError('');
+    // a price this ticket filled in for the other side would cross the book now
+    if (type === 'limit' && autoLimit.current) setLimitText(passiveText(v));
   };
   const pickType = (t) => {
     if (busy) return;
@@ -223,9 +263,13 @@ export function TicketSheet({ sheet, closing }) {
     setError('');
     if (t === 'limit') {
       // start just inside the book, so the order rests rather than crossing
-      const passive = ticker ? (long ? ticker.best_bid_price : ticker.best_ask_price) : 0;
-      const start = passive > 0 ? passive : marketPrice;
-      if (!limitText && start) setLimitText(roundPrice(start, instrument).toFixed(tickDecimals));
+      if (!limitText) {
+        const seeded = passiveText(side);
+        if (seeded) {
+          autoLimit.current = true;
+          setLimitText(seeded);
+        }
+      }
       setFocus('limit');
     } else setFocus('amount');
   };
@@ -233,7 +277,7 @@ export function TicketSheet({ sheet, closing }) {
   // Is this ticket still the sheet on screen? (It may have been dismissed while the order was in flight.)
   const shown = () => {
     const o = get().sheet;
-    return !!o && o.type === 'ticket' && o.instrumentName === name;
+    return alive.current && !!o && o.type === 'ticket' && o.instrumentName === name;
   };
 
   const submit = async () => {
@@ -272,7 +316,7 @@ export function TicketSheet({ sheet, closing }) {
       title=${`${long ? 'Long' : 'Short'} ${base}`}
       sub=${marketPrice ? `$${fmtPrice(marketPrice, instrument)} · up to ${instrument.max_leverage}×` : `Up to ${instrument.max_leverage}×`}
     />
-    <div class=${`sheet-fill ${type === 'limit' ? 'is-limit' : ''}`}>
+    <div ref=${fillEl} class=${`sheet-fill ${type === 'limit' ? 'is-limit' : ''}`}>
       <div class="ticket-top">
         <${Segmented}
           label="Direction"

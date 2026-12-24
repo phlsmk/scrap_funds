@@ -110,13 +110,23 @@ export function MarketScreen({ base, leaving, inert = false }) {
   useLayoutEffect(() => {
     const previous = document.activeElement;
     const el = pageEl.current;
-    if (el) el.focus({ preventScroll: true });
+    // the scroller rather than the page, so that the arrow, Page and Space keys scroll it
+    const target = el && (el.querySelector('.page-scroll') || el);
+    if (target) target.focus({ preventScroll: true });
     return () => {
       const a = document.activeElement;
       const lost = !a || a === document.body || (el && el.contains(a));
       if (lost && previous && previous.focus && document.contains(previous)) previous.focus({ preventScroll: true });
     };
   }, []);
+
+  // Opened from a link, the page is on screen before its market is known: pass the focus on once the scroller exists.
+  const known = !!instrument;
+  useLayoutEffect(() => {
+    const el = pageEl.current;
+    const scroller = known && el && document.activeElement === el ? el.querySelector('.page-scroll') : null;
+    if (scroller) scroller.focus({ preventScroll: true });
+  }, [known]);
 
   // Candles are built from trades, so the live end of the line uses the last
   // traded price too. (The headline is the mark price, which positions settle on.)
@@ -178,7 +188,7 @@ export function MarketScreen({ base, leaving, inert = false }) {
       />
     </header>
 
-    <div class="page-scroll">
+    <div class="page-scroll" tabindex="-1">
       <div class="hero">
         <div class=${`hero-price ${priceText.length > 11 ? 'is-long' : ''}`}>
           ${shown != null ? html`<${Ticking} text=${priceText} value=${scrub ? null : shown} />` : html`<${Skeleton} w=${190} h=${42} r=${12} />`}

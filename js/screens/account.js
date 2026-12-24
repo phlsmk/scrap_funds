@@ -4,7 +4,7 @@ import { html, useEffect, useState } from '../vendor/preact-htm.js';
 import { baseOf } from '../lib/meta.js';
 import { HOST, describeError } from '../lib/api.js';
 import { fmtAmount, fmtClock, fmtDayHeading, fmtPrice } from '../lib/format.js';
-import { accountView, closeSheet, connect, disconnect, get, loadTrades, openSheet, retryAuth, setPrefs, toast, useStore } from '../lib/store.js';
+import { accountView, closeSheet, connect, disconnect, get, loadTrades, refreshTrades, openSheet, retryAuth, setPrefs, toast, useStore } from '../lib/store.js';
 import { Badge, Button, Empty, Icon, Line, Money, Skeleton } from '../ui/kit.js';
 import { Sheet, SheetHeader } from '../ui/sheet.js';
 import { ConnectPrompt } from './portfolio.js';
@@ -136,8 +136,8 @@ export function ActivityScreen({ hidden }) {
   // Load when the tab is shown, and again whenever the app comes back to the front.
   useEffect(() => {
     if (hidden || auth !== 'ok') return undefined;
-    loadTrades();
-    const onShow = () => !document.hidden && loadTrades();
+    refreshTrades();
+    const onShow = () => !document.hidden && refreshTrades();
     document.addEventListener('visibilitychange', onShow);
     return () => document.removeEventListener('visibilitychange', onShow);
   }, [hidden, auth]);

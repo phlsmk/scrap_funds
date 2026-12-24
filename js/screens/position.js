@@ -69,6 +69,13 @@ function TriggerLine({ kind, order, pos, instrument }) {
   // the position has grown since this was placed: it no longer covers all of it
   const partial = !!order && order.amount < full - 1e-12;
 
+  // After an action that worked, the row stays busy until the refreshed order
+  // list replaces the order it acted on: until then the old one is still shown.
+  const orderId = order ? order.order_id : null;
+  useEffect(() => {
+    setBusy(false);
+  }, [orderId]);
+
   const remove = async () => {
     setBusy(true);
     try {
@@ -76,8 +83,8 @@ function TriggerLine({ kind, order, pos, instrument }) {
       toast(label + ' removed', { tone: 'good' });
     } catch (e) {
       toast('Could not remove it', { tone: 'bad', detail: describeError(e) });
+      setBusy(false);
     }
-    setBusy(false);
   };
   // Place the full-size order first and cancel the old one only once that worked.
   // Both are reduce-only, so the brief overlap cannot open anything.
@@ -85,12 +92,18 @@ function TriggerLine({ kind, order, pos, instrument }) {
     setBusy(true);
     try {
       await placeTrigger(pos, kind, order.trigger_price);
-      await cancelOrder(order.order_id).catch(() => {});
-      toast(label + ' updated', { tone: 'good', detail: 'It now covers the whole position.' });
     } catch (e) {
       toast('Could not update it', { tone: 'bad', detail: describeError(e) });
+      setBusy(false);
+      return;
     }
-    setBusy(false);
+    try {
+      await cancelOrder(order.order_id);
+      toast(label + ' updated', { tone: 'good', detail: 'It now covers the whole position.' });
+    } catch (e) {
+      toast(label + ' added, but the old one is still there', { tone: 'bad', detail: describeError(e) });
+      setBusy(false);
+    }
   };
 
   let detail;
@@ -105,7 +118,7 @@ function TriggerLine({ kind, order, pos, instrument }) {
     </div>
     ${order
       ? html`${partial ? html`<${Button} kind="ghost" size="sm" busy=${busy} onClick=${update} label=${'Update ' + label + ' to the full position'}>Update<//>` : null}
-          <${Button} kind="ghost" size="sm" disabled=${busy} onClick=${remove} label=${'Remove ' + label}>Remove<//>`
+          <${Button} kind="ghost" size="sm" busy=${busy && !partial} disabled=${busy} onClick=${remove} label=${'Remove ' + label}>Remove<//>`
       : html`<${Button} kind="ghost" size="sm" onClick=${() => openSheet({ type: 'trigger', instrumentName: pos.instrument_name, kind })} label=${'Add ' + label}>Add<//>`}
   </div>`;
 }
@@ -158,6 +171,13 @@ export function CloseSheet({ sheet, closing }) {
   const [error, setError] = useState('');
   const [done, setDone] = useState(null); // { res, portion }
   const sending = useRef(false);
+  const alive = useRef(true); // false once this sheet is unmounted
+  useEffect(
+    () => () => {
+      alive.current = false;
+    },
+    [],
+  );
   useEffect(() => watchTicker(name), [name]);
 
   if (done) {
@@ -188,7 +208,7 @@ export function CloseSheet({ sheet, closing }) {
 
   const shown = () => {
     const o = get().sheet;
-    return !!o && o.type === 'close' && o.instrumentName === name;
+    return alive.current && !!o && o.type === 'close' && o.instrumentName === name;
   };
   const submit = async () => {
     if (sending.current || tooSmall) return;
@@ -265,6 +285,13 @@ export function TriggerSheet({ sheet, closing }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const alive = useRef(true); // false once this sheet is unmounted
+  useEffect(
+    () => () => {
+      alive.current = false;
+    },
+    [],
+  );
   useEffect(() => watchTicker(name), [name]);
 
   const back = () => openSheet({ type: 'position', instrumentName: name });
@@ -295,7 +322,7 @@ export function TriggerSheet({ sheet, closing }) {
 
   const onScreen = () => {
     const open = get().sheet;
-    return !!open && open.type === 'trigger' && open.instrumentName === name;
+    return alive.current && !!open && open.type === 'trigger' && open.instrumentName === name && (open.kind === 'sl' ? 'sl' : 'tp') === kind;
   };
   const nudge = (pct) => {
     if (busy) return;

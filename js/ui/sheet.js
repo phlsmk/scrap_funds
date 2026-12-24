@@ -45,6 +45,7 @@ export function SheetHost({ render }) {
 }
 
 let openPanels = 0; // sheets mounted right now: a second one is a swap, not an entrance
+let opener = null; // the control the first sheet of a chain was opened from
 
 export function Sheet({ title, closing, children, tall = false, cls = '', onClose = closeSheet }) {
   const panel = useRef(null);
@@ -67,12 +68,20 @@ export function Sheet({ title, closing, children, tall = false, cls = '', onClos
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  // Move focus into the dialog, and hand it back to whatever opened it.
+  // Move focus into the dialog, and hand it back to whatever opened the first
+  // sheet of the chain once the last one closes.
   useLayoutEffect(() => {
-    const previous = document.activeElement;
+    const a = document.activeElement;
+    if (a && a !== document.body && !a.closest('.sheet-layer')) opener = a;
     if (panel.current) panel.current.focus({ preventScroll: true });
     return () => {
-      if (previous && previous.focus && document.contains(previous)) previous.focus({ preventScroll: true });
+      // a sheet that replaces this one mounts in the same pass: decide once that is over
+      queueMicrotask(() => {
+        if (openPanels > 0) return;
+        const el = opener;
+        opener = null;
+        if (el && el.focus && document.contains(el)) el.focus({ preventScroll: true });
+      });
     };
   }, []);
 
