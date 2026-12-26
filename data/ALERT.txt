@@ -1,20 +1,20 @@
-Listing Radar — 2026-12-25
+Listing Radar — 2026-12-26
 
-NEW LISTINGS (3 relevant of 3):
-- Bybit perp FTNT [stock] vol $57k; elsewhere $266k on 1 venues; gap for Deribit, Coinbase CDE; stock market
-- Bybit perp CIBR [stock] vol $131k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
-- Bybit perp NTSK [stock] vol $66k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; stock market
-
-DELISTED / REMOVED (4): Bybit spot A8, Bybit spot SATS, Bybit spot SD, Bybit spot ZKJ
+NEW LISTINGS (5 relevant of 5):
+- Hyperliquid perp STRIPE [stock] vol $1.1m; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
+- Hyperliquid perp KALSHI [stock] vol $1.0m; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
+- Hyperliquid perp POLY [stock] vol $419k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
+- Hyperliquid perp KRAKEN [stock] vol $262k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
+- Hyperliquid perp RAMP [stock] vol $156k; elsewhere $0k on 0 venues; gap for Deribit, Coinbase CDE; first tracked venue with this product; new underlying across all tracked venues; stock market
 
 GAPS — Coinbase Spot:
-- spot: 997 underlyings missing, $854.2m/24h traded elsewhere (5.1% of tracked spot volume). Top: U $107.3m, RLUSD $49.7m, TRY $36.0m, SOXL $27.5m, BMT $25.0m
+- spot: 1001 underlyings missing, $662.8m/24h traded elsewhere (6.2% of tracked spot volume). Top: U $62.3m, RLUSD $54.3m, CATI $45.1m, TRY $34.7m, AT $31.4m
 
 GAPS — Deribit:
-- perps: 847 underlyings missing, $6.6bn/24h traded elsewhere (6.2% of tracked perps volume). Top: BTW $476.7m, SKYAI $419.8m, INIT $401.5m, HOME $373.2m, NAS100 $250.0m
-- futures: 270 underlyings missing, $213.7m/24h traded elsewhere (19.3% of tracked futures volume). Top: XAU $42.9m, ZEC $42.7m, STRK $17.8m, ANTHROPIC $17.8m, XAG $8.6m
+- perps: 852 underlyings missing, $5.8bn/24h traded elsewhere (7.1% of tracked perps volume). Top: CATI $570.5m, HOME $405.6m, BTW $335.0m, SKYAI $288.5m, AT $236.2m
+- futures: 270 underlyings missing, $93.3m/24h traded elsewhere (14.1% of tracked futures volume). Top: ZEC $27.4m, STRK $8.6m, BTW $5.4m, XAU $4.6m, NEAR $2.9m
 - options: 374 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 920 underlyings missing, $16.6bn/24h traded elsewhere (15.4% of tracked perps volume). Top: SOXL $2.4bn, XAU $1.3bn, STRK $762.2m, BTW $476.7m, PUMP $438.0m
-- futures: 254 underlyings missing, $135.5m/24h traded elsewhere (12.3% of tracked futures volume). Top: ZEC $42.7m, STRK $17.8m, ANTHROPIC $17.8m, BTW $7.8m, PUMP $4.5m
+- perps: 925 underlyings missing, $9.2bn/24h traded elsewhere (11.3% of tracked perps volume). Top: CATI $570.5m, HOME $405.6m, STRK $392.1m, BTW $335.0m, SOXL $307.0m
+- futures: 254 underlyings missing, $75.5m/24h traded elsewhere (11.4% of tracked futures volume). Top: ZEC $27.4m, STRK $8.6m, BTW $5.4m, NEAR $2.9m, TAO $2.5m
