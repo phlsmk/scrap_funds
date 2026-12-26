@@ -45,6 +45,7 @@ CRYPTO_ALIAS = {"XBT": "BTC", "XDG": "DOGE", "LUNA2": "LUNA", "BCHABC": "BCH", "
                 "RNDR": "RENDER", "BTTC": "BTT", "SHIB1000": "SHIB", "BASED1": "BASED", "PUMPFUN": "PUMP",
                 "RAYDIUM": "RAY"}
 LIGHTER_SI = {"si3": "commodity", "si4": "fx", "si5": "stock", "si6": "stock"}
+LIGHTER_PREIPO = {"OPENAI", "ANTHROPIC", "SPACEX"}
 # markets no venue metadata labels; checked by hand
 FORCE = {"FOXCONN": "stock", "HK1888": "stock", "ASE": "stock", "SENSETIME": "stock", "LONGXIA": "stock",
          "NIULAI": "stock", "ANTA": "stock", "TSMC": "stock", "DEEPSEEK": "stock", "BTCD": "crypto", "OTHERS": "crypto", "TOTAL2": "crypto",
@@ -110,6 +111,9 @@ def classify(r, crypto_px, stock_px, stock_set):
     t, hint, ctx = r["t"], r["hint"], r["ctx"]
     if r["v"] == "lighter" and r["p"] == "perp":
         hint = hint or LIGHTER_SI.get(r.get("name") or "")
+        # Lighter's pre-IPO perps sit in a mixed category, and their prices drift too far from other venues' to match
+        if hint is None and stock_ticker(t) in LIGHTER_PREIPO:
+            hint = "stock"
     if r["v"] == "hyperliquid":
         t = hl_k(t)
     up = t.upper()
