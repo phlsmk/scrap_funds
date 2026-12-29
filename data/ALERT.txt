@@ -1,17 +1,18 @@
-Listing Radar — 2026-12-28
+Listing Radar — 2026-12-29
 
-No relevant new listings since the previous run.
+NEW LISTINGS (1 relevant of 7):
+- Hyperliquid perp UVXY [stock] vol $1k; elsewhere $18.9m on 3 venues; gap for Deribit, Coinbase CDE; stock market
 
-DELISTED / REMOVED (1): Hyperliquid perp BVIV
+DELISTED / REMOVED (1): Bybit perp RESOLV
 
 GAPS — Coinbase Spot:
-- spot: 1013 underlyings missing, $566.2m/24h traded elsewhere (6.8% of tracked spot volume). Top: U $27.0m, RLUSD $25.5m, TRY $21.2m, SOXL $20.5m, TRX $16.2m
+- spot: 1013 underlyings missing, $857.9m/24h traded elsewhere (8.0% of tracked spot volume). Top: RLUSD $78.2m, SOXL $55.6m, BANK $40.8m, TRX $29.9m, TRY $29.7m
 
 GAPS — Deribit:
-- perps: 851 underlyings missing, $6.8bn/24h traded elsewhere (9.0% of tracked perps volume). Top: MAGMA $812.8m, HOME $435.0m, SKYAI $334.5m, INIT $288.0m, BTW $284.2m
-- futures: 270 underlyings missing, $136.8m/24h traded elsewhere (25.3% of tracked futures volume). Top: XAU $30.2m, ZEC $24.3m, XAG $9.8m, TAO $6.6m, BTW $6.2m
+- perps: 857 underlyings missing, $10.7bn/24h traded elsewhere (12.0% of tracked perps volume). Top: MAGMA $2.0bn, HOME $1.4bn, BTW $432.7m, SAMSUNG $422.2m, SP500 $337.0m
+- futures: 270 underlyings missing, $196.0m/24h traded elsewhere (30.7% of tracked futures volume). Top: XAU $35.9m, ZEC $22.7m, HOME $16.6m, XAG $15.5m, BTW $8.6m
 - options: 374 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 924 underlyings missing, $13.9bn/24h traded elsewhere (18.4% of tracked perps volume). Top: XAU $1.1bn, SOXL $1.0bn, MAGMA $812.8m, SKHYNIX $705.9m, XAG $520.1m
-- futures: 254 underlyings missing, $80.8m/24h traded elsewhere (14.9% of tracked futures volume). Top: ZEC $24.3m, TAO $6.6m, BTW $6.2m, PUMP $5.6m, STRK $5.2m
+- perps: 930 underlyings missing, $23.0bn/24h traded elsewhere (25.7% of tracked perps volume). Top: SOXL $2.9bn, MAGMA $2.0bn, XAU $1.5bn, HOME $1.4bn, SKHYNIX $1.3bn
+- futures: 254 underlyings missing, $111.7m/24h traded elsewhere (17.5% of tracked futures volume). Top: ZEC $22.7m, HOME $16.6m, BTW $8.6m, ANTHROPIC $6.7m, NEAR $6.2m
