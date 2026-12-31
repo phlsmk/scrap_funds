@@ -1,18 +1,17 @@
-Listing Radar — 2026-12-30
+Listing Radar — 2026-12-31
 
-NEW LISTINGS (1 relevant of 1):
-- OKX future NATGAS [commodity] vol n/a; elsewhere $1.4m on 1 venues; gap for Deribit; already on Coinbase CDE; commodity market
+No relevant new listings since the previous run.
 
-DELISTED / REMOVED (2): OKX perp FLEX, OKX spot FLEX
+DELISTED / REMOVED (15): Bybit perp ALPINE, Bybit perp AVAAI, Bybit perp INX, Bybit perp NOM, Bybit perp STO, Bybit perp THE, Kraken perp CATI, Kraken perp CTSI, Kraken perp GPS, Kraken perp LUNA, Kraken perp MOG, Kraken perp RUNE, Kraken perp YFI, Lighter perp APEX, OKX perp INIT
 
 GAPS — Coinbase Spot:
-- spot: 1013 underlyings missing, $857.6m/24h traded elsewhere (7.8% of tracked spot volume). Top: BANANA $47.7m, RLUSD $42.7m, SOXL $38.7m, BANK $36.5m, TRY $31.5m
+- spot: 1013 underlyings missing, $957.3m/24h traded elsewhere (6.6% of tracked spot volume). Top: BANANA $60.1m, TRY $50.9m, NVDA $46.2m, RLUSD $45.5m, U $38.0m
 
 GAPS — Deribit:
-- perps: 857 underlyings missing, $11.8bn/24h traded elsewhere (12.5% of tracked perps volume). Top: MAGMA $3.9bn, HOME $853.2m, CLO $457.9m, BANANA $343.1m, BTW $340.0m
-- futures: 270 underlyings missing, $266.7m/24h traded elsewhere (41.1% of tracked futures volume). Top: XAU $85.1m, ZEC $49.4m, XAG $21.9m, STRK $9.0m, NEAR $8.6m
+- perps: 857 underlyings missing, $10.8bn/24h traded elsewhere (9.4% of tracked perps volume). Top: MAGMA $3.2bn, RED $637.8m, HOME $385.1m, NAS100 $370.4m, BANANA $366.4m
+- futures: 270 underlyings missing, $342.1m/24h traded elsewhere (35.3% of tracked futures volume). Top: XAU $83.1m, ZEC $73.8m, XAG $33.5m, TAO $19.2m, NEAR $18.3m
 - options: 374 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 930 underlyings missing, $24.3bn/24h traded elsewhere (25.7% of tracked perps volume). Top: MAGMA $3.9bn, SOXL $2.4bn, XAU $2.4bn, HOME $853.2m, SKHYNIX $793.6m
-- futures: 254 underlyings missing, $134.1m/24h traded elsewhere (20.7% of tracked futures volume). Top: ZEC $49.4m, STRK $9.0m, NEAR $8.6m, BTW $8.6m, HOME $8.3m
+- perps: 930 underlyings missing, $24.7bn/24h traded elsewhere (21.3% of tracked perps volume). Top: MAGMA $3.2bn, XAU $2.6bn, SOXL $2.6bn, STRK $1.3bn, XAG $1.1bn
+- futures: 254 underlyings missing, $198.5m/24h traded elsewhere (20.5% of tracked futures volume). Top: ZEC $73.8m, TAO $19.2m, NEAR $18.3m, STRK $16.3m, PUMP $6.9m
