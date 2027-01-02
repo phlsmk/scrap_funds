@@ -1,15 +1,17 @@
-Listing Radar — 2027-01-01
+Listing Radar — 2027-01-02
 
 No relevant new listings since the previous run.
 
+DELISTED / REMOVED (1): Bybit spot PNUT
+
 GAPS — Coinbase Spot:
-- spot: 1013 underlyings missing, $785.8m/24h traded elsewhere (6.5% of tracked spot volume). Top: U $62.8m, TRY $44.8m, RLUSD $37.6m, BANANA $32.6m, NVDA $27.0m
+- spot: 1013 underlyings missing, $571.6m/24h traded elsewhere (6.2% of tracked spot volume). Top: TRX $37.9m, BANANA $35.0m, TRY $25.7m, U $19.2m, RLUSD $17.9m
 
 GAPS — Deribit:
-- perps: 857 underlyings missing, $9.0bn/24h traded elsewhere (9.9% of tracked perps volume). Top: MAGMA $2.0bn, HOME $739.7m, NAS100 $506.6m, BTW $352.3m, TRIA $299.7m
-- futures: 270 underlyings missing, $228.6m/24h traded elsewhere (30.3% of tracked futures volume). Top: ZEC $45.3m, XAU $41.9m, XAG $24.1m, NEAR $13.5m, HOME $8.9m
+- perps: 857 underlyings missing, $6.5bn/24h traded elsewhere (7.6% of tracked perps volume). Top: MAGMA $1.4bn, BICO $425.2m, BANANA $273.7m, NAS100 $228.0m, BTW $213.8m
+- futures: 270 underlyings missing, $152.5m/24h traded elsewhere (25.0% of tracked futures volume). Top: ZEC $34.7m, NEAR $13.7m, XAU $12.8m, TAO $7.2m, STRK $7.1m
 - options: 374 underlyings missing (no volume published for them). Includes: BNB, DOGE, MU, CRCL, NVDA
 
 GAPS — Coinbase CDE:
-- perps: 930 underlyings missing, $19.6bn/24h traded elsewhere (21.3% of tracked perps volume). Top: SOXL $2.5bn, MAGMA $2.0bn, XAU $1.6bn, XAG $933.5m, STRK $822.9m
-- futures: 254 underlyings missing, $136.6m/24h traded elsewhere (18.1% of tracked futures volume). Top: ZEC $45.3m, NEAR $13.5m, HOME $8.9m, BTW $8.7m, STRK $7.6m
+- perps: 930 underlyings missing, $13.9bn/24h traded elsewhere (16.2% of tracked perps volume). Top: MAGMA $1.4bn, WTI $1.1bn, BRENT $713.2m, STRK $711.9m, SOXL $636.9m
+- futures: 254 underlyings missing, $118.6m/24h traded elsewhere (19.4% of tracked futures volume). Top: ZEC $34.7m, NEAR $13.7m, TAO $7.2m, STRK $7.1m, ENA $5.7m
